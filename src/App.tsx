@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, ChangeEvent } from 'react';
 import {
-  Shield, FileText, Download, Upload, CheckCircle2, Lock, ArrowRight,
+  Shield, ShieldCheck, Zap, FileText, Download, Upload, CheckCircle2, Lock, ArrowRight,
   ChevronDown, Building2, Sliders, ExternalLink, Search, DollarSign,
   AlertTriangle, Eye, Sparkles, PhoneCall, Check, Info, Layers, PieChart,
   Box, RefreshCw, Printer, ShieldAlert, Cpu, FileCheck, HelpCircle, ArrowUpRight
