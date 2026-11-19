@@ -1,0 +1,44 @@
+main:
+  params: [args]
+  steps:
+    - init_vars:
+        assign:
+          - audit_id: ${args.audit_id}
+          - plant_id: ${args.plant_id}
+          - status: "INITIATED"
+    - run_deterministic_math:
+        call: http.post
+        args:
+          url: "https://api.operationalyst.internal/v1/audit/deterministic-math"
+          body:
+            auditId: ${args.audit_id}
+            plantId: ${args.plant_id}
+        result: math_result
+    - create_founder_approval_gate:
+        call: http.post
+        args:
+          url: "https://api.operationalyst.internal/v1/approval-gates"
+          body:
+            auditId: ${args.audit_id}
+            requiredRole: "FOUNDER"
+            timeoutHours: 48
+        result: gate_result
+    - write_pending_dossier_to_firestore:
+        call: http.post
+        args:
+          url: "https://firestore.googleapis.com/v1/projects/operationalyst-7/databases/(default)/documents/pending_dossiers"
+          body:
+            fields:
+              auditId: { stringValue: ${args.audit_id} }
+              status: { stringValue: "PENDING_SIGNOFF" }
+    - wait_for_founder_signoff:
+        call: events.await_callback
+        args:
+          callback_id: ${gate_result.body.callbackId}
+          timeout: 172800
+        result: signoff_event
+    - release_dossier:
+        return:
+          status: "RELEASED"
+          auditId: ${args.audit_id}
+          signoff: ${signoff_event}
