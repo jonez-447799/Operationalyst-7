@@ -10,7 +10,194 @@ interface ParsedSku {
   qty: number;
   cost: number;
   bookValue: number;
-  daysIdle: number;import { useState, useEffect, useMemo, type FormEvent, type ChangeEvent } from "react";
+  daysIdle: number;import { useState, useEffect, useimport { useState, useEffect, useMemo, type FormEvent, type ChangeEvent } from "react";
+import { processUploadedErpFile, exportSixSheetDossier, type AuditSessionResult, type ParsedSku } from "./utils/auditEngine";
+
+type RoomId = "home" | "sandbox" | "sample" | "methodology";
+type SampleMode = "modeA" | "modeB";
+type HitlistFilter = "all" | "action" | "spares";
+
+const AMBATTUR_20_CSV = `Part_ID,Part_Description,Closing_Stock_Qty,Unit_Cost_INR,Last_Movement_Date,Vendor_Name
+PRG-4402-SS,CNC Machined Flange Housing SS316,185,4200,2025-11-10,Sri Lakshmi Precision Works
+HSG-910-ALU,Die-Cast Gearbox Cover Housing,220,1900,2026-03-04,Apex Die Castings Pvt Ltd
+SHF-208-EN24,Hardened Spline Drive Shaft EN24,95,3400,2025-09-18,Coimbatore Forgings Ltd
+MTR-1.5KW-IE3,3-Phase Foot Mounted Motor 1.5kW,18,14800,2025-10-05,CG Power Industrial
+BRG-6205-2RS,Deep Groove Ball Bearing 6205 2RS,450,380,2024-04-12,SKF Bearings India
+VFD-0.75KW-A,Variable Frequency Drive 0.75kW,12,18500,2024-01-15,Schneider Electric
+VAL-3IN-GATE,Cast Iron Gate Valve 3 Inch,65,4600,2025-06-22,Leader Valves India
+PLC-CPU-1200,Programmable Logic Controller CPU,8,34500,2023-11-05,Siemens India
+SEN-PROX-M18,Inductive Proximity Sensor M18,140,1250,2026-01-30,Pepperl+Fuchs India
+PMP-SUB-5HP,Submersible Dewatering Pump 5HP,14,28900,2024-08-19,KSB Pumps India
+SEAL-MECH-45,Mechanical Shaft Seal 45mm,85,2100,2024-02-28,EagleBurgmann India
+GBX-HEL-401,Helical Gear Reducer 40:1 Ratio,6,62000,2023-08-14,Elecon Engineering
+FLT-HYD-10M,Hydraulic Return Line Filter 10u,90,1650,2025-12-01,Hydac India
+COU-JAW-95,Flexible Jaw Coupling Size 95,110,1450,2026-02-14,Rathi Transmissions
+THY-SCR-120,Phase Control Thyristor 1200V,32,4800,2023-05-20,BHEL India
+CYL-HYD-80,Hydraulic Cylinder 80mm Bore,10,24500,2024-07-11,UT Limited
+SOL-VAL-24V,Directional Solenoid Valve 24VDC,42,3900,2024-03-19,Festo India
+SCR-BAL-3210,Precision Ground Ball Screw 3210,15,41000,2023-10-10,THK India
+RLY-SSR-40A,Solid State Relay 40A 480V,75,1850,2025-08-04,Omron India
+CNT-3P-40A,3-Pole Power Contactor 40A,50,2300,2025-04-18,ABB India`;
+
+export const AMBATTUR_20_SKUS: ParsedSku[] = [
+  { partId: "PRG-4402-SS", desc: "CNC Machined Flange Housing SS316", qty: 185, cost: 4200, bookValue: 777000, daysIdle: 374, annualBurn: 170940, isProtectedSpare: false, bracket: ">365d Dead Stock" },
+  { partId: "HSG-910-ALU", desc: "Die-Cast Gearbox Cover Housing", qty: 220, cost: 1900, bookValue: 418000, daysIdle: 260, annualBurn: 91960, isProtectedSpare: false, bracket: "181-365d Non-Moving" },
+  { partId: "SHF-208-EN24", desc: "Hardened Spline Drive Shaft EN24", qty: 95, cost: 3400, bookValue: 323000, daysIdle: 427, annualBurn: 71060, isProtectedSpare: false, bracket: ">365d Dead Stock" },
+  { partId: "MTR-1.5KW-IE3", desc: "3-Phase Foot Mounted Motor 1.5kW", qty: 18, cost: 14800, bookValue: 266400, daysIdle: 410, annualBurn: 58608, isProtectedSpare: false, bracket: ">365d Dead Stock" },
+  { partId: "BRG-6205-2RS", desc: "Deep Groove Ball Bearing 6205 2RS", qty: 450, cost: 380, bookValue: 171000, daysIdle: 951, annualBurn: 37620, isProtectedSpare: true, bracket: ">365d Dead Stock" },
+  { partId: "VFD-0.75KW-A", desc: "Variable Frequency Drive 0.75kW", qty: 12, cost: 18500, bookValue: 222000, daysIdle: 1039, annualBurn: 48840, isProtectedSpare: true, bracket: ">365d Dead Stock" },
+  { partId: "VAL-3IN-GATE", desc: "Cast Iron Gate Valve 3 Inch", qty: 65, cost: 4600, bookValue: 299000, daysIdle: 515, annualBurn: 65780, isProtectedSpare: false, bracket: ">365d Dead Stock" },
+  { partId: "PLC-CPU-1200", desc: "Programmable Logic Controller CPU", qty: 8, cost: 34500, bookValue: 276000, daysIdle: 1110, annualBurn: 60720, isProtectedSpare: true, bracket: ">365d Dead Stock" },
+  { partId: "SEN-PROX-M18", desc: "Inductive Proximity Sensor M18", qty: 140, cost: 1250, bookValue: 175000, daysIdle: 293, annualBurn: 38500, isProtectedSpare: true, bracket: "181-365d Non-Moving" },
+  { partId: "PMP-SUB-5HP", desc: "Submersible Dewatering Pump 5HP", qty: 14, cost: 28900, bookValue: 404600, daysIdle: 822, annualBurn: 89012, isProtectedSpare: false, bracket: ">365d Dead Stock" },
+  { partId: "SEAL-MECH-45", desc: "Mechanical Shaft Seal 45mm", qty: 85, cost: 2100, bookValue: 178500, daysIdle: 995, annualBurn: 39270, isProtectedSpare: true, bracket: ">365d Dead Stock" },
+  { partId: "GBX-HEL-401", desc: "Helical Gear Reducer 40:1 Ratio", qty: 6, cost: 62000, bookValue: 372000, daysIdle: 1193, annualBurn: 81840, isProtectedSpare: false, bracket: ">365d Dead Stock" },
+  { partId: "FLT-HYD-10M", desc: "Hydraulic Return Line Filter 10u", qty: 90, cost: 1650, bookValue: 148500, daysIdle: 353, annualBurn: 32670, isProtectedSpare: false, bracket: "181-365d Non-Moving" },
+  { partId: "COU-JAW-95", desc: "Flexible Jaw Coupling Size 95", qty: 110, cost: 1450, bookValue: 159500, daysIdle: 278, annualBurn: 35090, isProtectedSpare: false, bracket: "181-365d Non-Moving" },
+  { partId: "THY-SCR-120", desc: "Phase Control Thyristor 1200V", qty: 32, cost: 4800, bookValue: 153600, daysIdle: 1279, annualBurn: 33792, isProtectedSpare: true, bracket: ">365d Dead Stock" },
+  { partId: "CYL-HYD-80", desc: "Hydraulic Cylinder 80mm Bore", qty: 10, cost: 24500, bookValue: 245000, daysIdle: 861, annualBurn: 53900, isProtectedSpare: false, bracket: ">365d Dead Stock" },
+  { partId: "SOL-VAL-24V", desc: "Directional Solenoid Valve 24VDC", qty: 42, cost: 3900, bookValue: 163800, daysIdle: 974, annualBurn: 36036, isProtectedSpare: true, bracket: ">365d Dead Stock" },
+  { partId: "SCR-BAL-3210", desc: "Precision Ground Ball Screw 3210", qty: 15, cost: 41000, bookValue: 615000, daysIdle: 1136, annualBurn: 135300, isProtectedSpare: true, bracket: ">365d Dead Stock" },
+  { partId: "RLY-SSR-40A", desc: "Solid State Relay 40A 480V", qty: 75, cost: 1850, bookValue: 138750, daysIdle: 472, annualBurn: 30525, isProtectedSpare: true, bracket: ">365d Dead Stock" },
+  { partId: "CNT-3P-40A", desc: "3-Pole Power Contactor 40A", qty: 50, cost: 2300, bookValue: 115000, daysIdle: 580, annualBurn: 25300, isProtectedSpare: true, bracket: ">365d Dead Stock" }
+];
+
+export default function App() {
+  const [activeRoom, setActiveRoom] = useState<RoomId>("home");
+  const [sandboxData, setSandboxData] = useState<ParsedSku[]>(AMBATTUR_20_SKUS);
+  const [realSha256Hash, setRealSha256Hash] = useState<string>("");
+  const [strippedColumns, setStrippedColumns] = useState<string[]>([]);
+  const [auditResult, setAuditResult] = useState<AuditSessionResult | null>(null);
+  const [customWhitelistText, setCustomWhitelistText] = useState<string>("");
+
+  const handleFileUpload = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const whitelist = customWhitelistText.split(",").map(s => s.trim()).filter(Boolean);
+    const result = await processUploadedErpFile(file, whitelist);
+    setAuditResult(result);
+    setSandboxData(result.skus);
+    setRealSha256Hash(result.realSha256Hash);
+    setStrippedColumns(result.strippedColumns);
+  };
+
+  const handleExportDossier = () => {
+    if (auditResult) {
+      exportSixSheetDossier(auditResult, "Uploaded Audit Plant");
+    } else {
+      exportSixSheetDossier({ skus: sandboxData, realSha256Hash, strippedColumns }, "Ambattur Plant 20");
+    }
+  };
+
+  const totalValuation = useMemo(() => sandboxData.reduce((acc, item) => acc + item.bookValue, 0), [sandboxData]);
+  const totalAnnualBurn = useMemo(() => sandboxData.reduce((acc, item) => acc + item.annualBurn, 0), [sandboxData]);
+
+  return (
+    <div style={{ fontFamily: "system-ui, sans-serif", padding: "24px", backgroundColor: "#0f172a", color: "#f8fafc", minHeight: "100vh" }}>
+      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "24px", borderBottom: "1px solid #334155", paddingBottom: "16px" }}>
+        <div>
+          <h1 style={{ margin: 0, color: "#38bdf8", fontSize: "24px" }}>Operationalyst-7</h1>
+          <p style={{ margin: "4px 0 0 0", color: "#94a3b8", fontSize: "14px" }}>Live Industrial ERP Audit Engine & Inventory Capital Recovery</p>
+        </div>
+        <nav style={{ display: "flex", gap: "12px" }}>
+          <button onClick={() => setActiveRoom("home")} style={{ padding: "8px 16px", borderRadius: "6px", border: "none", backgroundColor: activeRoom === "home" ? "#0284c7" : "#1e293b", color: "#fff", cursor: "pointer" }}>Home</button>
+          <button onClick={() => setActiveRoom("sandbox")} style={{ padding: "8px 16px", borderRadius: "6px", border: "none", backgroundColor: activeRoom === "sandbox" ? "#0284c7" : "#1e293b", color: "#fff", cursor: "pointer" }}>/sandbox</button>
+          <button onClick={() => setActiveRoom("sample")} style={{ padding: "8px 16px", borderRadius: "6px", border: "none", backgroundColor: activeRoom === "sample" ? "#0284c7" : "#1e293b", color: "#fff", cursor: "pointer" }}>Sample Audit</button>
+          <button onClick={() => setActiveRoom("methodology")} style={{ padding: "8px 16px", borderRadius: "6px", border: "none", backgroundColor: activeRoom === "methodology" ? "#0284c7" : "#1e293b", color: "#fff", cursor: "pointer" }}>Methodology</button>
+        </nav>
+      </header>
+
+      {activeRoom === "sandbox" && (
+        <main>
+          <div style={{ backgroundColor: "#1e293b", padding: "20px", borderRadius: "8px", marginBottom: "24px" }}>
+            <h2>Live Audit Engine Sandbox</h2>
+            <div style={{ display: "flex", gap: "16px", alignItems: "center", flexWrap: "wrap", marginBottom: "16px" }}>
+              <label style={{ cursor: "pointer", backgroundColor: "#0284c7", color: "#fff", padding: "10px 18px", borderRadius: "6px", fontWeight: 600 }}>
+                Upload Live ERP CSV / XLSX
+                <input type="file" accept=".csv,.xlsx,.xls" onChange={handleFileUpload} style={{ display: "none" }} />
+              </label>
+              <button onClick={handleExportDossier} style={{ backgroundColor: "#10b981", color: "#fff", padding: "10px 18px", borderRadius: "6px", border: "none", cursor: "pointer", fontWeight: 600 }}>
+                Download 6-Sheet Dossier (.xlsx)
+              </button>
+              <button onClick={() => setSandboxData(AMBATTUR_20_SKUS)} style={{ backgroundColor: "#475569", color: "#fff", padding: "10px 18px", borderRadius: "6px", border: "none", cursor: "pointer" }}>
+                Load Ambattur 20 Preset
+              </button>
+            </div>
+
+            {realSha256Hash && (
+              <div style={{ backgroundColor: "#0f172a", padding: "12px", borderRadius: "6px", marginBottom: "12px", fontSize: "14px" }}>
+                <strong>DELCERT Cryptographic SHA-256 Hash:</strong> <code style={{ color: "#38bdf8" }}>{realSha256Hash}</code>
+              </div>
+            )}
+
+            {strippedColumns.length > 0 && (
+              <div style={{ backgroundColor: "#7f1d1d", color: "#fca5a5", padding: "12px", borderRadius: "6px", marginBottom: "12px", fontSize: "14px" }}>
+                <strong>Stripped PII Columns:</strong> {strippedColumns.join(", ")}
+              </div>
+            )}
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px", marginTop: "16px" }}>
+              <div style={{ backgroundColor: "#0f172a", padding: "16px", borderRadius: "6px" }}>
+                <span style={{ color: "#94a3b8", fontSize: "12px" }}>TOTAL AUDITED VALUATION</span>
+                <h3 style={{ margin: "4px 0 0 0", color: "#f8fafc" }}>₹{totalValuation.toLocaleString("en-IN")}</h3>
+              </div>
+              <div style={{ backgroundColor: "#0f172a", padding: "16px", borderRadius: "6px" }}>
+                <span style={{ color: "#94a3b8", fontSize: "12px" }}>ANNUAL CARRYING BURN (22%)</span>
+                <h3 style={{ margin: "4px 0 0 0", color: "#ef4444" }}>₹{totalAnnualBurn.toLocaleString("en-IN")}</h3>
+              </div>
+              <div style={{ backgroundColor: "#0f172a", padding: "16px", borderRadius: "6px" }}>
+                <span style={{ color: "#94a3b8", fontSize: "12px" }}>AUDITED SKU COUNT</span>
+                <h3 style={{ margin: "4px 0 0 0", color: "#38bdf8" }}>{sandboxData.length}</h3>
+              </div>
+            </div>
+          </div>
+
+          <div style={{ backgroundColor: "#1e293b", padding: "20px", borderRadius: "8px" }}>
+            <h3>Audited Inventory Breakdown</h3>
+            <div style={{ overflowX: "auto" }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: "14px" }}>
+                <thead>
+                  <tr style={{ borderBottom: "1px solid #334155", color: "#94a3b8" }}>
+                    <th style={{ padding: "10px" }}>Part ID</th>
+                    <th style={{ padding: "10px" }}>Description</th>
+                    <th style={{ padding: "10px" }}>Qty</th>
+                    <th style={{ padding: "10px" }}>Cost (INR)</th>
+                    <th style={{ padding: "10px" }}>Book Value (INR)</th>
+                    <th style={{ padding: "10px" }}>Idle Days</th>
+                    <th style={{ padding: "10px" }}>Aging Bracket</th>
+                    <th style={{ padding: "10px" }}>Spares Shield</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {sandboxData.map((item, i) => (
+                    <tr key={i} style={{ borderBottom: "1px solid #334155" }}>
+                      <td style={{ padding: "10px", fontWeight: 600, color: "#38bdf8" }}>{item.partId}</td>
+                      <td style={{ padding: "10px" }}>{item.desc}</td>
+                      <td style={{ padding: "10px" }}>{item.qty}</td>
+                      <td style={{ padding: "10px" }}>₹{item.cost.toLocaleString("en-IN")}</td>
+                      <td style={{ padding: "10px" }}>₹{item.bookValue.toLocaleString("en-IN")}</td>
+                      <td style={{ padding: "10px" }}>{item.daysIdle}</td>
+                      <td style={{ padding: "10px" }}>{item.bracket}</td>
+                      <td style={{ padding: "10px" }}>{item.isProtectedSpare ? "🛡️ Protected" : "⚠️ Actionable"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      )}
+
+      {activeRoom !== "sandbox" && (
+        <main style={{ backgroundColor: "#1e293b", padding: "24px", borderRadius: "8px" }}>
+          <h2>Operationalyst-7 Audit Workspace</h2>
+          <p>Switch to <code>/sandbox</code> tab to perform live ERP file uploads, run Web Crypto SHA-256 DELCERT verification, and download 6-sheet audit dossiers.</p>
+        </main>
+      )}
+    </div>
+  );
+}
+Memo, type FormEvent, type ChangeEvent } from "react";
 import { processUploadedErpFile, exportSixSheetDossier, type AuditSessionResult, type ParsedSku } from "./utils/auditEngine";
 
 type RoomId = "home" | "sandbox" | "sample" | "methodology";
