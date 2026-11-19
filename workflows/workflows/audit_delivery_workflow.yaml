@@ -1,0 +1,84 @@
+main:
+  params: [args]
+  steps:
+    - init_pipeline:
+        assign:
+          - client_id: ${args.client_id}
+          - plant_name: ${args.plant_name}
+          - gcs_sanitized_csv_uri: ${args.gcs_sanitized_csv_uri}
+          - carrying_rate_pct: ${default(args.carrying_rate_pct, 20.0)}
+          - audit_fee_inr: 18000
+          - SLA_hours: 48
+          - audit_engine_url: "https://operationalyst-audit-engine-run-uc.a.run.app/api/audit/process"
+
+    - run_deterministic_engine:
+        call: http.post
+        args:
+          url: ${audit_engine_url}
+          auth:
+            type: OIDC
+          body:
+            client_id: ${client_id}
+            plant_name: ${plant_name}
+            gcs_csv_uri: ${gcs_sanitized_csv_uri}
+            carrying_rate_pct: ${carrying_rate_pct}
+        result: engine_response
+
+    - store_delcert_firestore:
+        call: googleapis.firestore.v1.projects.databases.documents.createDocument
+        args:
+          collectionId: "delcert_records"
+          parent: ${"projects/" + sys.get_env("GOOGLE_CLOUD_PROJECT_ID") + "/databases/(default)"}
+          documentId: ${engine_response.body.sha256_hash}
+          body:
+            fields:
+              clientId:
+                stringValue: ${client_id}
+              plantName:
+                stringValue: ${plant_name}
+              sha256Hash:
+                stringValue: ${engine_response.body.sha256_hash}
+              strippedColumnCount:
+                integerValue: ${engine_response.body.stripped_column_count}
+              item07SparesShieldCount:
+                integerValue: ${engine_response.body.item07_spares_shield_count}
+              dossierGcsUri:
+                stringValue: ${engine_response.body.dossier_gcs_uri}
+              createdAt:
+                stringValue: ${sys.now()}
+
+    - await_founder_signoff:
+        call: events.create_callback_endpoint
+        args:
+          http_callback_method: "POST"
+        result: callback_details
+        next: wait_for_founder_approval
+
+    - wait_for_founder_approval:
+        call: events.await_callback
+        args:
+          callback: ${callback_details}
+          timeout: 172800
+        result: approval_event
+
+    - deliver_final_dossier:
+        call: http.post
+        args:
+          url: "https://operationalyst-audit-engine-run-uc.a.run.app/api/audit/deliver"
+          auth:
+            type: OIDC
+          body:
+            client_id: ${client_id}
+            sha256_hash: ${engine_response.body.sha256_hash}
+            approver: "C. Jones Snowin"
+            dossier_gcs_uri: ${engine_response.body.dossier_gcs_uri}
+            approval_timestamp: ${approval_event.time}
+        result: delivery_result
+
+    - return_status:
+        return:
+          status: "SUCCESS"
+          audit_fee_inr: ${audit_fee_inr}
+          sha256_delcert: ${engine_response.body.sha256_hash}
+          dossier_url: ${engine_response.body.dossier_gcs_uri}
+          founder_signoff: "C. Jones Snowin"
