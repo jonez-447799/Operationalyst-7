@@ -262,6 +262,29 @@ const IcebergEmblem = () => (
   </div>
 );
 
+const FounderAvatar = ({ size = "md" }: { size?: "sm" | "md" }) => {
+  const [imgOk, setImgOk] = useState<boolean>(true);
+  const cls = size === "sm" ? "w-9 h-9 text-[11px]" : "w-12 h-12 text-xs";
+
+  if (imgOk) {
+    return (
+      <img
+        src="/founder.jpg"
+        alt="C. Jones Snowin"
+        onError={() => setImgOk(false)}
+        className={`${cls} rounded-full object-cover border border-amber-400/60 bg-slate-800 shrink-0`}
+      />
+    );
+  }
+  return (
+    <div
+      className={`${cls} rounded-full bg-slate-800 border border-amber-400/50 flex items-center justify-center font-mono font-bold text-amber-300 shrink-0`}
+    >
+      CJS
+    </div>
+  );
+};
+
 const SAMPLE_HITLIST_ROWS = [
   { partId: "PRG-4402-SS", desc: "CNC Machined Flange Housing SS316", days: 378, qty: 185, cost: 4200, val: 777000, burn: 170940, isSpare: false, action: "Supplier Credit Swap / Alternate Assembly Use" },
   { partId: "HSG-910-ALU", desc: "Die-Cast Gearbox Cover Housing (Rev-A)", days: 264, qty: 220, cost: 1900, val: 418000, burn: 91960, isSpare: false, action: "OEM Drawing Change (ECN) Recovery Claim" },
@@ -313,6 +336,8 @@ export default function App() {
   const [auditModalOpen, setAuditModalOpen] = useState<boolean>(false);
   const [walkthroughOpen, setWalkthroughOpen] = useState<boolean>(false);
   const [walkStep, setWalkStep] = useState<number>(0);
+  const [isPlayingWalk, setIsPlayingWalk] = useState<boolean>(true);
+  const [hasVideoFile, setHasVideoFile] = useState<boolean>(false);
 
   const [sampleMode, setSampleMode] = useState<SampleMode>("modeB");
   const [hitlistFilter, setHitlistFilter] = useState<HitlistFilter>("all");
@@ -345,6 +370,14 @@ export default function App() {
       window.removeEventListener("hashchange", syncRoute);
     };
   }, []);
+
+  useEffect(() => {
+    if (!walkthroughOpen || hasVideoFile || !isPlayingWalk) return;
+    const timer = window.setInterval(() => {
+      setWalkStep((prev) => (prev + 1) % 3);
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, [walkthroughOpen, hasVideoFile, isPlayingWalk]);
 
   const navigateRoom = (room: RoomId, customPath?: string) => {
     const paths: Record<RoomId, string> = {
@@ -591,11 +624,10 @@ export default function App() {
                   </div>
                 </div>
 
+                {/* FOUNDER PORTRAIT + EMBEDDED 60-SEC WALKTHROUGH PLAYER TRIGGER */}
                 <div className="p-4 rounded-xl bg-[#111827] border border-white/10 flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-3.5">
-                    <div className="w-11 h-11 rounded-full bg-slate-800 border border-amber-400/50 flex items-center justify-center font-mono font-bold text-xs text-amber-300 shrink-0">
-                      CJS
-                    </div>
+                    <FounderAvatar size="md" />
                     <div>
                       <div className="text-xs sm:text-sm font-bold text-white">
                         Reviewed by C. Jones Snowin · Founder
@@ -609,11 +641,12 @@ export default function App() {
                   <button
                     onClick={() => {
                       setWalkStep(0);
+                      setIsPlayingWalk(true);
                       setWalkthroughOpen(true);
                     }}
-                    className="px-3.5 py-2 rounded-md bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-xs font-semibold text-white whitespace-nowrap"
+                    className="px-3.5 py-2 rounded-md bg-white/[0.09] hover:bg-white/[0.15] border border-white/20 text-xs font-semibold text-white whitespace-nowrap"
                   >
-                    ▶ 60-Sec Walkthrough
+                    ▶ Watch 60-Sec Walkthrough
                   </button>
                 </div>
               </div>
@@ -655,7 +688,7 @@ export default function App() {
                           Engineering Benchmark Preview · 20-SKU Ambattur CNC Register
                         </div>
                         <h2 className="text-lg font-extrabold text-slate-950 mt-0.5">
-                          Working Capital &amp; Slow/Non-Moving Stock Schedule
+                          Working Capital & Slow/Non-Moving Stock Schedule
                         </h2>
                       </div>
                       <div className="text-right font-mono text-[11px] text-slate-600">
@@ -1507,15 +1540,18 @@ export default function App() {
 
       <footer className="no-print bg-[#070B14] border-t border-white/10 py-10">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-1">
-            <div className="text-xs sm:text-sm font-bold text-white">
-              C. Jones Snowin · Founder, Operationalyst (Snowin Ventures, Chennai)
+          <div className="flex items-center gap-3.5">
+            <FounderAvatar size="sm" />
+            <div className="space-y-0.5">
+              <div className="text-xs sm:text-sm font-bold text-white">
+                C. Jones Snowin · Founder, Operationalyst (Snowin Ventures, Chennai)
+              </div>
+              <p className="text-xs text-slate-400">
+                Udyam MSME: <span className="font-mono text-slate-300">UDYAM-TN-02-0444630</span> · 0% GST Bill of
+                Supply · <span className="font-mono text-slate-200">jonessnowin@operationalyst.com</span> ·{" "}
+                <span className="font-mono text-slate-200">+91 90805 40047</span>
+              </p>
             </div>
-            <p className="text-xs text-slate-400">
-              Udyam MSME: <span className="font-mono text-slate-300">UDYAM-TN-02-0444630</span> · 0% GST Bill of Supply
-              · <span className="font-mono text-slate-200">jonessnowin@operationalyst.com</span> ·{" "}
-              <span className="font-mono text-slate-200">+91 90805 40047</span>
-            </p>
           </div>
 
           <div className="flex flex-wrap gap-5 text-xs text-slate-300">
@@ -1535,78 +1571,111 @@ export default function App() {
         </div>
       </footer>
 
+      {/* EMBEDDED 60-SECOND WALKTHROUGH VIDEO & AUTO-PLAYER MODAL */}
       {walkthroughOpen && (
         <div className="no-print fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-2xl rounded-2xl bg-[#111827] border border-white/15 p-7 space-y-6 shadow-2xl">
-            <div className="flex items-start justify-between border-b border-white/10 pb-4">
-              <div>
-                <div className="text-xs font-mono text-emerald-400">60-SECOND WORKFLOW WALKTHROUGH</div>
-                <h3 className="text-xl font-bold text-white mt-1">
-                  How C. Jones Snowin Audits Your 5-Column Stock Sheet
-                </h3>
+          <div className="w-full max-w-2xl rounded-2xl bg-[#111827] border border-white/15 p-6 sm:p-7 space-y-5 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+              <div className="flex items-center gap-3">
+                <FounderAvatar size="sm" />
+                <div>
+                  <div className="text-xs font-mono text-emerald-400">60-SECOND FOUNDER WALKTHROUGH</div>
+                  <h3 className="text-base sm:text-lg font-bold text-white">
+                    How C. Jones Snowin Audits Your 5-Column Stock Sheet
+                  </h3>
+                </div>
               </div>
               <button onClick={() => setWalkthroughOpen(false)} className="text-slate-400 hover:text-white text-lg">
                 ✕
               </button>
             </div>
 
-            <div className="grid grid-cols-3 gap-2 text-xs font-mono">
-              {[
-                "0:00 · 5-Col Export",
-                "0:20 · CNC Spares Guard",
-                "0:40 · 6-Sheet .XLSX + A4",
-              ].map((label, idx) => (
-                <button
-                  key={label}
-                  onClick={() => setWalkStep(idx)}
-                  className={`py-2 px-3 rounded-lg border text-left ${
-                    walkStep === idx
-                      ? "bg-white/15 border-white/30 text-white font-bold"
-                      : "bg-[#0B1120] border-white/10 text-slate-400"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            {/* Auto-detects /walkthrough.mp4 in public/ folder; otherwise runs interactive auto-player */}
+            <video
+              src="/walkthrough.mp4"
+              controls
+              autoPlay
+              playsInline
+              onLoadedData={() => setHasVideoFile(true)}
+              onError={() => setHasVideoFile(false)}
+              className={hasVideoFile ? "w-full rounded-xl border border-white/15 bg-black aspect-video" : "hidden"}
+            />
 
-            <div className="p-6 rounded-xl bg-[#0B1120] border border-white/10 space-y-3 text-sm text-slate-200">
-              {walkStep === 0 && (
-                <>
-                  <div className="font-bold text-white text-base">
-                    Step 1: Export 5 Anonymous Columns from Tally Prime, SAP, or Excel
+            {!hasVideoFile && (
+              <div className="space-y-4">
+                <div className="grid grid-cols-3 gap-2 text-xs font-mono">
+                  {[
+                    "0:00 · 5-Col Export",
+                    "0:20 · CNC Spares Guard",
+                    "0:40 · 6-Sheet .XLSX + A4",
+                  ].map((label, idx) => (
+                    <button
+                      key={label}
+                      onClick={() => {
+                        setWalkStep(idx);
+                        setIsPlayingWalk(false);
+                      }}
+                      className={`py-2 px-3 rounded-lg border text-left transition-all ${
+                        walkStep === idx
+                          ? "bg-white/15 border-amber-400/60 text-white font-bold"
+                          : "bg-[#0B1120] border-white/10 text-slate-400"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="p-6 rounded-xl bg-[#0B1120] border border-white/10 space-y-4 text-sm text-slate-200 min-h-[165px] flex flex-col justify-between">
+                  {walkStep === 0 && (
+                    <div className="space-y-2">
+                      <div className="font-bold text-white text-base">
+                        Step 1 (0:00–0:20): Export 5 Anonymous Columns from Tally Prime or SAP
+                      </div>
+                      <p className="text-slate-300 leading-relaxed">
+                        Your stores or accounts desk exports only Part ID, Description, Closing Qty, Unit Cost, and
+                        Last Movement Date. Supplier names, customer names, and GSTINs stay out—keeping purchase
+                        sources 100% confidential.
+                      </p>
+                    </div>
+                  )}
+                  {walkStep === 1 && (
+                    <div className="space-y-2">
+                      <div className="font-bold text-white text-base">
+                        Step 2 (0:20–0:40): Ledger Tie-Out &amp; Item 07 CNC Spares Protection
+                      </div>
+                      <p className="text-slate-300 leading-relaxed">
+                        We agree total book value to your Stock Summary, clean mixed DD-MM-YYYY dates, calculate your
+                        22% annual OD + space burn, and isolate vital spindle bearings, servo cables, and sensors onto
+                        a protected &ldquo;Do Not Scrap&rdquo; register.
+                      </p>
+                    </div>
+                  )}
+                  {walkStep === 2 && (
+                    <div className="space-y-2">
+                      <div className="font-bold text-white text-base">
+                        Step 3 (0:40–1:00): 6-Sheet Excel Hitlist + White A4 Brief in 48 Hours
+                      </div>
+                      <p className="text-slate-300 leading-relaxed">
+                        Within 48 hours, you receive the 6-sheet `.XLSX` workbook and printable A4 Schedule A brief,
+                        walked through live in 30 minutes by C. Jones Snowin—backed by our ₹2.5L leak guarantee and
+                        14-day signed purge.
+                      </p>
+                    </div>
+                  )}
+
+                  <div className="flex items-center justify-between pt-2 border-t border-white/[0.06] text-xs font-mono text-slate-400">
+                    <button
+                      onClick={() => setIsPlayingWalk((p) => !p)}
+                      className="text-white hover:text-amber-400 font-semibold"
+                    >
+                      {isPlayingWalk ? "❚❚ Pause Auto-Play" : "▶ Resume Auto-Play"}
+                    </button>
+                    <span>Slide {walkStep + 1} of 3</span>
                   </div>
-                  <p className="text-slate-300 leading-relaxed">
-                    Your stores or accounts desk exports only Part ID, Description, Closing Qty, Unit Cost, and Last
-                    Movement Date. Supplier names, customer names, and GSTINs stay out—so purchase sources remain 100%
-                    private.
-                  </p>
-                </>
-              )}
-              {walkStep === 1 && (
-                <>
-                  <div className="font-bold text-white text-base">
-                    Step 2: Ledger Reconciliation &amp; Item 07 CNC Breakdown Spares Shield
-                  </div>
-                  <p className="text-slate-300 leading-relaxed">
-                    We tie total value back to your Stock Summary, clean mixed DD-MM-YYYY dates, quantify your 22%
-                    annual OD + rack holding cost, and isolate vital spindle bearings, servo cables, and sensors onto a
-                    protected &ldquo;Do Not Scrap&rdquo; schedule.
-                  </p>
-                </>
-              )}
-              {walkStep === 2 && (
-                <>
-                  <div className="font-bold text-white text-base">
-                    Step 3: 6-Sheet Excel Hitlist + 2-Page White A4 Brief in 48 Hours
-                  </div>
-                  <p className="text-slate-300 leading-relaxed">
-                    Within 48 hours, you receive the full 6-sheet `.XLSX` workbook and printable A4 Schedule A brief,
-                    walked through live in 30 minutes by founder C. Jones Snowin—followed by signed 14-day file purge.
-                  </p>
-                </>
-              )}
-            </div>
+                </div>
+              </div>
+            )}
 
             <div className="flex flex-wrap items-center justify-between gap-3">
               <button
