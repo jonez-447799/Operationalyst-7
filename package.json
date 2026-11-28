@@ -4,8 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "tsx server.ts",
-    "build": "vite build",
+    "dev": "node scripts/generate-assets.js && tsx server.ts",
+    "build": "node scripts/generate-assets.js && tsc && vite build",
+    "postinstall": "node scripts/generate-assets.js",
     "start": "node server.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
