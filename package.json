@@ -2,7 +2,46 @@
   "name": "react-example",
   "private": true,
   "version": "0.0.0",
+  "type": "module"{
+  "name": "react-example",
+  "private": true,
+  "version": "0.0.0",
   "type": "module",
+  "scripts": {
+    "dev": "node scripts/generate-assets.js && tsx server.ts",
+    "build": "node scripts/generate-assets.js && tsc && vite build",
+    "postinstall": "node scripts/generate-assets.js",
+    "start": "node server.ts",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "@tailwindcss/vite": "^4.1.14",
+    "@types/d3": "^7.4.3",
+    "@types/qrcode": "^1.5.6",
+    "@vitejs/plugin-react": "^5.0.4",
+    "d3": "^7.9.0",
+    "dotenv": "^17.2.3",
+    "eslint": "^10.14.0",
+    "express": "^4.21.2",
+    "firebase": "^13.3.0",
+    "lucide-react": "^1.16.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "wouter": "^3.7.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.0.4",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.1"
+  }
+},
   "scripts": {
     "dev": "tsx server.ts",
     "build": "vite build",
