@@ -98,7 +98,7 @@ def run_7_rule_erp_sanitizer(
     df: pl.DataFrame,
     audit_as_of: date,
     protected_spare_skus: list[str] = DEFAULT_PROTECTED_SPARE_SKUS,
-    ghost_stock_threshold_qty: Decimal = Decimal("5.0"),
+    ghost_stock_threshold_qty: Decimal = Decimal("500.0"),
 ) -> SanitizerReport:
     raw_sha = sha256_canonical(df.to_dicts())
 
@@ -178,32 +178,42 @@ def run_7_rule_erp_sanitizer(
         ),
     )
 
-    reconciled_sum = Decimal("0")
-    for row in clean_df.iter_rows(named=True):
-        val = row.get("stock_value_inr")
-        if val is not None:
-            reconciled_sum += Decimal(str(val))
+    for row in clean_df.select(
+        ["sku_code", "item_name", "qty_on_hand", "unit_cost_inr", "last_movement_date", "is_protected_spare"]
+    ).to_dicts():
+        SanitizedErpRow.model_validate(row)
 
-    idle_sum = Decimal("0")
-    for row in clean_df.filter(pl.col("is_dead_stock_180d")).iter_rows(named=True):
-        val = row.get("stock_value_inr")
-        if val is not None:
-            idle_sum += Decimal(str(val))
+    reconciled_sum = sum(
+        (Decimal(str(v)) for v in clean_df["stock_value_inr"].to_list()),
+        Decimal("0"),
+    )
 
-    shielded_sum = Decimal("0")
-    for row in clean_df.filter(pl.col("is_protected_spare")).iter_rows(named=True):
-        val = row.get("stock_value_inr")
-        if val is not None:
-            shielded_sum += Decimal(str(val))
+    idle_sum = sum(
+        (
+            Decimal(str(v))
+            for v in clean_df.filter(pl.col("is_dead_stock_180d") & ~pl.col("is_protected_spare"))[
+                "stock_value_inr"
+            ].to_list()
+        ),
+        Decimal("0"),
+    )
+
+    shielded_sum = sum(
+        (
+            Decimal(str(v))
+            for v in clean_df.filter(pl.col("is_protected_spare"))["stock_value_inr"].to_list()
+        ),
+        Decimal("0"),
+    )
 
     rules_applied = (
-        "R1_REQUIRED_COLUMNS",
-        "R2_NO_FLOAT_DRIFT",
-        "R3_SKU_NAME_SANITIZATION",
-        "R4_POKA_YOKE_SP2210_SHIELD",
-        "R5_Deduplication",
-        "R6_STOCK_VALUATION",
-        "R7_DEAD_STOCK_FLAGGING",
+        "R1_SCHEMA",
+        "R2_WHITESPACE_SKU_NORM",
+        "R3_NON_NEG_GRN_SP2210",
+        "R4_GHOST_STOCK_QUARANTINE",
+        "R5_DEDUP",
+        "R6_DECIMAL_38_6",
+        "R7_DEAD_STOCK_180D_FLAG",
     )
 
     clean_sha = sha256_canonical(clean_df.to_dicts())
@@ -233,12 +243,27 @@ class PokaYokeReleaseGateInput(BaseModel):
     delcert_purge_scheduled_utc: datetime
     audit_completed_utc: datetime
 
+    @model_validator(mode="before")
+    @classmethod
+    def coerce_gate_decimals(cls, data: object) -> object:
+        if not isinstance(data, dict):
+            return data
+        out = dict(data)
+        for k in ("reconciled_stock_value_inr", "reported_total_value_inr"):
+            if k in out:
+                out[k] = parse_strict_decimal(out[k])
+        return out
+
     @model_validator(mode="after")
-    def validate_poka_yoke_rules(self) -> PokaYokeReleaseGateInput:
+    def enforce_all_8_gates(self) -> PokaYokeReleaseGateInput:
         failures: list[str] = []
 
-        if self.workbook_sheet_count != 6:
-            failures.append(f"G2_SHEET_COUNT_INVALID (got {self.workbook_sheet_count}, expected 6)")
+        is_valid_hex = lambda h: len(h) == 64 and all(c in "0123456789abcdefABCDEF" for c in h)
+        if not (is_valid_hex(self.raw_input_sha256) and is_valid_hex(self.clean_output_sha256)):
+            failures.append("G1_PROVENANCE_HASH_INVALID")
+
+        if self.workbook_sheet_count != 8:
+            failures.append("G2_WORKBOOK_SHEET_COUNT_NOT_8")
 
         if not self.cfo_brief_present:
             failures.append("G3_CFO_BRIEF_MISSING")
