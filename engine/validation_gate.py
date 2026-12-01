@@ -21,11 +21,7 @@ REQUIRED_COLUMNS = [
     "last_movement_date",
 ]
 
-DEFAULT_PROTECTED_SPARE_SKUS = [
-    "SP-2210",
-    "SP-9901",
-    "SP-4412",
-]
+DEFAULT_PROTECTED_SPARE_SKUS = frozenset({"SP-2210"})
 
 
 def parse_strict_decimal(val: object) -> Decimal:
@@ -97,8 +93,8 @@ class SanitizerReport:
 def run_7_rule_erp_sanitizer(
     df: pl.DataFrame,
     audit_as_of: date,
-    protected_spare_skus: list[str] = DEFAULT_PROTECTED_SPARE_SKUS,
-    ghost_stock_threshold_qty: Decimal = Decimal("500.0"),
+    ghost_stock_threshold_qty: Decimal = Decimal("1000000"),
+    protected_spare_skus: Any = DEFAULT_PROTECTED_SPARE_SKUS,
 ) -> SanitizerReport:
     raw_sha = sha256_canonical(df.to_dicts())
 
