@@ -19,7 +19,6 @@ REQUIRED_COLUMNS = [
     "qty_on_hand",
     "unit_cost_inr",
     "last_movement_date",
-    "is_protected_spare",
 ]
 
 DEFAULT_PROTECTED_SPARE_SKUS = [
@@ -66,64 +65,33 @@ def sha256_canonical(obj: Any) -> str:
     return hashlib.sha256(json_str.encode("utf-8")).hexdigest()
 
 
-def strip_vendor_identifier(raw_name: str, client_salt: str = "test_salt") -> str:
-    """Strip vendor tags or salt prefix from item names."""
-    if not raw_name:
-        return ""
-    if " - " in raw_name:
-        return raw_name.split(" - ", 1)[-1].strip()
-    return raw_name.strip()
+def strip_vendor_identifier(vendor_name: str, client_salt: str = "") -> str:
+    """Client-side SHA-256 vendor stripping so raw vendor names never enter audit store."""
+    normalized = f"{client_salt.strip()}::{vendor_name.strip().upper()}".encode("utf-8")
+    return "VND_" + hashlib.sha256(normalized).hexdigest()[:16].upper()
 
 
-class PokaYokeReleaseGateInput(BaseModel):
-    model_config = ConfigDict(extra="forbid", freeze=True)
+class SanitizedErpRow(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
 
-    sku_code: StrictStr
-    item_name: StrictStr
+    sku_code: StrictStr = Field(min_length=1, max_length=64)
+    item_name: StrictStr = Field(min_length=1, max_length=256)
     qty_on_hand: Decimal
     unit_cost_inr: Decimal
-    last_movement_date: StrictStr
+    last_movement_date: date
     is_protected_spare: StrictBool = False
-
-    @model_validator(mode="before")
-    @classmethod
-    def validate_raw_fields(cls, data: object) -> object:
-        if not isinstance(data, dict):
-            raise ValueError("Payload item must be a dictionary")
-        qty = parse_strict_decimal(data.get("qty_on_hand"))
-        cost = parse_strict_decimal(data.get("unit_cost_inr"))
-        raw_sku = data.get("sku_code")
-        if not isinstance(raw_sku, str) or not raw_sku.strip():
-            raise ValueError("sku_code cannot be empty")
-        raw_name = data.get("item_name")
-        if not isinstance(raw_name, str) or not raw_name.strip():
-            raise ValueError("item_name cannot be empty")
-        raw_date = data.get("last_movement_date")
-        if not isinstance(raw_date, str):
-            raise ValueError("last_movement_date must be a valid ISO date string")
-        try:
-            datetime.strptime(raw_date, "%Y-%m-%d")
-        except ValueError as exc:
-            raise ValueError(f"Invalid ISO date '{raw_date}'") from exc
-
-        mutable_data = dict(data)
-        mutable_data["qty_on_hand"] = qty
-        mutable_data["unit_cost_inr"] = cost
-        mutable_data["sku_code"] = raw_sku.strip().upper()
-        mutable_data["item_name"] = raw_name.strip()
-        return mutable_data
-
-
-SanitizedErpRow = dict[str, Any]
 
 
 @dataclass(frozen=True)
 class SanitizerReport:
     clean_df: pl.DataFrame
     quarantine_df: pl.DataFrame
+    raw_input_sha256: str
+    clean_output_sha256: str
+    reconciled_stock_value_inr: Decimal
+    idle_180d_value_inr: Decimal
     shielded_spares_value_inr: Decimal
-    rules_applied: list[str]
-    checksum: str
+    rules_applied: tuple[str, ...]
 
 
 def run_7_rule_erp_sanitizer(
@@ -210,55 +178,132 @@ def run_7_rule_erp_sanitizer(
         ),
     )
 
+    reconciled_sum = Decimal("0")
+    for row in clean_df.iter_rows(named=True):
+        val = row.get("stock_value_inr")
+        if val is not None:
+            reconciled_sum += Decimal(str(val))
+
+    idle_sum = Decimal("0")
+    for row in clean_df.filter(pl.col("is_dead_stock_180d")).iter_rows(named=True):
+        val = row.get("stock_value_inr")
+        if val is not None:
+            idle_sum += Decimal(str(val))
+
     shielded_sum = Decimal("0")
     for row in clean_df.filter(pl.col("is_protected_spare")).iter_rows(named=True):
         val = row.get("stock_value_inr")
         if val is not None:
             shielded_sum += Decimal(str(val))
 
-    rules_applied = [
+    rules_applied = (
         "R1_REQUIRED_COLUMNS",
         "R2_NO_FLOAT_DRIFT",
         "R3_SKU_NAME_SANITIZATION",
         "R4_POKA_YOKE_SP2210_SHIELD",
-        "R5_DEDUPLICATION",
+        "R5_Deduplication",
         "R6_STOCK_VALUATION",
         "R7_DEAD_STOCK_FLAGGING",
-    ]
+    )
 
-    checksum = sha256_canonical(clean_df.to_dicts())
+    clean_sha = sha256_canonical(clean_df.to_dicts())
 
     return SanitizerReport(
         clean_df=clean_df,
         quarantine_df=quarantine_df,
+        raw_input_sha256=raw_sha,
+        clean_output_sha256=clean_sha,
+        reconciled_stock_value_inr=reconciled_sum,
+        idle_180d_value_inr=idle_sum,
         shielded_spares_value_inr=shielded_sum,
         rules_applied=rules_applied,
-        checksum=checksum,
     )
 
 
+class PokaYokeReleaseGateInput(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
+
+    raw_input_sha256: StrictStr
+    clean_output_sha256: StrictStr
+    workbook_sheet_count: int
+    cfo_brief_present: StrictBool
+    sp_2210_shield_verified: StrictBool
+    reconciled_stock_value_inr: Decimal
+    reported_total_value_inr: Decimal
+    delcert_purge_scheduled_utc: datetime
+    audit_completed_utc: datetime
+
+    @model_validator(mode="after")
+    def validate_poka_yoke_rules(self) -> PokaYokeReleaseGateInput:
+        failures: list[str] = []
+
+        if self.workbook_sheet_count != 6:
+            failures.append(f"G2_SHEET_COUNT_INVALID (got {self.workbook_sheet_count}, expected 6)")
+
+        if not self.cfo_brief_present:
+            failures.append("G3_CFO_BRIEF_MISSING")
+
+        if not self.sp_2210_shield_verified:
+            failures.append("G4_SP2210_SHIELD_UNVERIFIED")
+
+        if self.reconciled_stock_value_inr != self.reported_total_value_inr:
+            failures.append(
+                f"G5_MATH_MISMATCH: ledger={self.reconciled_stock_value_inr} != reported={self.reported_total_value_inr}"
+            )
+
+        if self.reconciled_stock_value_inr < Decimal("0"):
+            failures.append("G6_NEGATIVE_TOTAL_VALUE")
+
+        purge_utc = (
+            self.delcert_purge_scheduled_utc.replace(tzinfo=timezone.utc)
+            if self.delcert_purge_scheduled_utc.tzinfo is None
+            else self.delcert_purge_scheduled_utc.astimezone(timezone.utc)
+        )
+        audit_utc = (
+            self.audit_completed_utc.replace(tzinfo=timezone.utc)
+            if self.audit_completed_utc.tzinfo is None
+            else self.audit_completed_utc.astimezone(timezone.utc)
+        )
+
+        if purge_utc <= audit_utc:
+            failures.append("G7_DELCERT_PURGE_NOT_AFTER_AUDIT")
+
+        if purge_utc > audit_utc + timedelta(days=14):
+            failures.append("G8_DELCERT_WINDOW_EXCEEDS_14_DAYS")
+
+        if failures:
+            raise ValueError("Poka-Yoke Release Blocked: " + "; ".join(failures))
+        return self
+
+
+@dataclass(frozen=True)
+class OperationalystSlaSchedule:
+    idempotency_key: str
+    intake_utc: datetime
+    intake_ist: datetime
+    sku_teaser_24h_due_ist: datetime
+    diagnostic_48h_due_ist: datetime
+    delcert_14d_purge_utc: datetime
+
+
 def build_op_workflow_schedule(
-    records: list[dict[str, Any]],
-    start_time: datetime | None = None,
-) -> list[dict[str, Any]]:
-    """Build operational workflow schedule."""
-    if start_time is None:
-        start_time = datetime.now(timezone.utc)
-
-    schedule: list[dict[str, Any]] = []
-    current_time = start_time
-
-    for idx, rec in enumerate(records):
-        item_schedule = {
-            "step_id": idx + 1,
-            "record": rec,
-            "scheduled_time": current_time.isoformat(),
-            "status": "PENDING",
-        }
-        schedule.append(item_schedule)
-        current_time += timedelta(minutes=15)
-
-    return schedule
+    plant_code: str,
+    raw_input_sha256: str,
+    intake_timestamp: datetime,
+) -> OperationalystSlaSchedule:
+    if intake_timestamp.tzinfo is None:
+        raise ValueError("intake_timestamp must be timezone-aware (UTC or Asia/Kolkata)")
+    intake_utc = intake_timestamp.astimezone(timezone.utc)
+    intake_ist = intake_utc.astimezone(IST)
+    idem_key = sha256_canonical({"plant_code": plant_code.strip().upper(), "raw_sha256": raw_input_sha256})
+    return OperationalystSlaSchedule(
+        idempotency_key=f"OP01_{idem_key}",
+        intake_utc=intake_utc,
+        intake_ist=intake_ist,
+        sku_teaser_24h_due_ist=intake_ist + timedelta(hours=24),
+        diagnostic_48h_due_ist=intake_ist + timedelta(hours=48),
+        delcert_14d_purge_utc=intake_utc + timedelta(days=14),
+    )
 
 
 class InventoryRecord(BaseModel):
