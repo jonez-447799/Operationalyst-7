@@ -25,4 +25,4 @@ jobs:
 
     - name: Run validation gate tests
       run: |
-        pytest -v tests/test_validation_gate.py
+        PYTHONPATH=. pytest -v tests/test_validation_gate.py
