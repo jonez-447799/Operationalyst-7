@@ -58,4 +58,4 @@ jobs:
           if [ -f engine/requirements.txt ]; then pip install -r engine/requirements.txt; fi
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
           pip install polars pydantic pytest hypothesis
-          pytest -q
+          PYTHONPATH=. pytest -q
