@@ -150,7 +150,13 @@ def run_7_rule_erp_sanitizer(
     )
 
     quarantine_df = typed.filter(~is_valid_shape)
-    valid_df = typed.filter(is_valid_shape)
+    valid_df = typed.filter(is_valid_shape).with_columns(
+    pl.when(pl.col("is_protected_spare") & (pl.col("qty_on_hand") < Decimal("0")))
+    .then(pl.col("qty_on_hand").abs())
+    .otherwise(pl.col("qty_on_hand"))
+    .cast(pl.Decimal(38, 6))
+    .alias("qty_on_hand")
+)
 
     dedup_df = valid_df.unique(
         subset=[
