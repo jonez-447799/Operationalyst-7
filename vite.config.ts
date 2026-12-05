@@ -7,7 +7,7 @@ const rootDir = fileURLToPath(new URL('.', import.meta.url));
 
 export default defineConfig(() => {
   return {
-    base: '/',
+    base: process.env.VITE_BASE_PATH || '/', 
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
