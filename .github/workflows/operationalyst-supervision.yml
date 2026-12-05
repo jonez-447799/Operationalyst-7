@@ -1,0 +1,61 @@
+name: Operationalyst Supervision Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  supervision-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Operationalyst-7
+        uses: actions/checkout@v4
+
+      - name: Check for merge conflict markers
+        run: |
+          if grep -rnE '^(<<<<<<<|=======|>>>>>>>)' src engine tests 2>/dev/null; then
+            echo "Merge conflict markers found."
+            exit 1
+          fi
+
+      - name: Check Data Separation Law in UI
+        run: |
+          if [ -d src ]; then
+            if grep -rnE 'OP-2026-001|9\.87 Cr|44\.62L|27\.40L' src 2>/dev/null; then
+              echo "DATA SEPARATION VIOLATION: Internal QA batch values found in src/."
+              exit 1
+            fi
+          fi
+
+      - name: Setup Node.js
+        if: hashFiles('package.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install and build frontend
+        if: hashFiles('package.json') != ''
+        run: |
+          npm ci
+          npm run build
+
+      - name: Setup Python (runs once engine/ and tests/ are pushed)
+        if: hashFiles('tests/**') != ''
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run deterministic math test suite
+        if: hashFiles('tests/**') != ''
+        run: |
+          if [ -f engine/requirements.txt ]; then pip install -r engine/requirements.txt; fi
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install pytest hypothesis
+          pytest -q
