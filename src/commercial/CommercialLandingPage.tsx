@@ -19,7 +19,6 @@ import {
   ExternalLink,
   User,
   Mail,
-  Linkedin,
   HelpCircle,
   AlertCircle,
   Building2,
@@ -1418,7 +1417,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                 data-testid="founder-contact-linkedin-link"
                 className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/30 text-cyan-300 hover:text-white inline-flex items-center gap-2 transition"
               >
-                <Linkedin className="w-3.5 h-3.5 text-cyan-400" />
+                <ExternalLink className="w-3.5 h-3.5 text-cyan-400" />
                 <span>LinkedIn Profile (C. Jones Snowin)</span>
               </a>
             </div>

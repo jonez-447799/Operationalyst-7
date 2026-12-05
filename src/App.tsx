@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import * as XLSX from 'xlsx';
+import { SampleAuditPage } from './commercial/SampleAuditPage';
 import {
   ShieldCheck,
   TrendingDown,
@@ -63,6 +64,28 @@ const FREIGHT_LEAKS = [
 ];
 
 export default function App() {
+  const pathnameLower = typeof window !== 'undefined'
+    ? window.location.pathname.toLowerCase()
+    : '';
+  const explicitParam = typeof window !== 'undefined'
+    ? new URLSearchParams(window.location.search).get('view')?.toLowerCase()
+    : null;
+  const isDedicatedAuditRoute =
+    pathnameLower === '/audit' || explicitParam === 'sample-audit';
+
+  if (isDedicatedAuditRoute) {
+    return (
+      <SampleAuditPage
+        onBackToHome={() => {
+          window.location.href = '/';
+        }}
+        onOpenPlatform={() => {
+          window.location.href = '/?view=platform';
+        }}
+      />
+    );
+  }
+
   const [activeNav, setActiveNav] = useState<'overview' | 'sandbox' | 'brief' | 'pricing'>('overview');
   const [activeTab, setActiveTab] = useState<string>('01_Exec_Health');
   const [showModal, setShowModal] = useState<boolean>(false);

@@ -6,6 +6,7 @@
 export interface RawErpRow {
   skuId?: string;
   itemDescription?: string;
+  description?: string;
   category?: string;
   stockQty?: string | number;
   unitCost?: string | number;
@@ -13,7 +14,9 @@ export interface RawErpRow {
   ageDays?: string | number;
   lastMovementDate?: string;
   uom?: string;
+  storageLocation?: string;
   isCriticalSpare?: boolean | string;
+  isCriticalCncSpare?: boolean | string;
   leadTimeDays?: string | number;
   minSafetyQty?: string | number;
 }
@@ -27,6 +30,7 @@ export interface QuarantinedRow {
 export interface NormalizedErpRow {
   skuId: string;
   itemDescription: string;
+  description: string;
   category: string;
   stockQty: number;
   unitCost: number;
@@ -35,9 +39,11 @@ export interface NormalizedErpRow {
   lastMovementDate: string;
   uom: string;
   isCriticalSpare: boolean;
+  isCriticalCncSpare: boolean;
   leadTimeDays: number;
   minSafetyQty: number;
   totalBookValue: number;
+  totalValue: number;
 }
 
 export interface NormalizationResult {
@@ -58,6 +64,7 @@ export interface EngineP1Result {
     bOver365: number;
   };
   scrapRecoveryPotential: number;
+  criticalCncSparesShieldedCount: number;
   criticalSpareRestockAlerts: {
     skuId: string;
     itemDescription: string;
@@ -195,11 +202,17 @@ export function normalizeErpStockRegister(rows: RawErpRow[]): NormalizationResul
     const ageDays = parseIndianNumber(raw.ageDays) || 0;
     const leadTimeDays = parseIndianNumber(raw.leadTimeDays) || 0;
     const minSafetyQty = parseIndianNumber(raw.minSafetyQty) || 0;
-    const isCriticalSpare = Boolean(raw.isCriticalSpare) || (typeof raw.isCriticalSpare === 'string' && raw.isCriticalSpare.toLowerCase() === 'true');
+    const criticalValue = raw.isCriticalSpare ?? raw.isCriticalCncSpare;
+    const isCriticalSpare =
+      Boolean(criticalValue) ||
+      (typeof criticalValue === 'string' && ['true', '1', 'yes'].includes(criticalValue.toLowerCase()));
+    const itemDescription = raw.itemDescription || raw.description || skuId;
+    const totalBookValue = stockQty * unitCost;
 
     validRows.push({
       skuId,
-      itemDescription: raw.itemDescription || skuId,
+      itemDescription,
+      description: itemDescription,
       category: raw.category || 'GENERAL',
       stockQty,
       unitCost,
@@ -208,16 +221,21 @@ export function normalizeErpStockRegister(rows: RawErpRow[]): NormalizationResul
       lastMovementDate: parseErpDate(raw.lastMovementDate),
       uom: raw.uom || 'Nos',
       isCriticalSpare,
+      isCriticalCncSpare: isCriticalSpare,
       leadTimeDays,
       minSafetyQty,
-      totalBookValue: stockQty * unitCost,
+      totalBookValue,
+      totalValue: totalBookValue,
     });
   }
 
   return { validRows, quarantinedRows };
 }
 
-export function runEngineP1DeadStockCaroAndAs2(rows: NormalizedErpRow[]): EngineP1Result {
+export function runEngineP1DeadStockCaroAndAs2(
+  rows: NormalizedErpRow[],
+  _auditDate?: string
+): EngineP1Result {
   let totalInventoryValue = 0;
   let deadStockValueOver180d = 0;
   let slowMovingValue91to180d = 0;
@@ -231,6 +249,7 @@ export function runEngineP1DeadStockCaroAndAs2(rows: NormalizedErpRow[]): Engine
   };
 
   const criticalSpareRestockAlerts: EngineP1Result['criticalSpareRestockAlerts'] = [];
+  let criticalCncSparesShieldedCount = 0;
 
   for (const item of rows) {
     const val = item.totalBookValue;
@@ -243,14 +262,16 @@ export function runEngineP1DeadStockCaroAndAs2(rows: NormalizedErpRow[]): Engine
       slowMovingValue91to180d += val;
     } else if (item.ageDays <= 365) {
       as2Buckets.b181to365 += val;
-      deadStockValueOver180d += val;
+      if (!item.isCriticalSpare) deadStockValueOver180d += val;
     } else {
       as2Buckets.bOver365 += val;
-      deadStockValueOver180d += val;
+      if (!item.isCriticalSpare) deadStockValueOver180d += val;
     }
 
-    if (item.ageDays > 180) {
+    if (item.ageDays > 180 && !item.isCriticalSpare) {
       scrapRecoveryPotential += item.stockQty * item.nrvFloorPrice;
+    } else if (item.ageDays > 180 && item.isCriticalSpare) {
+      criticalCncSparesShieldedCount++;
     }
 
     const needsRestock = item.stockQty < item.minSafetyQty;
@@ -277,6 +298,7 @@ export function runEngineP1DeadStockCaroAndAs2(rows: NormalizedErpRow[]): Engine
     caroBankDpExposure75PctHaircut,
     as2Buckets,
     scrapRecoveryPotential,
+    criticalCncSparesShieldedCount,
     criticalSpareRestockAlerts,
   };
 }

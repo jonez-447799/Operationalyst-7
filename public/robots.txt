@@ -16,4 +16,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://www.operationalyst.com/sitemap.xml
+Sitemap: https://operationalyst.in/sitemap.xml
