@@ -26,6 +26,7 @@
   "exclude": [
     "node_modules",
     "_neuralsync_backup",
-    "dist"
+    "dist",
+    "scripts"
   ]
 }
