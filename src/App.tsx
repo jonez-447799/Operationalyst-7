@@ -767,16 +767,16 @@ export default function App() {
 
               <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 space-y-4">
                 <div className="text-xs font-mono text-amber-400 font-bold uppercase">Stage 3</div>
-                <h3 className="text-base font-bold text-white">Core 48-Hr Stock & Freight Audit</h3>
-                <div className="text-2xl font-extrabold text-white">₹45,000 Fixed</div>
+               <h3 className="text-base font-bold text-white"></h3>Standard 48-Hr Audit</div >h3>{/*  <h3 className="text-base font-bold text-white">TESTCore 48-Hr Stock & Freight Audit</h3> */}`
+                <div className="text-2xl font-extrabold text-white">₹4₹14,999 Fixed</div>{/* 5,000 Fixed</div> */}`
                 <p className="text-xs text-slate-400 leading-relaxed">0% GST Bill of Supply. Backed by 10x Leak Identification Guarantee (at least ₹5L–₹10L verified leak or ₹0 fee).</p>
               </div>
 
               <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 space-y-4">
                 <div className="text-xs font-mono text-amber-400 font-bold uppercase">Stage 4</div>
-                <h3 className="text-base font-bold text-white">Quarterly Bank DP & Stock Hygiene Retainer</h3>
-                <div className="text-2xl font-extrabold text-white">₹18,000 / Qtr</div>
-                <p className="text-xs text-slate-400 leading-relaxed">Pre-audits stock registers ahead of quarterly CARO 3(ii)(b) bank stock statement filings.</p>
+                <h3 className="text-base font-bold text-whitMonthly Control Tower</h3>{/* e">Quarterly Bank DP & Stock Hygiene Retainer</h3> */}`
+                <div className="text-2xl font-extrabold text-white">₹1₹24,999 / mo</div>{/* 8,000 / Qtr</div> */}`
+                <p className="text-xs text-slate-400 leading-relaxed">0% GST Bill of Supply</p>p>{/* Pre-audits stock registers ahead of quarterly CARO 3(ii)(b) bank stock statement filings.</p> */}`
               </div>
             </div>
 
