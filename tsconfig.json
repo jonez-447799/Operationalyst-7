@@ -27,6 +27,9 @@
     "node_modules",
     "_neuralsync_backup",
     "dist",
-    "scripts"
+    "scripts",
+    ".agent",
+    ".agents",
+    ".gemini"
   ]
 }
