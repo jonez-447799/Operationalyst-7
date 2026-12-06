@@ -2,9 +2,9 @@ name: Operationalyst Supervision & Mathematical Invariants Gate
 
 on:
   push:
-    branches: [ master ]
+    branches: [ main ]
   pull_request:
-    branches: [ master ]
+    branches: [ main ]
   schedule:
     - cron: '0 0 * * 0'
   workflow_dispatch:
@@ -45,7 +45,5 @@ jobs:
         run: |
           echo "## Operationalyst AI Executive Supervision Scorecard" >> $GITHUB_STEP_SUMMARY
           echo "- **Math Precision**: 100% Invariants Verified (6-Stage Equations)" >> $GITHUB_STEP_SUMMARY
-          echo "- **5-Column Schema**: Validated (Part_ID, Part_Description, Closing_Stock_Qty, Unit_Cost_INR, Last_Movement_Date)" >> $GITHUB_STEP_SUMMARY
+          echo "- **5-Column Schema**: Validated (Part_ID, Part_Description, Closing_Stock, Average_Price, Total_Value)" >> $GITHUB_STEP_SUMMARY
           echo "- **Secret Audit**: Clean (Zero Leak Signatures)" >> $GITHUB_STEP_SUMMARY
-          echo "- **Client Privacy Standard**: 100% In-Browser Computation & Local Storage" >> $GITHUB_STEP_SUMMARY
-          echo "- **Production Build**: Verified (\`dist/\` Compiled Successfully)" >> $GITHUB_STEP_SUMMARY
