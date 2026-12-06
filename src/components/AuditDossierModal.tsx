@@ -101,7 +101,7 @@ Certified for working capital rationalization and inventory clearance.`;
             <div>
               <h2 className="text-base font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
                 <span>Executive Inventory Audit Dossier</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-bold border border-emerald-300 dark:border-emerald-800">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-bold border border-amber-300 dark:border-amber-800">
                   Certified
                 </span>
               </h2>
@@ -219,8 +219,8 @@ Certified for working capital rationalization and inventory clearance.`;
                   Inventory Ageing Distribution
                 </h3>
                 <div className="grid grid-cols-4 gap-2 text-xs font-mono">
-                  <div className="p-2.5 rounded bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/40">
-                    <div className="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold">0 - 30 Days (Fast)</div>
+                  <div className="p-2.5 rounded bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/40">
+                    <div className="text-[10px] text-amber-700 dark:text-amber-400 font-bold">0 - 30 Days (Fast)</div>
                     <div className="font-bold mt-1 text-neutral-900 dark:text-neutral-100">{formatCurrency(summary.ageingBreakdown.range0_30, currency)}</div>
                     <div className="text-[10px] text-neutral-500">{summary.ageingBreakdown.range0_30_pct}%</div>
                   </div>
@@ -256,7 +256,7 @@ Certified for working capital rationalization and inventory clearance.`;
                   <div className="text-[11px] text-neutral-400 font-mono">Internal Audit Verification:</div>
                   <div className="font-bold text-neutral-800 dark:text-neutral-200 mt-4 border-b border-neutral-300 dark:border-neutral-700 pb-1 flex items-center justify-between">
                     <span>Audit Committee Certified</span>
-                    <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                    <ShieldCheck className="w-4 h-4 text-amber-600" />
                   </div>
                   <div className="text-[10px] text-neutral-400 mt-1">Stock Engine SHA-256 Validated</div>
                 </div>
@@ -266,17 +266,17 @@ Certified for working capital rationalization and inventory clearance.`;
           ) : (
             /* WhatsApp Shareable Digest */
             <div className="max-w-xl mx-auto space-y-4">
-              <div className="p-5 rounded-xl border border-emerald-500/30 bg-emerald-50/50 dark:bg-neutral-900 shadow-md space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-emerald-500/20">
+              <div className="p-5 rounded-xl border border-amber-500/30 bg-amber-50/50 dark:bg-neutral-900 shadow-md space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-amber-500/20">
                   <div className="flex items-center gap-2">
-                    <Send className="w-4 h-4 text-emerald-600" />
+                    <Send className="w-4 h-4 text-amber-600" />
                     <span className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
                       WhatsApp Mobile Card Preview
                     </span>
                   </div>
                   <button
                     onClick={copyDigest}
-                    className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-sm"
+                    className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-sm"
                   >
                     {copiedDigest ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copiedDigest ? 'Copied to Clipboard!' : 'Copy Formatted Digest'}</span>
@@ -294,7 +294,7 @@ Certified for working capital rationalization and inventory clearance.`;
         {/* Footer */}
         <div className="p-4 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950/70 flex items-center justify-between">
           <div className="text-xs text-neutral-500 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span className="w-2 h-2 rounded-full bg-amber-500"></span>
             <span>Signed with SHA-256 Audit Seal</span>
           </div>
 
@@ -308,7 +308,7 @@ Certified for working capital rationalization and inventory clearance.`;
             </button>
             <button
               onClick={copyDigest}
-              className="px-4 py-2 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 transition-colors shadow-sm"
+              className="px-4 py-2 text-xs font-bold rounded-lg bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1.5 transition-colors shadow-sm"
             >
               <Share2 className="w-4 h-4" />
               <span>{copiedDigest ? 'Copied!' : 'Share to WhatsApp'}</span>

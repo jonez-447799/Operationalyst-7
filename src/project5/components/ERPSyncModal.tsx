@@ -93,8 +93,8 @@ export const ERPSyncModal: React.FC<ERPSyncModalProps> = ({
       </div>
 
       {syncSuccessMsg && (
-        <div className="p-3.5 rounded-xl border border-emerald-800/80 bg-emerald-950/30 text-emerald-300 text-xs flex items-center gap-2 animate-in fade-in">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="p-3.5 rounded-xl border border-amber-800/80 bg-amber-950/30 text-amber-300 text-xs flex items-center gap-2 animate-in fade-in">
+          <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
           <span>{syncSuccessMsg}</span>
         </div>
       )}
@@ -117,7 +117,7 @@ export const ERPSyncModal: React.FC<ERPSyncModalProps> = ({
                     <Server className="w-4 h-4 text-amber-500" />
                     <span className="font-bold text-sm text-neutral-200">{conn.system}</span>
                   </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">
                     {conn.status}
                   </span>
                 </div>

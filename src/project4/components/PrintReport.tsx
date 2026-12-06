@@ -45,7 +45,7 @@ export const PrintReport: React.FC<PrintReportProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={handlePrint}
-            className="flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold shadow-md"
+            className="flex items-center gap-1.5 px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white rounded-lg text-xs font-bold shadow-md"
           >
             <Printer className="w-4 h-4" />
             <span>Print or Save to PDF</span>
@@ -59,7 +59,7 @@ export const PrintReport: React.FC<PrintReportProps> = ({
         <div className="border-b-2 border-slate-900 pb-4 mb-6">
           <div className="flex justify-between items-start">
             <div>
-              <span className="text-xs uppercase tracking-widest font-black text-emerald-700">
+              <span className="text-xs uppercase tracking-widest font-black text-amber-700">
                 Official Bin Audit Certificate • Project 4
               </span>
               <h1 className="text-2xl font-black text-slate-950 tracking-tight">

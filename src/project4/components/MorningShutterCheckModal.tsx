@@ -103,7 +103,7 @@ export const MorningShutterCheckModal: React.FC<MorningShutterCheckModalProps> =
                 key={b.id}
                 className={`p-3.5 rounded-xl border transition ${
                   st === 'passed'
-                    ? 'bg-emerald-950/30 border-emerald-500/40'
+                    ? 'bg-amber-950/30 border-amber-500/40'
                     : 'bg-slate-950 border-slate-800'
                 }`}
               >
@@ -129,8 +129,8 @@ export const MorningShutterCheckModal: React.FC<MorningShutterCheckModalProps> =
                       onClick={() => handleSetStatus(b.id, 'passed')}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold font-mono flex items-center gap-1 cursor-pointer transition ${
                         st === 'passed'
-                          ? 'bg-emerald-500 text-slate-950 shadow-sm'
-                          : 'bg-slate-800 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30'
+                          ? 'bg-amber-500 text-slate-950 shadow-sm'
+                          : 'bg-slate-800 hover:bg-amber-600/30 text-amber-300 border border-amber-500/30'
                       }`}
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
@@ -168,7 +168,7 @@ export const MorningShutterCheckModal: React.FC<MorningShutterCheckModalProps> =
             }}
             className={`px-4 py-2 rounded-xl font-bold flex items-center gap-2 cursor-pointer transition shadow-md ${
               isAllClear || isApproved
-                ? 'bg-emerald-600 hover:bg-emerald-500 text-white'
+                ? 'bg-amber-600 hover:bg-amber-500 text-white'
                 : 'bg-amber-600 hover:bg-amber-500 text-white'
             }`}
           >

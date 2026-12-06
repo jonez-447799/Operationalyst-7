@@ -78,7 +78,14 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
   const fetchServerGovernanceData = useCallback(async () => {
     setLoadingServerAudit(true);
     try {
-      const res = await fetch('/api/audit-events?limit=100');
+      const headers: Record<string, string> = {};
+      if (typeof window !== 'undefined') {
+        const ak = window.sessionStorage.getItem('operationalyst_founder_admin_key_v1');
+        const pt = window.sessionStorage.getItem('operationalyst_plant_token_v1');
+        if (ak) headers['x-admin-key'] = ak;
+        if (pt) headers['x-plant-token'] = pt;
+      }
+      const res = await fetch('/api/audit-events?limit=100', { headers });
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data.events)) {
@@ -183,7 +190,7 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-neutral-200 dark:border-neutral-800">
         <div>
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-emerald-600" />
+            <ShieldCheck className="w-5 h-5 text-amber-600" />
             <h1 className="text-xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
               Security, Server Governance Audit Trail &amp; System Hub
             </h1>
@@ -194,8 +201,8 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
         </div>
 
         <div className="flex items-center gap-2 text-xs font-mono">
-          <span className="px-2.5 py-1 rounded bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+          <span className="px-2.5 py-1 rounded bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-amber-500" />
             <span>Server Governance Synced</span>
           </span>
         </div>
@@ -219,7 +226,7 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
         </div>
         <div className="p-4 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm">
           <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-500">Active Plant Sync Status</div>
-          <div className="mt-1 text-sm font-mono font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+          <div className="mt-1 text-sm font-mono font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
             <Server className="w-4 h-4" />
             <span>{serverCounters.activePlantSyncStatus}</span>
           </div>
@@ -294,7 +301,7 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
           onClick={() => setActiveSection('diagnostics')}
           className={`px-3 py-1.5 font-medium rounded-md transition-colors flex items-center gap-1.5 ${
             activeSection === 'diagnostics'
-              ? 'bg-emerald-600 text-white shadow-sm'
+              ? 'bg-amber-600 text-white shadow-sm'
               : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100'
           }`}
         >
@@ -363,7 +370,7 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
                 <div className="p-2.5 rounded bg-neutral-50 dark:bg-neutral-800/40 flex items-center justify-between">
                   <span>Edit Stock Items</span>
                   {permissions.canEditStock ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    <CheckCircle2 className="w-4 h-4 text-amber-600" />
                   ) : (
                     <span className="text-neutral-400 font-mono text-[10px]">Restricted</span>
                   )}
@@ -372,7 +379,7 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
                 <div className="p-2.5 rounded bg-neutral-50 dark:bg-neutral-800/40 flex items-center justify-between">
                   <span>Modify Cutoff Rules</span>
                   {permissions.canEditRules ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    <CheckCircle2 className="w-4 h-4 text-amber-600" />
                   ) : (
                     <span className="text-neutral-400 font-mono text-[10px]">Restricted</span>
                   )}
@@ -381,7 +388,7 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
                 <div className="p-2.5 rounded bg-neutral-50 dark:bg-neutral-800/40 flex items-center justify-between">
                   <span>Import Tally Files</span>
                   {permissions.canImportTally ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    <CheckCircle2 className="w-4 h-4 text-amber-600" />
                   ) : (
                     <span className="text-neutral-400 font-mono text-[10px]">Restricted</span>
                   )}
@@ -390,7 +397,7 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
                 <div className="p-2.5 rounded bg-neutral-50 dark:bg-neutral-800/40 flex items-center justify-between">
                   <span>Export Financial Reports</span>
                   {permissions.canExportReports ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    <CheckCircle2 className="w-4 h-4 text-amber-600" />
                   ) : (
                     <span className="text-neutral-400 font-mono text-[10px]">Restricted</span>
                   )}
@@ -409,7 +416,7 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-neutral-100 dark:border-neutral-800">
               <div>
                 <h2 className="text-sm font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
-                  <Server className="w-4 h-4 text-emerald-500" />
+                  <Server className="w-4 h-4 text-amber-500" />
                   <span>Live Server-Persisted Governance Audit Trail (/api/audit-events)</span>
                 </h2>
                 <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
@@ -471,7 +478,7 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
                             {ev.category}
                           </span>
                         </td>
-                        <td className="py-2.5 px-3 uppercase text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">
+                        <td className="py-2.5 px-3 uppercase text-[11px] text-amber-600 dark:text-amber-400 font-bold">
                           {ev.plantId}
                         </td>
                         <td className="py-2.5 px-3 font-sans text-neutral-700 dark:text-neutral-300">
@@ -535,7 +542,7 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
                       <td className="py-2.5 px-3 font-sans text-neutral-700 dark:text-neutral-300">
                         {log.details}
                       </td>
-                      <td className="py-2.5 px-3 text-right text-emerald-600 dark:text-emerald-400 text-[11px]">
+                      <td className="py-2.5 px-3 text-right text-amber-600 dark:text-amber-400 text-[11px]">
                         {log.hash}
                       </td>
                     </tr>
@@ -640,7 +647,7 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
       {activeSection === 'mfa' && (
         <div className="border border-neutral-200 dark:border-neutral-800 rounded-lg p-5 bg-white dark:bg-neutral-900 shadow-sm max-w-xl">
           <div className="flex items-center gap-2">
-            <Key className="w-4 h-4 text-emerald-600" />
+            <Key className="w-4 h-4 text-amber-600" />
             <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
               Multi-Factor Authentication (TOTP / Google Authenticator)
             </h3>
@@ -659,7 +666,7 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
                   Current Session: {mfaVerified ? 'Authenticated (Valid for 8 hours)' : 'Verification Required'}
                 </div>
               </div>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">
+              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">
                 ACTIVE
               </span>
             </div>
@@ -701,18 +708,18 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
             {/* Endpoint 1 */}
             <div className="p-3 rounded bg-neutral-950 text-neutral-200 border border-neutral-800 text-xs font-mono">
               <div className="flex items-center justify-between text-neutral-400 pb-2 border-b border-neutral-800">
-                <span className="text-emerald-400 font-bold">GET /api/v1/factory/dead-stock-summary</span>
+                <span className="text-amber-400 font-bold">GET /api/v1/factory/dead-stock-summary</span>
                 <button
                   onClick={() => handleCopy('curl -X GET https://factory.ambattur.local/api/v1/factory/dead-stock-summary -H "Authorization: Bearer factory_token_2026"', 'ep1')}
                   className="hover:text-white flex items-center gap-1 text-[11px]"
                 >
-                  {copiedEndpoint === 'ep1' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                  {copiedEndpoint === 'ep1' ? <Check className="w-3 h-3 text-amber-400" /> : <Copy className="w-3 h-3" />}
                   <span>Copy cURL</span>
                 </button>
               </div>
               <div className="mt-2 text-neutral-400 text-[11px]">
                 Response 200 OK:
-                <pre className="mt-1 text-emerald-300">
+                <pre className="mt-1 text-amber-300">
 {`{
   "as_of_date": "2026-10-01",
   "stock_on_books_inr": 645650,
@@ -753,7 +760,7 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-neutral-100 dark:border-neutral-800">
               <div>
                 <h2 className="text-sm font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-emerald-500" />
+                  <ShieldCheck className="w-4 h-4 text-amber-500" />
                   <span>Comprehensive Security &amp; Data Privacy Health Audit</span>
                 </h2>
                 <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
@@ -764,7 +771,7 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
               <button
                 onClick={handleRunSecurityScan}
                 disabled={testStatus.running}
-                className="px-3 py-1.5 text-xs font-semibold rounded-md bg-emerald-600 hover:bg-emerald-500 text-white transition-colors flex items-center gap-1.5 self-start sm:self-auto shadow-sm"
+                className="px-3 py-1.5 text-xs font-semibold rounded-md bg-amber-600 hover:bg-amber-500 text-white transition-colors flex items-center gap-1.5 self-start sm:self-auto shadow-sm"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${testStatus.running ? 'animate-spin' : ''}`} />
                 <span>{testStatus.running ? 'Executing Self-Test...' : 'Run Security Self-Test'}</span>
@@ -772,21 +779,21 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
             </div>
 
             {/* Overall Score Banner */}
-            <div className="mt-4 p-3.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/80 flex items-center justify-between">
+            <div className="mt-4 p-3.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/80 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-xs">
+                <div className="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-xs">
                   ✓
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-emerald-950 dark:text-emerald-200">
+                  <div className="text-xs font-bold text-amber-950 dark:text-amber-200">
                     All 6 Core Security Controls Active &amp; Verified
                   </div>
-                  <div className="text-[11px] text-emerald-700 dark:text-emerald-400 font-mono">
+                  <div className="text-[11px] text-amber-700 dark:text-amber-400 font-mono">
                     SHA-256 Benchmark Latency: {testStatus.latencyMs}ms · Last audited: {testStatus.lastRan}
                   </div>
                 </div>
               </div>
-              <span className="hidden sm:inline-block px-2.5 py-1 text-[11px] font-mono font-bold rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300">
+              <span className="hidden sm:inline-block px-2.5 py-1 text-[11px] font-mono font-bold rounded bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300">
                 100% PASS
               </span>
             </div>
@@ -796,10 +803,10 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
               <div className="p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/40 space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-neutral-900 dark:text-neutral-100 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                    <CheckCircle2 className="w-4 h-4 text-amber-500" />
                     1. Hardware AES-256-GCM Vault
                   </span>
-                  <span className="text-[10px] font-mono font-bold text-emerald-500">OPERATIONAL</span>
+                  <span className="text-[10px] font-mono font-bold text-amber-500">OPERATIONAL</span>
                 </div>
                 <p className="text-[11px] text-neutral-500 dark:text-neutral-400 pl-5">
                   Web Crypto API (<code className="font-mono text-[10px]">window.crypto.subtle</code>) encrypts data client-side before storage with 12-byte random IVs.
@@ -809,10 +816,10 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
               <div className="p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/40 space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-neutral-900 dark:text-neutral-100 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                    <CheckCircle2 className="w-4 h-4 text-amber-500" />
                     2. PBKDF2 Key Derivation
                   </span>
-                  <span className="text-[10px] font-mono font-bold text-emerald-500">100,000 ROUNDS</span>
+                  <span className="text-[10px] font-mono font-bold text-amber-500">100,000 ROUNDS</span>
                 </div>
                 <p className="text-[11px] text-neutral-500 dark:text-neutral-400 pl-5">
                   Derives vault master keys using 100,000 iterations of SHA-256 and industrial factory salt to prevent brute-force attacks.
@@ -822,10 +829,10 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
               <div className="p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/40 space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-neutral-900 dark:text-neutral-100 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                    <CheckCircle2 className="w-4 h-4 text-amber-500" />
                     3. Storage Tamper Watchdog
                   </span>
-                  <span className="text-[10px] font-mono font-bold text-emerald-500">CHECKSUM VERIFIED</span>
+                  <span className="text-[10px] font-mono font-bold text-amber-500">CHECKSUM VERIFIED</span>
                 </div>
                 <p className="text-[11px] text-neutral-500 dark:text-neutral-400 pl-5">
                   SHA-256 HMAC checksum computed on write. Any external tampering in localStorage is immediately flagged and quarantined.
@@ -835,10 +842,10 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
               <div className="p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/40 space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-neutral-900 dark:text-neutral-100 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                    <CheckCircle2 className="w-4 h-4 text-amber-500" />
                     4. Inactivity Session Lock
                   </span>
-                  <span className="text-[10px] font-mono font-bold text-emerald-500">15-MIN TIMEOUT</span>
+                  <span className="text-[10px] font-mono font-bold text-amber-500">15-MIN TIMEOUT</span>
                 </div>
                 <p className="text-[11px] text-neutral-500 dark:text-neutral-400 pl-5">
                   Guards unattended factory terminals by automatically locking the vault and requiring master PIN re-entry.
@@ -848,10 +855,10 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
               <div className="p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/40 space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-neutral-900 dark:text-neutral-100 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                    <CheckCircle2 className="w-4 h-4 text-amber-500" />
                     5. HTTP &amp; Browser Headers
                   </span>
-                  <span className="text-[10px] font-mono font-bold text-emerald-500">ENFORCED</span>
+                  <span className="text-[10px] font-mono font-bold text-amber-500">ENFORCED</span>
                 </div>
                 <p className="text-[11px] text-neutral-500 dark:text-neutral-400 pl-5">
                   Strict-origin referrer policy, <code className="font-mono text-[10px]">X-Content-Type-Options: nosniff</code>, and hardware sensor blocking in &lt;head&gt;.
@@ -861,10 +868,10 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
               <div className="p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/40 space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-neutral-900 dark:text-neutral-100 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                    <CheckCircle2 className="w-4 h-4 text-amber-500" />
                     6. GDPR Data Privacy Shield
                   </span>
-                  <span className="text-[10px] font-mono font-bold text-emerald-500">ARTICLE 32</span>
+                  <span className="text-[10px] font-mono font-bold text-amber-500">ARTICLE 32</span>
                 </div>
                 <p className="text-[11px] text-neutral-500 dark:text-neutral-400 pl-5">
                   Pseudonymization mode (<code className="font-mono text-[10px]">ANON-SKU-***</code>) prevents proprietary formulation leakage during external buyer audits.
@@ -904,7 +911,7 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
 
           <div className="p-4 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm">
             <span className="text-xs text-neutral-500 uppercase tracking-wider">System Uptime</span>
-            <div className="mt-2 text-2xl font-mono font-bold text-emerald-600 dark:text-emerald-400">
+            <div className="mt-2 text-2xl font-mono font-bold text-amber-600 dark:text-amber-400">
               99.99%
             </div>
             <p className="mt-1 text-[11px] text-neutral-400">Continuous in-memory sync</p>

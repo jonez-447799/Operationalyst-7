@@ -54,11 +54,11 @@ export const LegalGovernanceModal: React.FC<LegalGovernanceModalProps> = ({
         {/* Modal Header */}
         <div className="px-5 sm:px-7 py-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-5 h-5 text-emerald-400" />
+            <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-5 h-5 text-amber-400" />
             </div>
             <div>
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-400 block">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-400 block">
                 B2B MANUFACTURING DATA GOVERNANCE &amp; LEGAL TERMS
               </span>
               <h2
@@ -88,7 +88,7 @@ export const LegalGovernanceModal: React.FC<LegalGovernanceModalProps> = ({
             onClick={() => setActiveTab('privacy')}
             className={`px-4 py-2.5 rounded-t-xl font-mono text-xs font-bold inline-flex items-center gap-2 border-b-2 transition cursor-pointer ${
               activeTab === 'privacy'
-                ? 'border-emerald-400 text-emerald-300 bg-slate-900/90'
+                ? 'border-amber-400 text-amber-300 bg-slate-900/90'
                 : 'border-transparent text-slate-400 hover:text-white'
             }`}
           >
@@ -102,7 +102,7 @@ export const LegalGovernanceModal: React.FC<LegalGovernanceModalProps> = ({
             onClick={() => setActiveTab('terms')}
             className={`px-4 py-2.5 rounded-t-xl font-mono text-xs font-bold inline-flex items-center gap-2 border-b-2 transition cursor-pointer ${
               activeTab === 'terms'
-                ? 'border-emerald-400 text-emerald-300 bg-slate-900/90'
+                ? 'border-amber-400 text-amber-300 bg-slate-900/90'
                 : 'border-transparent text-slate-400 hover:text-white'
             }`}
           >
@@ -124,7 +124,7 @@ export const LegalGovernanceModal: React.FC<LegalGovernanceModalProps> = ({
             </div>
             <a
               href="mailto:joneszz2004@gmail.com"
-              className="text-emerald-300 hover:text-emerald-200 inline-flex items-center gap-1.5 font-bold"
+              className="text-amber-300 hover:text-amber-200 inline-flex items-center gap-1.5 font-bold"
             >
               <Mail className="w-3.5 h-3.5" />
               <span>joneszz2004@gmail.com</span>
@@ -145,13 +145,13 @@ export const LegalGovernanceModal: React.FC<LegalGovernanceModalProps> = ({
               <div className="grid grid-cols-1 gap-4">
                 {/* Rule 1 */}
                 <div className="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1.5">
-                  <div className="flex items-center gap-2 font-mono font-bold text-emerald-300 text-xs uppercase">
-                    <FileText className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <div className="flex items-center gap-2 font-mono font-bold text-amber-300 text-xs uppercase">
+                    <FileText className="w-4 h-4 text-amber-400 shrink-0" />
                     <span>1. Step 1 Zero-File Collection</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-300">
                     Initial Pilot Audit inquiries collect only business contact and plant qualification metadata (
-                    <code className="text-emerald-300 font-mono text-xs">
+                    <code className="text-amber-300 font-mono text-xs">
                       fullName, workEmail, phoneOrWhatsapp, companyName, plantLocation, roleTitle, erpSystem, approxSkuCount, primaryChallenge
                     </code>
                     ). Prospective manufacturing buyers are never asked to upload confidential ERP spreadsheets during initial inquiry submission.
@@ -160,13 +160,13 @@ export const LegalGovernanceModal: React.FC<LegalGovernanceModalProps> = ({
 
                 {/* Rule 2 */}
                 <div className="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1.5">
-                  <div className="flex items-center gap-2 font-mono font-bold text-emerald-300 text-xs uppercase">
-                    <Lock className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <div className="flex items-center gap-2 font-mono font-bold text-amber-300 text-xs uppercase">
+                    <Lock className="w-4 h-4 text-amber-400 shrink-0" />
                     <span>{'2. Step 2 Data Minimization & Anonymization'}</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-300">
                     Approved Pilot Audits require only the 5 standard inventory columns:{' '}
-                    <code className="text-emerald-300 font-mono text-xs">
+                    <code className="text-amber-300 font-mono text-xs">
                       Part_ID, Part_Description, Closing_Stock_Qty, Unit_Cost_INR, Last_Movement_Date
                     </code>
                     . Proprietary vendor names, customer names, and exact internal engineering drawing numbers may be masked or anonymized prior to upload while preserving full mathematical accuracy.
@@ -175,8 +175,8 @@ export const LegalGovernanceModal: React.FC<LegalGovernanceModalProps> = ({
 
                 {/* Rule 3 */}
                 <div className="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1.5">
-                  <div className="flex items-center gap-2 font-mono font-bold text-emerald-300 text-xs uppercase">
-                    <Cpu className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <div className="flex items-center gap-2 font-mono font-bold text-amber-300 text-xs uppercase">
+                    <Cpu className="w-4 h-4 text-amber-400 shrink-0" />
                     <span>3. Zero Third-Party AI Model Training</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-300">
@@ -186,15 +186,15 @@ export const LegalGovernanceModal: React.FC<LegalGovernanceModalProps> = ({
 
                 {/* Rule 4 */}
                 <div className="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1.5">
-                  <div className="flex items-center gap-2 font-mono font-bold text-emerald-300 text-xs uppercase">
-                    <Trash2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <div className="flex items-center gap-2 font-mono font-bold text-amber-300 text-xs uppercase">
+                    <Trash2 className="w-4 h-4 text-amber-400 shrink-0" />
                     <span>{'4. 14-Day Post-Audit Purge & Deletion Rights'}</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-300">
                     Pilot datasets are purged within 14 days of findings handover unless ongoing workspace retention is explicitly requested in writing by the client, or immediately upon email request to{' '}
                     <a
                       href="mailto:joneszz2004@gmail.com"
-                      className="text-emerald-300 underline font-mono"
+                      className="text-amber-300 underline font-mono"
                     >
                       joneszz2004@gmail.com
                     </a>
@@ -239,8 +239,8 @@ export const LegalGovernanceModal: React.FC<LegalGovernanceModalProps> = ({
 
                 {/* Term 3 */}
                 <div className="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1.5">
-                  <div className="flex items-center gap-2 font-mono font-bold text-emerald-300 text-xs uppercase">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <div className="flex items-center gap-2 font-mono font-bold text-amber-300 text-xs uppercase">
+                    <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
                     <span>3. No Automatic Subscription Lock-In</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-300">
@@ -258,7 +258,7 @@ export const LegalGovernanceModal: React.FC<LegalGovernanceModalProps> = ({
             Questions or bilateral NDA requests:{' '}
             <a
               href="mailto:joneszz2004@gmail.com"
-              className="text-emerald-300 hover:underline"
+              className="text-amber-300 hover:underline"
             >
               joneszz2004@gmail.com
             </a>
@@ -272,7 +272,7 @@ export const LegalGovernanceModal: React.FC<LegalGovernanceModalProps> = ({
                   onClose();
                   onRequestAudit();
                 }}
-                className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <span>Request a Pilot Audit</span>
                 <ArrowRight className="w-3.5 h-3.5" />

@@ -187,7 +187,7 @@ export const DailyOTIFSparkline: React.FC<{
       {/* Sparkline Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-2.5">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+          <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
             <Activity className="w-4 h-4" />
           </div>
           <div>
@@ -217,7 +217,7 @@ export const DailyOTIFSparkline: React.FC<{
           </div>
           <div className="bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">
             <span className="text-slate-400 text-[10px] block">Momentum:</span>
-            <span className={`font-bold ${momentum >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+            <span className={`font-bold ${momentum >= 0 ? 'text-amber-400' : 'text-rose-400'}`}>
               {momentum >= 0 ? `+${momentum}%` : `${momentum}%`}
             </span>
           </div>
@@ -233,8 +233,8 @@ export const DailyOTIFSparkline: React.FC<{
           >
             <defs>
               <linearGradient id="otifDailyGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#10b981" stopOpacity={0.4} />
-                <stop offset="95%" stopColor="#10b981" stopOpacity={0.0} />
+                <stop offset="5%" stopColor="#f59e0b" stopOpacity={0.4} />
+                <stop offset="95%" stopColor="#f59e0b" stopOpacity={0.0} />
               </linearGradient>
             </defs>
 
@@ -287,7 +287,7 @@ export const DailyOTIFSparkline: React.FC<{
                     <div className="flex items-baseline justify-between font-mono pt-0.5">
                       <span className="text-slate-400 text-[11px]">Daily OTIF Score:</span>
                       <span className={`font-black text-sm ${
-                        d.otif >= 70 ? 'text-emerald-400' : d.otif >= 50 ? 'text-amber-400' : 'text-rose-400'
+                        d.otif >= 70 ? 'text-amber-400' : d.otif >= 50 ? 'text-amber-400' : 'text-rose-400'
                       }`}>
                         {d.otif}%
                       </span>
@@ -312,7 +312,7 @@ export const DailyOTIFSparkline: React.FC<{
               type="monotone"
               dataKey="otif"
               name="Daily OTIF"
-              stroke="#10b981"
+              stroke="#f59e0b"
               strokeWidth={2}
               fill="url(#otifDailyGradient)"
             />
@@ -335,7 +335,7 @@ export const DailyOTIFSparkline: React.FC<{
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 text-[11px] text-slate-400 border-t border-slate-800/60 font-mono">
         <div className="flex items-center gap-3">
           <span className="flex items-center gap-1">
-            <span className="w-2.5 h-0.5 bg-emerald-400 inline-block" />
+            <span className="w-2.5 h-0.5 bg-amber-400 inline-block" />
             <span className="text-slate-300">Daily Score</span>
           </span>
           <span className="flex items-center gap-1">
@@ -582,10 +582,10 @@ export const TrendAnalysisSection: React.FC<{
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-bold border ${
             isImproving
-              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+              ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
               : 'bg-rose-500/15 text-rose-300 border-rose-500/30'
           }`}>
-            <ArrowUpRight className={`w-4 h-4 ${isImproving ? 'text-emerald-400' : 'text-rose-400 rotate-90'}`} />
+            <ArrowUpRight className={`w-4 h-4 ${isImproving ? 'text-amber-400' : 'text-rose-400 rotate-90'}`} />
             <span>{isImproving ? `+${overallImprovement}% 4-Week Net Gain` : `${overallImprovement}% Decline`}</span>
             <span className="text-slate-400 text-[10px] font-normal">({baselineOTIF}% → {latestOTIF}%)</span>
           </div>
@@ -616,7 +616,7 @@ export const TrendAnalysisSection: React.FC<{
             onClick={() => setChartView('stacked')}
             className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition cursor-pointer ${
               chartView === 'stacked'
-                ? 'bg-emerald-500/20 text-emerald-300 font-semibold border border-emerald-500/40 shadow-sm'
+                ? 'bg-amber-500/20 text-amber-300 font-semibold border border-amber-500/40 shadow-sm'
                 : 'text-slate-400 hover:text-white hover:bg-slate-900'
             }`}
           >
@@ -755,9 +755,9 @@ export const TrendAnalysisSection: React.FC<{
                       </div>
 
                       <div className="grid grid-cols-2 gap-2 font-mono text-[11px]">
-                        <div className="bg-emerald-950/30 p-2 rounded border border-emerald-500/30">
-                          <span className="text-emerald-300 font-bold block text-[10px]">Passes (OTIF):</span>
-                          <span className="text-emerald-400 font-black text-base">{d.Pass} loads</span>
+                        <div className="bg-amber-950/30 p-2 rounded border border-amber-500/30">
+                          <span className="text-amber-300 font-bold block text-[10px]">Passes (OTIF):</span>
+                          <span className="text-amber-400 font-black text-base">{d.Pass} loads</span>
                           <span className="text-[10px] text-slate-400 block mt-0.5">({d.otifPercent}% of week)</span>
                         </div>
                         <div className="bg-rose-950/30 p-2 rounded border border-rose-500/30">
@@ -777,7 +777,7 @@ export const TrendAnalysisSection: React.FC<{
                       <div className="flex items-center justify-between pt-1 border-t border-slate-800/80 font-mono">
                         <span className="text-slate-300 text-xs">OTIF Score:</span>
                         <span className={`font-black text-sm ${
-                          d.otifPercent >= 70 ? 'text-emerald-400' : d.otifPercent >= 45 ? 'text-amber-400' : 'text-rose-400'
+                          d.otifPercent >= 70 ? 'text-amber-400' : d.otifPercent >= 45 ? 'text-amber-400' : 'text-rose-400'
                         }`}>
                           {d.otifPercent}% ({d.Pass} of {d.Total})
                         </span>
@@ -798,7 +798,7 @@ export const TrendAnalysisSection: React.FC<{
                 dataKey="Pass"
                 name="Pass Loads"
                 stackId="loads"
-                fill="#10b981"
+                fill="#f59e0b"
               />
               <Bar
                 yAxisId="loads"
@@ -882,7 +882,7 @@ export const TrendAnalysisSection: React.FC<{
                       <div className="font-bold text-white font-mono border-b border-slate-800 pb-1">
                         {d.week}
                       </div>
-                      <div className="font-mono text-emerald-400">Pass: {d.Pass} loads ({d.otifPercent}%)</div>
+                      <div className="font-mono text-amber-400">Pass: {d.Pass} loads ({d.otifPercent}%)</div>
                       <div className="font-mono text-rose-400">Fail: {d.Fail} loads ({100 - d.otifPercent}%)</div>
                       <div className="font-mono text-slate-400 text-[10px]">Total: {d.Total} loads</div>
                     </div>
@@ -890,7 +890,7 @@ export const TrendAnalysisSection: React.FC<{
                 }}
               />
               <Legend verticalAlign="top" align="right" wrapperStyle={{ paddingBottom: '10px', fontSize: '11px' }} />
-              <Bar dataKey="Pass" name="Pass (On-Time & In-Full)" fill="#10b981" stackId="otif" />
+              <Bar dataKey="Pass" name="Pass (On-Time & In-Full)" fill="#f59e0b" stackId="otif" />
               <Bar dataKey="Fail" name="Fail (Late or Short)" fill="#f43f5e" stackId="otif" radius={[4, 4, 0, 0]} />
             </BarChart>
           ) : chartView === 'detailed' ? (
@@ -914,7 +914,7 @@ export const TrendAnalysisSection: React.FC<{
               />
               <Tooltip />
               <Legend verticalAlign="top" align="right" wrapperStyle={{ paddingBottom: '10px', fontSize: '11px' }} />
-              <Bar dataKey="Pass" name="Pass" fill="#10b981" stackId="breakdown" />
+              <Bar dataKey="Pass" name="Pass" fill="#f59e0b" stackId="breakdown" />
               <Bar dataKey="failLate" name="Fail: Late Only" fill="#f97316" stackId="breakdown" />
               <Bar dataKey="failShort" name="Fail: Short Only" fill="#a855f7" stackId="breakdown" />
               <Bar dataKey="failLateAndShort" name="Fail: Late & Short" fill="#e11d48" stackId="breakdown" radius={[4, 4, 0, 0]} />
@@ -926,8 +926,8 @@ export const TrendAnalysisSection: React.FC<{
             >
               <defs>
                 <linearGradient id="otifTrendAreaGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#10b981" stopOpacity={0.4} />
-                  <stop offset="95%" stopColor="#10b981" stopOpacity={0.0} />
+                  <stop offset="5%" stopColor="#f59e0b" stopOpacity={0.4} />
+                  <stop offset="95%" stopColor="#f59e0b" stopOpacity={0.0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.4} vertical={false} />
@@ -962,7 +962,7 @@ export const TrendAnalysisSection: React.FC<{
                 type="monotone"
                 dataKey="otifPercent"
                 name="OTIF %"
-                stroke="#10b981"
+                stroke="#f59e0b"
                 strokeWidth={3}
                 fill="url(#otifTrendAreaGradient)"
               />
@@ -981,7 +981,7 @@ export const TrendAnalysisSection: React.FC<{
               key={w.week}
               className={`p-3 rounded-xl border text-xs font-mono transition ${
                 idx === weekData.length - 1
-                  ? 'bg-emerald-950/20 border-emerald-500/40 text-slate-200 ring-1 ring-emerald-500/20'
+                  ? 'bg-amber-950/20 border-amber-500/40 text-slate-200 ring-1 ring-amber-500/20'
                   : idx === weekData.length - 2
                   ? 'bg-amber-950/15 border-amber-500/30 text-slate-200'
                   : 'bg-slate-950 border-slate-800 text-slate-400'
@@ -997,7 +997,7 @@ export const TrendAnalysisSection: React.FC<{
                   {w.Pass} <span className="text-xs font-normal text-slate-400">Pass / {w.Fail} Fail</span>
                 </div>
                 <span className={`px-1.5 py-0.5 rounded text-[11px] font-bold ${
-                  w.otifPercent >= 60 ? 'bg-emerald-500/20 text-emerald-300' : w.otifPercent >= 45 ? 'bg-amber-500/20 text-amber-300' : 'bg-rose-500/20 text-rose-300'
+                  w.otifPercent >= 60 ? 'bg-amber-500/20 text-amber-300' : w.otifPercent >= 45 ? 'bg-amber-500/20 text-amber-300' : 'bg-rose-500/20 text-rose-300'
                 }`}>
                   {w.otifPercent}%
                 </span>
@@ -1006,7 +1006,7 @@ export const TrendAnalysisSection: React.FC<{
               {/* Progress Visualizer: Pass vs Fail Ratio */}
               <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden mt-2 flex">
                 <div
-                  className="bg-emerald-500 h-full transition-all duration-500"
+                  className="bg-amber-500 h-full transition-all duration-500"
                   style={{ width: `${(w.Pass / (w.Total || 1)) * 100}%` }}
                   title={`Passes: ${w.Pass}`}
                 />
@@ -1021,7 +1021,7 @@ export const TrendAnalysisSection: React.FC<{
               <div className="mt-2 text-[10px] flex items-center justify-between border-t border-slate-800/60 pt-1.5">
                 <span className="text-slate-500">WoW Change:</span>
                 {prev ? (
-                  <span className={`font-bold ${wowDelta >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                  <span className={`font-bold ${wowDelta >= 0 ? 'text-amber-400' : 'text-rose-400'}`}>
                     {wowDelta >= 0 ? `+${wowDelta}%` : `${wowDelta}%`}
                   </span>
                 ) : (
@@ -1039,11 +1039,11 @@ export const TrendAnalysisSection: React.FC<{
 
       {/* Strategic Owner Insight Box */}
       <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 flex items-start gap-2.5">
-        <TrendingUp className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+        <TrendingUp className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
         <div className="space-y-1">
           <div className="font-semibold text-white flex items-center gap-2">
             <span>Executive Trend Trajectory: Validating Plant Gate Discipline</span>
-            <span className="text-[10px] font-mono px-1.5 py-0.2 bg-emerald-500/20 text-emerald-300 rounded border border-emerald-500/30">
+            <span className="text-[10px] font-mono px-1.5 py-0.2 bg-amber-500/20 text-amber-300 rounded border border-amber-500/30">
               IATF 16949 Audit Ready
             </span>
           </div>
@@ -1051,7 +1051,7 @@ export const TrendAnalysisSection: React.FC<{
             In <span className="text-rose-400 font-mono font-semibold">Week 36 Baseline</span>, 
             only 5 of 16 loads passed (<span className="text-rose-400 font-mono font-bold">31% OTIF</span>, 69% failure rate) primarily due to unverified subcontractor QC releases and late vehicle placement. 
             Over four consecutive weeks of strict gate timestamp logging, the green Pass volume expanded to 
-            <span className="text-emerald-400 font-mono font-bold"> {weekData[3].otifPercent}% in Week 39</span>. 
+            <span className="text-amber-400 font-mono font-bold"> {weekData[3].otifPercent}% in Week 39</span>. 
             Presenting this verified upward trajectory during quarterly customer vendor audits proves operational stability and halts debit penalties.
           </p>
         </div>
@@ -1235,10 +1235,10 @@ Action: Fix material shortage first. Gate measurement excludes transit/highway d
               </>
             ) : (
               <>
-                <Activity className="w-4 h-4 text-emerald-400" />
+                <Activity className="w-4 h-4 text-amber-400" />
                 <span className="text-slate-200 font-bold uppercase tracking-wider">Fortnight Gate Audit Scorecard</span>
                 <span className="text-slate-500">·</span>
-                <span className="text-emerald-400 font-mono">
+                <span className="text-amber-400 font-mono">
                   SLA Target Met (&ge;{alertThreshold}%)
                 </span>
               </>
@@ -1248,7 +1248,7 @@ Action: Fix material shortage first. Gate measurement excludes transit/highway d
             <span className="font-semibold text-white font-mono">{metrics.totalDispatches} loads</span> logged between{' '}
             <span className="font-mono text-slate-200">{rules.weekStart}</span> and{' '}
             <span className="font-mono text-slate-200">{rules.weekEnd}</span> ·{' '}
-            <span className="font-bold text-emerald-400 font-mono">{metrics.passes} passed</span> ·{' '}
+            <span className="font-bold text-amber-400 font-mono">{metrics.passes} passed</span> ·{' '}
             OTIF is{' '}
             <span className={`font-bold font-mono text-sm ${isCriticalAlertActive ? 'text-rose-400' : 'text-amber-400'}`}>
               {metrics.otifPercent}%
@@ -1265,7 +1265,7 @@ Action: Fix material shortage first. Gate measurement excludes transit/highway d
               className="px-2.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-750 text-xs font-medium rounded-lg transition flex items-center gap-1.5 cursor-pointer shadow-sm"
               title="Calculate OEM debit notes and financial ROI of this software"
             >
-              <Calculator className="w-3.5 h-3.5 text-emerald-400" />
+              <Calculator className="w-3.5 h-3.5 text-amber-400" />
               <span>CFO ROI</span>
             </button>
           )}
@@ -1332,7 +1332,7 @@ Action: Fix material shortage first. Gate measurement excludes transit/highway d
               </>
             ) : exportSuccess ? (
               <>
-                <Check className="w-3.5 h-3.5 text-emerald-400" />
+                <Check className="w-3.5 h-3.5 text-amber-400" />
                 <span>Downloaded</span>
               </>
             ) : (
@@ -1355,7 +1355,7 @@ Action: Fix material shortage first. Gate measurement excludes transit/highway d
             onClick={handleCopySummary}
             className="px-2.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-750 text-xs font-medium rounded-lg transition flex items-center gap-1.5 cursor-pointer"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-slate-400" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-amber-400" /> : <Copy className="w-3.5 h-3.5 text-slate-400" />}
             <span>{copied ? 'Copied' : 'Copy 1-Pager'}</span>
           </button>
         </div>
@@ -1396,7 +1396,7 @@ Action: Fix material shortage first. Gate measurement excludes transit/highway d
               </span>
               <div 
                 className={`font-mono text-[11px] font-semibold flex items-center gap-1 ${
-                  otifDelta >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                  otifDelta >= 0 ? 'text-amber-400' : 'text-rose-400'
                 }`}
                 title={`OTIF is trending ${otifDelta >= 0 ? 'UP' : 'DOWN'} by ${Math.abs(otifDelta)}% compared to the prior 30-day period (${prev30DayStats.periodLabel}: ${prev30DayStats.otifPercent}%)`}
               >
@@ -1416,7 +1416,7 @@ Action: Fix material shortage first. Gate measurement excludes transit/highway d
           </div>
           <div className="mt-4 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono">
             <span className="text-slate-400">Previous 30-Day Score:</span>
-            <div className="flex items-center gap-1 text-emerald-400 font-semibold">
+            <div className="flex items-center gap-1 text-amber-400 font-semibold">
               <span>{prev30DayStats.otifPercent}%</span>
               <span className="text-[10px] text-slate-400 font-normal">({otifDelta >= 0 ? '▲ Trending Up' : '▼ Trending Down'})</span>
             </div>
@@ -1428,12 +1428,12 @@ Action: Fix material shortage first. Gate measurement excludes transit/highway d
           <div>
             <div className="flex items-center justify-between text-slate-400 mb-2">
               <span className="text-xs uppercase font-semibold tracking-wider flex items-center gap-1.5 text-slate-300">
-                <Clock className="w-3.5 h-3.5 text-emerald-400" />
+                <Clock className="w-3.5 h-3.5 text-amber-400" />
                 On Time Alone
               </span>
               <div 
                 className={`font-mono text-[11px] font-semibold flex items-center gap-1 ${
-                  onTimeDelta >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                  onTimeDelta >= 0 ? 'text-amber-400' : 'text-rose-400'
                 }`}
                 title={`On-time rate trending ${onTimeDelta >= 0 ? 'UP' : 'DOWN'} by ${Math.abs(onTimeDelta)}% vs prior 30 days (${prev30DayStats.periodLabel}: ${prev30DayStats.onTimePercent}%)`}
               >
@@ -1442,7 +1442,7 @@ Action: Fix material shortage first. Gate measurement excludes transit/highway d
               </div>
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-bold text-emerald-400 font-mono tracking-tight">{metrics.onTimePercent}%</span>
+              <span className="text-3xl font-bold text-amber-400 font-mono tracking-tight">{metrics.onTimePercent}%</span>
               <span className="text-sm font-semibold text-slate-300 font-mono">({metrics.onTimeCount} of {metrics.totalDispatches})</span>
             </div>
             <div className="mt-2 text-xs text-slate-300 leading-relaxed">
@@ -1451,7 +1451,7 @@ Action: Fix material shortage first. Gate measurement excludes transit/highway d
           </div>
           <div className="mt-4 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono">
             <span className="text-slate-400">Previous 30-Day Rate:</span>
-            <div className="flex items-center gap-1 text-emerald-400 font-semibold">
+            <div className="flex items-center gap-1 text-amber-400 font-semibold">
               <span>{prev30DayStats.onTimePercent}%</span>
               <span className="text-[10px] text-slate-400 font-normal">({onTimeDelta >= 0 ? '▲ Up' : '▼ Down'})</span>
             </div>
@@ -1468,7 +1468,7 @@ Action: Fix material shortage first. Gate measurement excludes transit/highway d
               </span>
               <div 
                 className={`font-mono text-[11px] font-semibold flex items-center gap-1 ${
-                  inFullDelta >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                  inFullDelta >= 0 ? 'text-amber-400' : 'text-rose-400'
                 }`}
                 title={`In-full delivery rate trending ${inFullDelta >= 0 ? 'UP' : 'DOWN'} by ${Math.abs(inFullDelta)}% vs prior 30 days (${prev30DayStats.periodLabel}: ${prev30DayStats.inFullPercent}%)`}
               >
@@ -1593,14 +1593,14 @@ Action: Fix material shortage first. Gate measurement excludes transit/highway d
                         </div>
                       </td>
                       <td className="py-3 px-3 text-center font-mono text-slate-200">{c.dispatches}</td>
-                      <td className="py-3 px-3 text-center font-mono text-emerald-400 font-semibold">{c.passes}</td>
+                      <td className="py-3 px-3 text-center font-mono text-amber-400 font-semibold">{c.passes}</td>
                       <td className="py-3 px-3 text-center font-mono">
                         <span className={`px-2 py-0.5 rounded text-[11px] font-bold ${
                           c.otifPercent < 50 
                             ? 'bg-rose-500/20 text-rose-300' 
                             : c.otifPercent <= 60 
                             ? 'bg-amber-500/20 text-amber-300' 
-                            : 'bg-emerald-500/20 text-emerald-300'
+                            : 'bg-amber-500/20 text-amber-300'
                         }`}>
                           {c.otifPercent}%
                         </span>
@@ -1624,7 +1624,7 @@ Action: Fix material shortage first. Gate measurement excludes transit/highway d
                             navigator.clipboard.writeText(msg);
                             alert(`WhatsApp Alert Copied for ${c.customer}!\nPre-formatted for CEO Monday review.`);
                           }}
-                          className="p-1 rounded bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 transition cursor-pointer"
+                          className="p-1 rounded bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 transition cursor-pointer"
                           title="Copy pre-formatted WhatsApp alert for CEO review"
                         >
                           <MessageSquare className="w-3.5 h-3.5" />
@@ -1734,7 +1734,7 @@ Action: Fix material shortage first. Gate measurement excludes transit/highway d
               He does not control the Red Hills jam after the truck has gone."
             </p>
             <div className="flex flex-wrap gap-4 pt-1 text-slate-400 font-mono text-[11px]">
-              <span className="inline-flex items-center gap-1 text-emerald-400">
+              <span className="inline-flex items-center gap-1 text-amber-400">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 Gate Register timestamp is ground truth
               </span>

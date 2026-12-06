@@ -59,8 +59,14 @@ import {
 } from "./src/utils/systemBackupBundle.ts";
 import {
   verifyAdminKey,
-  DEFAULT_DEV_ADMIN_KEY,
+  verifyPlantRbacAccess,
+  type PlantRbacPermission,
+  type PlantRbacVerificationResult,
 } from "./src/utils/adminAuthGuard.ts";
+import {
+  runAuthoritativePythonAudit,
+  checkPythonDecimalEngineHealth,
+} from "./src/utils/pythonDecimalBridge.ts";
 import {
   recordFunnelAnalyticsEvent,
   getFunnelAnalyticsDropOffReport,
@@ -96,8 +102,10 @@ import {
   type OutboundClusterName,
   type OutboundTargetStatus,
 } from "./src/data/outboundTargetCompanies.ts";
+
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
 const RATE_LIMIT_MAX_REQUESTS = 5;
+const MAX_RATE_BUCKETS = 10_000;
 
 interface RateBucket {
   timestamps: number[];
@@ -106,28 +114,69 @@ interface RateBucket {
 const ipRateBuckets = new Map<string, RateBucket>();
 
 function getClientIp(req: express.Request): string {
-  const forwarded = req.headers["x-forwarded-for"];
-  if (typeof forwarded === "string" && forwarded.trim().length > 0) {
-    return forwarded.split(",")[0].trim();
+  if (process.env.TRUST_PROXY === "true") {
+    const forwarded = req.headers["x-forwarded-for"];
+    if (typeof forwarded === "string" && forwarded.trim().length > 0) {
+      return forwarded.split(",")[0].trim();
+    }
   }
   return req.socket.remoteAddress || "unknown-ip";
 }
 
-function checkRateLimit(ip: string, nowMs: number = Date.now()): { allowed: boolean; retryAfterSec: number } {
-  const bucket = ipRateBuckets.get(ip) || { timestamps: [] };
-  const windowStart = nowMs - RATE_LIMIT_WINDOW_MS;
+function checkRateLimit(
+  bucketKey: string,
+  maxRequests: number = RATE_LIMIT_MAX_REQUESTS,
+  windowMs: number = RATE_LIMIT_WINDOW_MS,
+  nowMs: number = Date.now()
+): { allowed: boolean; retryAfterSec: number } {
+  const windowStart = nowMs - windowMs;
+  if (!ipRateBuckets.has(bucketKey) && ipRateBuckets.size >= MAX_RATE_BUCKETS) {
+    for (const [k, b] of ipRateBuckets.entries()) {
+      b.timestamps = b.timestamps.filter((ts) => ts > windowStart);
+      if (b.timestamps.length === 0) {
+        ipRateBuckets.delete(k);
+      }
+      if (ipRateBuckets.size < MAX_RATE_BUCKETS) break;
+    }
+    if (ipRateBuckets.size >= MAX_RATE_BUCKETS) {
+      const oldestKey = ipRateBuckets.keys().next().value;
+      if (oldestKey) ipRateBuckets.delete(oldestKey);
+    }
+  }
+
+  const bucket = ipRateBuckets.get(bucketKey) || { timestamps: [] };
   bucket.timestamps = bucket.timestamps.filter((ts) => ts > windowStart);
 
-  if (bucket.timestamps.length >= RATE_LIMIT_MAX_REQUESTS) {
+  if (bucket.timestamps.length >= maxRequests) {
     const oldest = bucket.timestamps[0];
-    const retryAfterSec = Math.max(1, Math.ceil((oldest + RATE_LIMIT_WINDOW_MS - nowMs) / 1000));
-    ipRateBuckets.set(ip, bucket);
+    const retryAfterSec = Math.max(1, Math.ceil((oldest + windowMs - nowMs) / 1000));
+    ipRateBuckets.set(bucketKey, bucket);
     return { allowed: false, retryAfterSec };
   }
 
   bucket.timestamps.push(nowMs);
-  ipRateBuckets.set(ip, bucket);
+  ipRateBuckets.set(bucketKey, bucket);
   return { allowed: true, retryAfterSec: 0 };
+}
+
+function enforceRouteRateLimit(
+  req: express.Request,
+  res: express.Response,
+  scope: string,
+  maxRequests: number,
+  windowMs: number = RATE_LIMIT_WINDOW_MS
+): boolean {
+  const status = checkRateLimit(`${scope}:${getClientIp(req)}`, maxRequests, windowMs);
+  if (!status.allowed) {
+    res.setHeader("Retry-After", String(status.retryAfterSec));
+    res.status(429).json({
+      ok: false,
+      error: `Rate limit exceeded for ${scope}. Retry in ${status.retryAfterSec}s.`,
+      retryAfterSeconds: status.retryAfterSec,
+    });
+    return false;
+  }
+  return true;
 }
 
 function extractProvidedAdminKey(req: express.Request): string {
@@ -136,6 +185,13 @@ function extractProvidedAdminKey(req: express.Request): string {
     (typeof req.headers.authorization === "string" && req.headers.authorization.startsWith("Bearer ")
       ? req.headers.authorization.slice(7).trim()
       : "")
+  );
+}
+
+function extractProvidedPlantToken(req: express.Request): string {
+  return (
+    (typeof req.headers["x-plant-token"] === "string" ? req.headers["x-plant-token"].trim() : "") ||
+    extractProvidedAdminKey(req)
   );
 }
 
@@ -156,30 +212,65 @@ function requireAdminAuth(
   if (!authenticated) {
     res.status(401).json({
       ok: false,
-      error: "Unauthorized: Valid x-admin-key header is required to access Founder Lead Management.",
+      error: customAdminKeyConfigured
+        ? "Unauthorized: Valid x-admin-key header is required to access Founder Lead Management."
+        : "Unauthorized: Server ADMIN_ACCESS_KEY is not configured (fail-closed).",
     });
     return null;
   }
   return { isDefaultDevKey, customAdminKeyConfigured };
 }
 
+function requirePlantRbac(
+  req: express.Request,
+  res: express.Response,
+  plantId: string | undefined,
+  permission: PlantRbacPermission
+): PlantRbacVerificationResult | null {
+  const rbac = verifyPlantRbacAccess(
+    {
+      adminKey: extractProvidedAdminKey(req),
+      plantToken: extractProvidedPlantToken(req),
+    },
+    { plantId, permission }
+  );
+  if (!rbac.authorized) {
+    res.status(rbac.statusCode).json({
+      ok: false,
+      error: rbac.reason || "Unauthorized plant operation.",
+    });
+    return null;
+  }
+  return rbac;
+}
+
 async function startServer() {
   const app = express();
   const PORT = Number(process.env.PORT) || 3000;
 
-  // Safe API security headers (without restricting AI Studio preview iframe)
-  app.use("/api", (_req, res, next) => {
+  // Safe API security headers + baseline OP-14 global API throttling
+  app.use("/api", (req, res, next) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    if (req.path !== "/health") {
+      if (!enforceRouteRateLimit(req, res, "api-global", 120)) return;
+    }
     next();
   });
 
-  // Support 5MB payloads for 7-Store System Restore, 2MB for pilot workspaces/upload/plants, and 32KB default
+  // Rate limit all /api/admin/* endpoints consistently (OP-14)
+  app.use("/api/admin", (req, res, next) => {
+    if (!enforceRouteRateLimit(req, res, "api-admin", 30)) return;
+    next();
+  });
+
+  // Support 5MB payloads for 7-Store System Restore, 2MB for pilot workspaces/upload/plants/engine, and 32KB default
   app.use("/api/admin/system-restore", express.json({ limit: "5mb" }));
   app.use("/api/admin/pilot-workspaces", express.json({ limit: "2mb" }));
   app.use("/api/pilot-upload", express.json({ limit: "2mb" }));
   app.use("/api/public/instant-self-serve-audit", express.json({ limit: "2mb" }));
   app.use("/api/plant-workspaces", express.json({ limit: "2mb" }));
+  app.use("/api/engine", express.json({ limit: "2mb" }));
   app.use(express.json({ limit: "32kb" }));
 
   // 1. Health Endpoint
@@ -195,7 +286,7 @@ async function startServer() {
   app.post("/api/pilot-requests", async (req, res) => {
     try {
       const clientIp = getClientIp(req);
-      const rateStatus = checkRateLimit(clientIp);
+      const rateStatus = checkRateLimit(`pilot-requests:${clientIp}`, 5);
       if (!rateStatus.allowed) {
         return res.status(429).json({
           ok: false,
@@ -479,12 +570,20 @@ async function startServer() {
   });
 
   // 8. Multi-Plant Workspace Summary Endpoint: GET /api/plant-workspaces
-  app.get("/api/plant-workspaces", async (_req, res) => {
+  app.get("/api/plant-workspaces", async (req, res) => {
+    if (!enforceRouteRateLimit(req, res, "plant-list", 60)) return;
+    const rbac = requirePlantRbac(req, res, undefined, "read");
+    if (!rbac) return;
+
     try {
-      const plants = await listAllPlantWorkspacesSummary();
+      const allPlants = await listAllPlantWorkspacesSummary();
+      const plants = rbac.allowedPlants.includes("*")
+        ? allPlants
+        : allPlants.filter((p) => rbac.allowedPlants.includes(p.plantId.toLowerCase()));
       return res.json({
         ok: true,
         plants,
+        role: rbac.role,
       });
     } catch (err) {
       console.error("[LIST_PLANT_WORKSPACES_ERROR]", err);
@@ -497,6 +596,7 @@ async function startServer() {
 
   // 9. Get Single Plant Workspace Endpoint: GET /api/plant-workspaces/:plantId
   app.get("/api/plant-workspaces/:plantId", async (req, res) => {
+    if (!enforceRouteRateLimit(req, res, "plant-read", 60)) return;
     const rawPlantId = req.params.plantId?.trim().toLowerCase();
     if (!isValidPlantId(rawPlantId)) {
       return res.status(400).json({
@@ -504,12 +604,15 @@ async function startServer() {
         error: "Invalid plantId. Must be one of: ambattur, sriperumbudur, hosur.",
       });
     }
+    const rbac = requirePlantRbac(req, res, rawPlantId, "read");
+    if (!rbac) return;
 
     try {
       const workspace = await getPlantWorkspaceFromServer(rawPlantId);
       return res.json({
         ok: true,
         workspace,
+        role: rbac.role,
       });
     } catch (err) {
       console.error("[GET_PLANT_WORKSPACE_ERROR]", err);
@@ -522,6 +625,7 @@ async function startServer() {
 
   // 10. Update Single Plant Workspace Endpoint: PUT /api/plant-workspaces/:plantId
   app.put("/api/plant-workspaces/:plantId", async (req, res) => {
+    if (!enforceRouteRateLimit(req, res, "plant-write", 30)) return;
     const rawPlantId = req.params.plantId?.trim().toLowerCase();
     if (!isValidPlantId(rawPlantId)) {
       return res.status(400).json({
@@ -529,6 +633,8 @@ async function startServer() {
         error: "Invalid plantId. Must be one of: ambattur, sriperumbudur, hosur.",
       });
     }
+    const rbac = requirePlantRbac(req, res, rawPlantId, "write");
+    if (!rbac) return;
 
     const validation = validatePlantWorkspaceUpdatePayload(req.body);
     if (!validation.ok || !validation.data) {
@@ -542,7 +648,7 @@ async function startServer() {
       const workspace = await updatePlantWorkspaceOnServer(rawPlantId, validation.data);
 
       await recordServerAuditEvent({
-        actor: "Plant Operations Desk",
+        actor: `Plant Operations Desk (${rbac.role})`,
         category: "PLANT_WORKSPACE",
         action: "PLANT_WORKSPACE_UPDATED",
         plantId: rawPlantId,
@@ -564,6 +670,7 @@ async function startServer() {
 
   // 11. Reset Single Plant Workspace to Baseline: POST /api/plant-workspaces/:plantId/reset
   app.post("/api/plant-workspaces/:plantId/reset", async (req, res) => {
+    if (!enforceRouteRateLimit(req, res, "plant-reset", 10)) return;
     const rawPlantId = req.params.plantId?.trim().toLowerCase();
     if (!isValidPlantId(rawPlantId)) {
       return res.status(400).json({
@@ -571,12 +678,14 @@ async function startServer() {
         error: "Invalid plantId. Must be one of: ambattur, sriperumbudur, hosur.",
       });
     }
+    const rbac = requirePlantRbac(req, res, rawPlantId, "reset");
+    if (!rbac) return;
 
     try {
       const workspace = await resetPlantWorkspaceOnServer(rawPlantId);
 
       await recordServerAuditEvent({
-        actor: "Plant Operations Desk",
+        actor: `Plant Operations Desk (${rbac.role})`,
         category: "PLANT_WORKSPACE",
         action: "PLANT_WORKSPACE_RESET",
         plantId: rawPlantId,
@@ -598,15 +707,29 @@ async function startServer() {
 
   // 12. Governance Audit Log Endpoint: GET /api/audit-events
   app.get("/api/audit-events", async (req, res) => {
+    if (!enforceRouteRateLimit(req, res, "audit-events-read", 60)) return;
+    const plantIdFilter =
+      typeof req.query.plantId === "string" && req.query.plantId.trim()
+        ? req.query.plantId.trim().toLowerCase()
+        : undefined;
+    const rbac = requirePlantRbac(req, res, plantIdFilter, "read");
+    if (!rbac) return;
+
     try {
-      const plantIdFilter = typeof req.query.plantId === "string" ? req.query.plantId.trim() : undefined;
       const limitParam = req.query.limit ? Number(req.query.limit) : 100;
-      const [events, leads, snapshots, plantSummaries] = await Promise.all([
+      const [eventsRaw, leads, snapshots, plantSummariesRaw] = await Promise.all([
         listServerAuditEvents({ plantId: plantIdFilter, limit: limitParam }),
-        listLeadRecords(),
-        listPilotWorkspaceSnapshots(),
+        rbac.role === "founder_admin" ? listLeadRecords() : Promise.resolve([]),
+        rbac.role === "founder_admin" ? listPilotWorkspaceSnapshots() : Promise.resolve([]),
         listAllPlantWorkspacesSummary(),
       ]);
+
+      const events = rbac.allowedPlants.includes("*")
+        ? eventsRaw
+        : eventsRaw.filter((e) => !e.plantId || String(e.plantId) === "global" || rbac.allowedPlants.includes(e.plantId.toLowerCase()));
+      const plantSummaries = rbac.allowedPlants.includes("*")
+        ? plantSummariesRaw
+        : plantSummariesRaw.filter((p) => rbac.allowedPlants.includes(p.plantId.toLowerCase()));
 
       return res.json({
         ok: true,
@@ -629,6 +752,14 @@ async function startServer() {
 
   // 13. Record Governance Audit Event Endpoint: POST /api/audit-events
   app.post("/api/audit-events", async (req, res) => {
+    if (!enforceRouteRateLimit(req, res, "audit-events-write", 30)) return;
+    const bodyPlantId =
+      req.body && typeof req.body === "object" && typeof (req.body as Record<string, unknown>).plantId === "string"
+        ? String((req.body as Record<string, unknown>).plantId).trim().toLowerCase()
+        : undefined;
+    const rbac = requirePlantRbac(req, res, bodyPlantId, "write");
+    if (!rbac) return;
+
     const validation = validateServerAuditEventPayload(req.body);
     if (!validation.ok || !validation.data) {
       return res.status(400).json({
@@ -654,6 +785,7 @@ async function startServer() {
 
   // 14. Step-2 Approved Pilot Upload Portal Metadata: GET /api/pilot-upload/:leadId
   app.get("/api/pilot-upload/:leadId", async (req, res) => {
+    if (!enforceRouteRateLimit(req, res, "pilot-upload-meta", 20)) return;
     const leadId = req.params.leadId?.trim();
     if (!leadId) {
       return res.status(400).json({
@@ -738,6 +870,7 @@ async function startServer() {
 
   // 15. Step-2 Approved Pilot Upload Ingestion: POST /api/pilot-upload/:leadId/ingest
   app.post("/api/pilot-upload/:leadId/ingest", async (req, res) => {
+    if (!enforceRouteRateLimit(req, res, "pilot-upload-ingest", 15)) return;
     const leadId = req.params.leadId?.trim();
     if (!leadId) {
       return res.status(400).json({
@@ -753,7 +886,26 @@ async function startServer() {
     >;
 
     try {
-      if (!isDemoLead) {
+      const providedToken =
+        (typeof body.uploadToken === "string" ? body.uploadToken.trim() : "") ||
+        (typeof req.query.token === "string" ? req.query.token.trim() : "");
+      const adminAuth = isAdminAuthenticated(req);
+
+      if (isDemoLead) {
+        const expectedDemoToken = process.env.DEMO_UPLOAD_TOKEN?.trim();
+        if (expectedDemoToken && !adminAuth.authenticated && providedToken !== expectedDemoToken) {
+          return res.status(401).json({
+            ok: false,
+            error: "Unauthorized: Valid DEMO_UPLOAD_TOKEN or Founder x-admin-key required.",
+          });
+        }
+        if (process.env.NODE_ENV === "production" && !expectedDemoToken && !adminAuth.authenticated) {
+          return res.status(401).json({
+            ok: false,
+            error: "Unauthorized: Production demo upload requires x-admin-key or DEMO_UPLOAD_TOKEN.",
+          });
+        }
+      } else {
         const record = await getLeadRecordById(leadId);
         if (!record) {
           return res.status(404).json({
@@ -762,10 +914,6 @@ async function startServer() {
           });
         }
 
-        const providedToken =
-          (typeof body.uploadToken === "string" ? body.uploadToken.trim() : "") ||
-          (typeof req.query.token === "string" ? req.query.token.trim() : "");
-        const adminAuth = isAdminAuthenticated(req);
         const isTokenValid = Boolean(
           providedToken &&
             providedToken !== "PURGED_REVOKED" &&
@@ -831,6 +979,21 @@ async function startServer() {
         });
       }
 
+      // OP-11: Authoritative Python Decimal verification on validated P1 rows
+      const authoritativeEngine =
+        ingestionResult.snapshot.evaluatedSkus && ingestionResult.snapshot.evaluatedSkus.length > 0
+          ? await runAuthoritativePythonAudit({
+              plantCode: String(body.plantId || "AMBATTUR").toUpperCase(),
+              rows: ingestionResult.snapshot.evaluatedSkus.map((item) => ({
+                Part_ID: item.itemCode,
+                Part_Description: item.itemName,
+                Closing_Stock_Qty: String(item.qtyOnHand),
+                Unit_Cost_INR: String(item.costRate),
+                Last_Movement_Date: item.lastMovement,
+              })),
+            })
+          : null;
+
       void triggerIngestionAgentPipeline(
         isDemoLead ? "PILOT-DEMO-SANDBOX" : leadId,
         ingestionResult.importRun,
@@ -864,6 +1027,7 @@ async function startServer() {
         snapshot: ingestionResult.snapshot,
         updatedLead: ingestionResult.updatedLead || null,
         quarantinedByPillar: ingestionResult.quarantinedByPillar,
+        authoritativeEngine,
       });
     } catch (err) {
       console.error("[STEP2_PILOT_INGEST_ERROR]", err);
@@ -1263,11 +1427,11 @@ async function startServer() {
     if (!auth) return;
 
     try {
-      const backupSnapshot = await exportSystemBackupBundle({}, "Readiness Prober");
-      const demoSnapshot = getAuthorizedPilotWorkspaceSnapshot("AUDIT-DEMO-P1P4", {
-        isAdmin: true,
-      });
-      const resolvedDemo = await demoSnapshot;
+      const [backupSnapshot, resolvedDemo, pythonDecimalEngineHealthy] = await Promise.all([
+        exportSystemBackupBundle({}, "Readiness Prober"),
+        getAuthorizedPilotWorkspaceSnapshot("AUDIT-DEMO-P1P4", { isAdmin: true }),
+        checkPythonDecimalEngineHealth(),
+      ]);
       const enginesHealthy =
         resolvedDemo.status === "OK" &&
         resolvedDemo.snapshot.summaryMetrics.totalStockValue === 645650 &&
@@ -1276,14 +1440,21 @@ async function startServer() {
       return res.json({
         ok: true,
         enginesHealthy,
+        pythonDecimalEngineHealthy,
         storesHealthy: Boolean(backupSnapshot.bundleIntegrityHash),
         customAdminKeyConfigured: Boolean(process.env.ADMIN_ACCESS_KEY?.trim()),
         isDefaultDevKey: auth.isDefaultDevKey,
+        failClosedAuthActive: true,
+        plantRbacEnforced: true,
+        rateLimitEnforced: true,
         timingSafeAuthActive: true,
         retentionPolicyDays: 14,
         storeCounts: backupSnapshot.storeCounts,
         bundleIntegrityHashPrefix: backupSnapshot.bundleIntegrityHash.slice(0, 16),
-        readyForPublish: enginesHealthy && Boolean(backupSnapshot.bundleIntegrityHash),
+        readyForPublish:
+          enginesHealthy &&
+          pythonDecimalEngineHealthy &&
+          Boolean(backupSnapshot.bundleIntegrityHash),
         checkedAt: new Date().toISOString(),
       });
     } catch (err) {
@@ -1297,6 +1468,7 @@ async function startServer() {
 
   // 27. Phase 9 First-Party Conversion & Scroll-Depth Funnel Event Tracker: POST /api/analytics/event
   app.post("/api/analytics/event", async (req, res) => {
+    if (!enforceRouteRateLimit(req, res, "analytics-event", 60)) return;
     try {
       const result = await recordFunnelAnalyticsEvent(req.body);
       if (!result.ok || !result.event) {
@@ -1594,6 +1766,7 @@ async function startServer() {
 
   // 35. Phase 15/16 Public UTR Payment Submission: POST /api/pilot-workspaces/:workspaceId/submit-payment
   app.post("/api/pilot-workspaces/:workspaceId/submit-payment", async (req, res) => {
+    if (!enforceRouteRateLimit(req, res, "submit-payment", 10)) return;
     const workspaceId = req.params.workspaceId?.trim();
     if (!workspaceId) {
       return res.status(400).json({
@@ -1751,11 +1924,38 @@ async function startServer() {
 
   // 37. Phase 17 24/7 Zero-Touch Self-Serve CSV-to-Paywall Converter: POST /api/public/instant-self-serve-audit
   app.post("/api/public/instant-self-serve-audit", async (req, res) => {
+    if (!enforceRouteRateLimit(req, res, "instant-self-serve-audit", 5)) return;
+
+    const configuredIntakeKey = process.env.SELF_SERVE_API_KEY?.trim();
+    if (configuredIntakeKey) {
+      const providedIntakeKey =
+        typeof req.headers["x-intake-key"] === "string" ? req.headers["x-intake-key"].trim() : "";
+      const keyCheck = verifyAdminKey(providedIntakeKey, {
+        configuredEnvKey: configuredIntakeKey,
+      });
+      if (!keyCheck.authenticated) {
+        return res.status(401).json({
+          ok: false,
+          error: "Unauthorized: Valid x-intake-key is required.",
+        });
+      }
+    }
+
     try {
       const body = (req.body && typeof req.body === "object" ? req.body : {}) as Record<
         string,
         unknown
       >;
+      const rawRows = Array.isArray(body.p1Rows)
+        ? (body.p1Rows as Array<Record<string, unknown>>)
+        : [];
+      if (rawRows.length > 500) {
+        return res.status(400).json({
+          ok: false,
+          error: "Public sandbox limit exceeded: maximum 500 rows per self-serve request.",
+        });
+      }
+
       const result = await executeInstantSelfServeAudit({
         fullName: typeof body.fullName === "string" ? body.fullName : "",
         companyName: typeof body.companyName === "string" ? body.companyName : "",
@@ -1763,9 +1963,7 @@ async function startServer() {
         phoneOrWhatsapp:
           typeof body.phoneOrWhatsapp === "string" ? body.phoneOrWhatsapp : undefined,
         plantLocation: typeof body.plantLocation === "string" ? body.plantLocation : undefined,
-        p1Rows: Array.isArray(body.p1Rows)
-          ? (body.p1Rows as Array<Record<string, unknown>>)
-          : [],
+        p1Rows: rawRows,
       });
 
       if (!result.ok || !result.snapshot) {
@@ -1774,6 +1972,21 @@ async function startServer() {
           error: result.error || "Unable to generate instant self-serve audit workspace.",
         });
       }
+
+      // OP-11: Authoritative Python Decimal verification on validated P1 rows
+      const authoritativeEngine =
+        result.snapshot.evaluatedSkus && result.snapshot.evaluatedSkus.length > 0
+          ? await runAuthoritativePythonAudit({
+              plantCode: "SELF-SERVE",
+              rows: result.snapshot.evaluatedSkus.map((item) => ({
+                Part_ID: item.itemCode,
+                Part_Description: item.itemName,
+                Closing_Stock_Qty: String(item.qtyOnHand),
+                Unit_Cost_INR: String(item.costRate),
+                Last_Movement_Date: item.lastMovement,
+              })),
+            })
+          : null;
 
       void syncRecordToCloud("pilot_leads", result.leadId!, result.lead!).catch(() => {});
       void syncRecordToCloud(
@@ -1791,6 +2004,7 @@ async function startServer() {
         walkthroughUrl: result.walkthroughUrl,
         snapshot: result.snapshot,
         importRun: result.importRun,
+        authoritativeEngine,
       });
     } catch (err) {
       console.error("[INSTANT_SELF_SERVE_AUDIT_ERROR]", err);
@@ -1801,19 +2015,65 @@ async function startServer() {
     }
   });
 
+  // 37b. OP-11 Authoritative Python Decimal Engine Endpoint: POST /api/engine/deterministic-audit
+  app.post("/api/engine/deterministic-audit", async (req, res) => {
+    if (!enforceRouteRateLimit(req, res, "engine-deterministic-audit", 30)) return;
+    const body = (req.body && typeof req.body === "object" ? req.body : {}) as Record<
+      string,
+      unknown
+    >;
+    const plantCode =
+      typeof body.plantCode === "string" && body.plantCode.trim()
+        ? body.plantCode.trim().toLowerCase()
+        : undefined;
+    const rbac = requirePlantRbac(req, res, plantCode, "read");
+    if (!rbac) return;
+
+    const rows = Array.isArray(body.rows) ? (body.rows as Array<Record<string, unknown>>) : [];
+    if (rows.length === 0 || rows.length > 10_000) {
+      return res.status(400).json({
+        ok: false,
+        error: "rows must be a non-empty array of up to 10,000 items.",
+      });
+    }
+
+    try {
+      const pyResult = await runAuthoritativePythonAudit({
+        plantCode: typeof body.plantCode === "string" ? body.plantCode : "PLANT-01",
+        auditAsOf: typeof body.auditAsOf === "string" ? body.auditAsOf : undefined,
+        clientSalt: typeof body.clientSalt === "string" ? body.clientSalt : undefined,
+        rows,
+        msmeInvoices: Array.isArray(body.msmeInvoices)
+          ? (body.msmeInvoices as Array<Record<string, unknown>>)
+          : undefined,
+      });
+
+      if (!pyResult.ok) {
+        return res.status(400).json(pyResult);
+      }
+      return res.json(pyResult);
+    } catch (err) {
+      console.error("[PYTHON_ENGINE_AUDIT_ERROR]", err);
+      return res.status(500).json({
+        ok: false,
+        error: "Failed to run authoritative Python Decimal audit.",
+      });
+    }
+  });
+
   // 38. Phase 17 WhatsApp / LinkedIn Social Preview Banner & SEO Routes
   app.get("/og-banner.svg", (_req, res) => {
     res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
     res.setHeader("Cache-Control", "public, max-age=3600");
     res.send(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#020617" />
+  <rect width="1200" height="630" fill="#070B14" />
   <rect x="36" y="36" width="1128" height="558" rx="24" fill="#0f172a" stroke="#1e293b" stroke-width="2" />
-  <rect x="76" y="76" width="380" height="36" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1" />
-  <text x="96" y="100" fill="#6ee7b7" font-family="monospace" font-size="15" font-weight="bold">OPERATIONALYST • FACTORY INVENTORY INTELLIGENCE</text>
+  <rect x="76" y="76" width="410" height="36" rx="8" fill="#451a03" stroke="#f59e0b" stroke-width="1" />
+  <text x="96" y="100" fill="#fbbf24" font-family="monospace" font-size="15" font-weight="bold">OPERATIONALYST • FACTORY INVENTORY INTELLIGENCE</text>
   <text x="76" y="176" fill="#ffffff" font-family="sans-serif" font-size="48" font-weight="800">How Much of Your Factory Inventory</text>
-  <text x="76" y="236" fill="#34d399" font-family="sans-serif" font-size="48" font-weight="800">Has Stopped Moving (&gt;180 Days)?</text>
-  <text x="76" y="294" fill="#cbd5e1" font-family="sans-serif" font-size="22">Drop a 5-column Tally Prime, SAP, or Excel CSV export. Get a Free 3-SKU Diagnostic</text>
-  <text x="76" y="328" fill="#cbd5e1" font-family="sans-serif" font-size="22">Teaser (₹0) or unlock the 4-Pillar Plant Audit &amp; 6-Sheet Action Workbook (₹14,999).</text>
+  <text x="76" y="236" fill="#f59e0b" font-family="sans-serif" font-size="48" font-weight="800">Has Stopped Moving (&gt;180 Days)?</text>
+  <text x="76" y="294" fill="#cbd5e1" font-family="sans-serif" font-size="22">Drop a 5-column Tally Prime, SAP, or Busy CSV export. Get a Free 3-SKU Diagnostic</text>
+  <text x="76" y="328" fill="#cbd5e1" font-family="sans-serif" font-size="22">Teaser (₹0) or unlock the P1–P5 Audit &amp; 8-Sheet Action Workbook (UDYAM 0% GST).</text>
   <g transform="translate(76, 376)">
     <rect x="0" y="0" width="248" height="118" rx="14" fill="#020617" stroke="#334155" />
     <text x="20" y="34" fill="#94a3b8" font-family="monospace" font-size="13" font-weight="bold">P1 DEAD STOCK (&gt;180D)</text>

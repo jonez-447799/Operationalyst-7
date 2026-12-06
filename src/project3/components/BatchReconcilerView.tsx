@@ -181,7 +181,7 @@ export const BatchReconcilerView: React.FC<BatchReconcilerViewProps> = ({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="max-w-3xl space-y-2">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded">
+              <span className="text-xs font-mono font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded">
                 Operational Friction Buster
               </span>
               <span className="text-xs font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
@@ -217,8 +217,8 @@ export const BatchReconcilerView: React.FC<BatchReconcilerViewProps> = ({
       </div>
 
       {successMessage && (
-        <div className="bg-emerald-50 border border-emerald-300 text-emerald-900 p-4 rounded-xl flex items-center gap-3 text-sm font-semibold">
-          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+        <div className="bg-amber-50 border border-amber-300 text-amber-900 p-4 rounded-xl flex items-center gap-3 text-sm font-semibold">
+          <CheckCircle2 className="w-5 h-5 text-amber-600 shrink-0" />
           <span>{successMessage}</span>
         </div>
       )}
@@ -375,7 +375,7 @@ export const BatchReconcilerView: React.FC<BatchReconcilerViewProps> = ({
 
             <button
               onClick={handleCommitAll}
-              className="w-full sm:w-auto px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl shadow-xs transition-colors flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs rounded-xl shadow-xs transition-colors flex items-center justify-center gap-2"
             >
               <Check className="w-4 h-4" />
               <span>Commit Batch to Live Audit Ledger</span>

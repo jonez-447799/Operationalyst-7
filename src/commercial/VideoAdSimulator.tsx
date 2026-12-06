@@ -205,8 +205,8 @@ export const VideoAdSimulator: React.FC<VideoAdSimulatorProps> = ({ onOpenAudit,
       <div className="p-4 sm:p-5 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-950/70">
         <div className="space-y-0.5">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
+            <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse" />
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-400">
               Interactive 30-Second Video Ad Storyboard
             </span>
           </div>
@@ -270,7 +270,7 @@ export const VideoAdSimulator: React.FC<VideoAdSimulatorProps> = ({ onOpenAudit,
                   : currentBeat.visualDetails.accentColor === 'cyan'
                   ? 'text-cyan-300'
                   : currentBeat.visualDetails.accentColor === 'emerald'
-                  ? 'text-emerald-300'
+                  ? 'text-amber-300'
                   : 'text-indigo-200'
               }`}
             >
@@ -282,7 +282,7 @@ export const VideoAdSimulator: React.FC<VideoAdSimulatorProps> = ({ onOpenAudit,
           <div className="p-3 sm:p-4 rounded-xl bg-slate-950/90 border border-slate-800 text-left space-y-2 max-w-xl mx-auto shadow-xl">
             <div className="flex items-center justify-between gap-2 border-b border-slate-850 pb-2">
               <span className="text-xs font-mono font-bold text-white flex items-center gap-1.5">
-                <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-400" />
+                <FileSpreadsheet className="w-3.5 h-3.5 text-amber-400" />
                 {currentBeat.visualDetails.title}
               </span>
               {currentBeat.visualDetails.dataPoint && (
@@ -319,7 +319,7 @@ export const VideoAdSimulator: React.FC<VideoAdSimulatorProps> = ({ onOpenAudit,
         <div className="space-y-1">
           <div className="relative w-full h-2 bg-slate-800 rounded-full overflow-hidden cursor-pointer">
             <div
-              className="h-full bg-gradient-to-r from-amber-500 via-emerald-500 to-teal-400 transition-all duration-200"
+              className="h-full bg-gradient-to-r from-amber-500 via-amber-500 to-teal-400 transition-all duration-200"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -340,7 +340,7 @@ export const VideoAdSimulator: React.FC<VideoAdSimulatorProps> = ({ onOpenAudit,
           <div className="flex items-center gap-2">
             <button
               onClick={togglePlay}
-              className="min-h-[38px] px-4 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black text-xs font-mono flex items-center gap-1.5 cursor-pointer transition shadow-md touch-manipulation active:scale-95"
+              className="min-h-[38px] px-4 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-teal-400 hover:from-amber-400 hover:to-teal-300 text-slate-950 font-black text-xs font-mono flex items-center gap-1.5 cursor-pointer transition shadow-md touch-manipulation active:scale-95"
             >
               {isPlaying ? (
                 <>

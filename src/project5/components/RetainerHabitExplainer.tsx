@@ -52,7 +52,7 @@ export const RetainerHabitExplainer: React.FC<RetainerHabitExplainerProps> = ({
             
             <div className="space-y-2.5">
               <div className="flex items-start gap-2.5">
-                <CheckCircle className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
+                <CheckCircle className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
                 <div>
                   <strong className="text-neutral-100">Price is ₹5,000–₹8,000 a month, cancel any month:</strong>
                   <p className="text-neutral-400 text-xs">It is not a software subscription. It is the monthly fee for that note.</p>
@@ -60,7 +60,7 @@ export const RetainerHabitExplainer: React.FC<RetainerHabitExplainerProps> = ({
               </div>
 
               <div className="flex items-start gap-2.5">
-                <CheckCircle className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
+                <CheckCircle className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
                 <div>
                   <strong className="text-neutral-100">Do not sell it on the first visit:</strong>
                   <p className="text-neutral-400 text-xs">Sell it after he has paid for a dead-stock page, an OTIF fortnight, a freight month, or a bin count, and he wants the number again without calling you.</p>
@@ -84,7 +84,7 @@ export const RetainerHabitExplainer: React.FC<RetainerHabitExplainerProps> = ({
               </div>
 
               <div className="flex items-start gap-2.5">
-                <Smartphone className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
+                <Smartphone className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
                 <div>
                   <strong className="text-neutral-100">"Reply with the one you want opened today":</strong>
                   <p className="text-neutral-400 text-xs">That last line is the point. He picks one. You open that project. You do not send an essay.</p>

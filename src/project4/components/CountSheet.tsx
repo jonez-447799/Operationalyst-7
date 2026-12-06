@@ -272,18 +272,18 @@ export const CountSheet: React.FC<CountSheetProps> = ({
     <div className="space-y-3">
       {/* Floating Scanned Row Notification */}
       {scannedNotification && (
-        <div className="fixed top-20 right-6 z-40 bg-slate-900 border-2 border-emerald-500 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 backdrop-blur-md animate-in fade-in slide-in-from-top-4">
-          <div className="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+        <div className="fixed top-20 right-6 z-40 bg-slate-900 border-2 border-amber-500 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 backdrop-blur-md animate-in fade-in slide-in-from-top-4">
+          <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
             <Barcode className="w-4 h-4" />
           </div>
           <div>
             <div className="flex items-center gap-1.5 text-xs">
-              <span className="font-mono font-bold text-emerald-300">{scannedNotification.code}</span>
+              <span className="font-mono font-bold text-amber-300">{scannedNotification.code}</span>
               <span className="text-slate-400">•</span>
               <span className="text-slate-300 font-semibold">{scannedNotification.part}</span>
             </div>
-            <div className="text-[11px] text-emerald-400 font-medium flex items-center gap-1 mt-0.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+            <div className="text-[11px] text-amber-400 font-medium flex items-center gap-1 mt-0.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-amber-400" />
               <span>Row highlighted — Hand Physical Count input focused!</span>
             </div>
           </div>
@@ -307,7 +307,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
               placeholder="Search code, part, spot..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg pl-9 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+              className="w-full bg-slate-950 border border-slate-700 rounded-lg pl-9 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
             />
             {searchTerm && (
               <button
@@ -321,17 +321,17 @@ export const CountSheet: React.FC<CountSheetProps> = ({
 
           {/* Quick Barcode Scanner Input */}
           <form onSubmit={handleQuickScanSubmit} className="relative min-w-[200px] sm:min-w-[240px]">
-            <Barcode className="w-4 h-4 text-emerald-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Barcode className="w-4 h-4 text-amber-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Scan barcode gun / SKU..."
               value={quickScanInput}
               onChange={(e) => setQuickScanInput(e.target.value)}
-              className="w-full bg-slate-950 border border-emerald-500/50 rounded-lg pl-9 pr-14 py-1.5 text-xs text-emerald-300 font-mono placeholder-slate-500 focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/50"
+              className="w-full bg-slate-950 border border-amber-500/50 rounded-lg pl-9 pr-14 py-1.5 text-xs text-amber-300 font-mono placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400/50"
             />
             <button
               type="submit"
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 px-2 py-0.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-[10px] font-bold"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 px-2 py-0.5 bg-amber-600 hover:bg-amber-500 text-white rounded text-[10px] font-bold"
             >
               Scan
             </button>
@@ -383,8 +383,8 @@ export const CountSheet: React.FC<CountSheetProps> = ({
               onClick={() => setFilterMode('matched')}
               className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
                 filterMode === 'matched'
-                  ? 'bg-emerald-950 text-emerald-300 font-bold border border-emerald-800/80'
-                  : 'text-slate-400 hover:text-emerald-300'
+                  ? 'bg-amber-950 text-amber-300 font-bold border border-amber-800/80'
+                  : 'text-slate-400 hover:text-amber-300'
               }`}
             >
               Matched ({matchedCount})
@@ -413,7 +413,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
           </button>
           <button
             onClick={() => setShowAddModal(true)}
-            className="flex items-center gap-1 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-lg shadow-sm transition-all cursor-pointer"
+            className="flex items-center gap-1 px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold rounded-lg shadow-sm transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Add SKU Row</span>
@@ -492,7 +492,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
                   }}
                   className={`transition-all duration-300 ${
                     isRowHighlighted
-                      ? 'bg-emerald-950/80 ring-2 ring-emerald-400 shadow-xl shadow-emerald-950/60 relative z-10'
+                      ? 'bg-amber-950/80 ring-2 ring-amber-400 shadow-xl shadow-amber-950/60 relative z-10'
                       : isLowStock
                       ? 'bg-rose-950/20 border-l-4 border-l-rose-500 hover:bg-rose-950/30'
                       : isNegative
@@ -506,7 +506,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
                   <td className="py-2 px-3 text-slate-500 font-sans text-[11px]">
                     <div className="flex items-center gap-1.5">
                       {isRowHighlighted && (
-                        <Crosshair className="w-3.5 h-3.5 text-emerald-400 animate-spin" />
+                        <Crosshair className="w-3.5 h-3.5 text-amber-400 animate-spin" />
                       )}
                       {isLowStock && !isRowHighlighted && (
                         <span title="Physical stock is below 2 units!">
@@ -529,7 +529,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
                         })
                       }
                       title={`Click to view visual identification for ${item.part}`}
-                      className="group relative inline-block rounded-lg overflow-hidden border border-slate-700 hover:border-emerald-400 focus:outline-none transition-all shadow-sm"
+                      className="group relative inline-block rounded-lg overflow-hidden border border-slate-700 hover:border-amber-400 focus:outline-none transition-all shadow-sm"
                     >
                       <img
                         src={itemImg}
@@ -552,7 +552,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
                       onChange={(e) =>
                         onUpdateItem(item.id, { code: e.target.value }, `Updated SKU code to ${e.target.value}`)
                       }
-                      className="w-24 bg-transparent text-emerald-400 font-bold px-1.5 py-0.5 rounded border border-transparent hover:border-amber-500/40 focus:bg-slate-950 focus:border-amber-400 focus:outline-none"
+                      className="w-24 bg-transparent text-amber-400 font-bold px-1.5 py-0.5 rounded border border-transparent hover:border-amber-500/40 focus:bg-slate-950 focus:border-amber-400 focus:outline-none"
                     />
                   </td>
 
@@ -591,7 +591,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
                       }
                       className={`text-xs px-2 py-1 rounded font-semibold border cursor-pointer focus:outline-none ${
                         item.spot === 'Counter'
-                          ? 'bg-emerald-950/80 text-emerald-300 border-emerald-700/60'
+                          ? 'bg-amber-950/80 text-amber-300 border-amber-700/60'
                           : isFast
                           ? 'bg-violet-950/80 text-violet-300 border-violet-700/60 animate-pulse'
                           : 'bg-slate-800 text-slate-300 border-slate-700'
@@ -622,7 +622,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
                   {/* Hand Physical Count (Key count cell - Auto focused on Scan!) */}
                   <td className={`py-1 px-2 border-r border-slate-800 text-right ${
                     isRowHighlighted 
-                      ? 'bg-emerald-500/30' 
+                      ? 'bg-amber-500/30' 
                       : isLowStock 
                       ? 'bg-rose-950/40' 
                       : 'bg-amber-500/15'
@@ -649,7 +649,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
                         }}
                         className={`w-12 text-right font-black px-1 py-0.5 rounded border transition-all focus:outline-none ${
                           isRowHighlighted
-                            ? 'bg-emerald-400 text-slate-950 border-emerald-300 font-mono text-sm font-extrabold ring-2 ring-emerald-300'
+                            ? 'bg-amber-400 text-slate-950 border-amber-300 font-mono text-sm font-extrabold ring-2 ring-amber-300'
                             : isLowStock
                             ? 'bg-rose-950/70 text-rose-400 border-rose-500 font-mono text-sm font-black ring-1 ring-rose-500/50'
                             : isMismatch
@@ -742,7 +742,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
                     <span
                       className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
                         isFast
-                          ? 'bg-emerald-950 text-emerald-300 border border-emerald-800/80'
+                          ? 'bg-amber-950 text-amber-300 border border-amber-800/80'
                           : 'bg-slate-800 text-slate-400 border border-slate-700'
                       }`}
                     >
@@ -776,8 +776,8 @@ export const CountSheet: React.FC<CountSheetProps> = ({
                         title={`Scan part label barcode for ${item.code} (${item.part})`}
                         className={`flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold transition-all active:scale-95 shadow-sm ${
                           isRowHighlighted
-                            ? 'bg-emerald-500 text-slate-950 font-bold ring-2 ring-emerald-300 shadow-emerald-500/20'
-                            : 'bg-slate-800 hover:bg-emerald-600 text-emerald-400 hover:text-white border border-slate-700 hover:border-emerald-500'
+                            ? 'bg-amber-500 text-slate-950 font-bold ring-2 ring-amber-300 shadow-amber-500/20'
+                            : 'bg-slate-800 hover:bg-amber-600 text-amber-400 hover:text-white border border-slate-700 hover:border-amber-500'
                         }`}
                       >
                         <Barcode className="w-3.5 h-3.5" />
@@ -806,11 +806,11 @@ export const CountSheet: React.FC<CountSheetProps> = ({
       {/* Row Barcode Scanner Dialog */}
       {activeScanItem && (
         <div className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 backdrop-blur-md">
-          <div className="bg-slate-900 border-2 border-emerald-500/60 rounded-2xl p-5 max-w-md w-full shadow-2xl space-y-4 text-center relative overflow-hidden">
+          <div className="bg-slate-900 border-2 border-amber-500/60 rounded-2xl p-5 max-w-md w-full shadow-2xl space-y-4 text-center relative overflow-hidden">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-slate-800 pb-2">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
                   <Barcode className="w-4 h-4" />
                 </div>
                 <div className="text-left">
@@ -835,7 +835,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
                 className="w-14 h-14 rounded-lg object-cover bg-slate-900 border border-slate-700 shrink-0"
               />
               <div className="flex-1 min-w-0">
-                <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-800/80">
+                <span className="text-xs font-mono font-bold text-amber-400 bg-amber-950/60 px-1.5 py-0.5 rounded border border-amber-800/80">
                   {activeScanItem.code}
                 </span>
                 <h4 className="text-sm font-bold text-white truncate mt-1">{activeScanItem.part}</h4>
@@ -894,7 +894,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
               <button
                 type="button"
                 onClick={() => handleConfirmScan(activeScanItem)}
-                className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg transition-all active:scale-98 text-xs"
+                className="w-full py-2.5 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg transition-all active:scale-98 text-xs"
               >
                 <Zap className="w-4 h-4 text-amber-300" />
                 <span>Simulate Label Scan &amp; Focus Count Row</span>
@@ -917,7 +917,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
         <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm">
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 max-w-sm w-full shadow-2xl space-y-3 text-center">
             <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-              <span className="text-xs font-mono font-bold text-emerald-400">
+              <span className="text-xs font-mono font-bold text-amber-400">
                 {previewImage.code}
               </span>
               <button
@@ -955,7 +955,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 max-w-md w-full shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-slate-800 pb-2">
               <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <Plus className="w-4 h-4 text-emerald-400" />
+                <Plus className="w-4 h-4 text-amber-400" />
                 <span>Add SKU Line to Bin Audit</span>
               </h3>
               <button
@@ -976,7 +976,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
                     placeholder="e.g. EV-BAT-02"
                     value={newSKU.code}
                     onChange={(e) => setNewSKU({ ...newSKU, code: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white font-mono focus:outline-none focus:border-amber-500"
                   />
                 </div>
                 <div>
@@ -984,7 +984,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
                   <select
                     value={newSKU.spot}
                     onChange={(e) => setNewSKU({ ...newSKU, spot: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white focus:outline-none focus:border-amber-500"
                   >
                     {availableSpots.map((spot) => (
                       <option key={spot} value={spot}>
@@ -1003,7 +1003,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
                   placeholder="e.g. Lithium Cell Pack 12V"
                   value={newSKU.part}
                   onChange={(e) => setNewSKU({ ...newSKU, part: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white focus:outline-none focus:border-amber-500"
                 />
               </div>
 
@@ -1011,7 +1011,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
               <div>
                 <label className="block text-slate-400 mb-1 flex items-center justify-between">
                   <span className="flex items-center gap-1">
-                    <ImageIcon className="w-3.5 h-3.5 text-emerald-400" />
+                    <ImageIcon className="w-3.5 h-3.5 text-amber-400" />
                     <span>Part Image / Visual URL (Optional)</span>
                   </span>
                   <span className="text-[10px] text-slate-500">Auto placeholder if blank</span>
@@ -1021,7 +1021,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
                   placeholder="https://... or leave blank for auto EV schematic"
                   value={newSKU.imageUrl || ''}
                   onChange={(e) => setNewSKU({ ...newSKU, imageUrl: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white focus:outline-none focus:border-amber-500"
                 />
               </div>
 
@@ -1035,7 +1035,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
                     onChange={(e) =>
                       setNewSKU({ ...newSKU, systemQty: parseInt(e.target.value) || 0 })
                     }
-                    className="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white focus:outline-none focus:border-amber-500"
                   />
                 </div>
                 <div>
@@ -1047,7 +1047,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
                     onChange={(e) =>
                       setNewSKU({ ...newSKU, physicalQty: parseInt(e.target.value) || 0 })
                     }
-                    className="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white font-bold text-amber-300 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white font-bold text-amber-300 focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
@@ -1062,7 +1062,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
                     onChange={(e) =>
                       setNewSKU({ ...newSKU, cost: parseInt(e.target.value) || 0 })
                     }
-                    className="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white focus:outline-none focus:border-amber-500"
                   />
                 </div>
                 <div>
@@ -1077,7 +1077,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
                         issuesPerMonth: parseInt(e.target.value) || 0,
                       })
                     }
-                    className="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
@@ -1092,7 +1092,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-semibold"
+                  className="px-4 py-1.5 rounded bg-amber-600 hover:bg-amber-500 text-white font-semibold"
                 >
                   Add to Audit
                 </button>
@@ -1118,14 +1118,14 @@ export const CountSheet: React.FC<CountSheetProps> = ({
             <form onSubmit={handleBulkPasteImport} className="space-y-3 text-xs">
               <p className="text-slate-400 leading-relaxed">
                 Paste comma- or tab-separated rows from Tally / Excel in this column order:<br />
-                <code className="text-emerald-400 font-mono">Code, Part Name, Spot, System Qty, Hand Qty, Cost, Issues/Mo</code>
+                <code className="text-amber-400 font-mono">Code, Part Name, Spot, System Qty, Hand Qty, Cost, Issues/Mo</code>
               </p>
               <textarea
                 rows={6}
                 value={bulkPasteText}
                 onChange={(e) => setBulkPasteText(e.target.value)}
                 placeholder={`SKU-201, Brake Disc Rotor, Back rack, 18, 15, 1450, 14\nSKU-202, Fork Oil Seal Kit, Counter, 40, 40, 320, 22`}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-white font-mono text-xs focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-white font-mono text-xs focus:outline-none focus:border-amber-500"
               />
               <div className="flex items-center justify-between pt-2 border-t border-slate-800">
                 <button
@@ -1135,7 +1135,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
                       `SKU-201, Front Brake Disc Rotor, Back rack, 18, 15, 1450, 14\nSKU-202, Telescopic Fork Seal Kit, Counter, 40, 40, 320, 22\nSKU-203, 48V DC-DC Converter Module, Mezzanine, 12, 9, 2800, 11`
                     )
                   }
-                  className="text-emerald-400 hover:underline font-mono text-[11px] cursor-pointer"
+                  className="text-amber-400 hover:underline font-mono text-[11px] cursor-pointer"
                 >
                   Load 3 Sample Rows
                 </button>
@@ -1149,7 +1149,7 @@ export const CountSheet: React.FC<CountSheetProps> = ({
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer"
+                    className="px-4 py-1.5 rounded bg-amber-600 hover:bg-amber-500 text-white font-semibold cursor-pointer"
                   >
                     Import SKUs
                   </button>

@@ -110,7 +110,7 @@ export const QuarterlyAnalytics: React.FC<QuarterlyAnalyticsProps> = ({
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs font-mono">
         <div className={`p-4 rounded-xl border ${isDarkMode ? 'bg-neutral-900 border-neutral-800' : 'bg-white border-neutral-200'}`}>
           <div className="text-neutral-500 text-[11px]">13-WK DEAD CASH REDUCTION</div>
-          <div className="text-lg font-bold text-emerald-400 mt-1">-₹21,890 (-8.9%)</div>
+          <div className="text-lg font-bold text-amber-400 mt-1">-₹21,890 (-8.9%)</div>
           <div className="text-[10px] text-neutral-500 mt-0.5">₹2.45L ➔ ₹2.23L</div>
         </div>
 

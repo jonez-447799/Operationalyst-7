@@ -128,7 +128,7 @@ export const MetricExplanationDrawer: React.FC<MetricExplanationDrawerProps> = (
           {/* 4. Included / Excluded Records, Thresholds & Source */}
           <div className="bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-2.5 text-xs">
             <div className="flex items-center gap-1.5 font-semibold text-white mb-1">
-              <Database className="w-3.5 h-3.5 text-emerald-400" />
+              <Database className="w-3.5 h-3.5 text-amber-400" />
               <span>Data Scope, Thresholds &amp; Provenance</span>
             </div>
             <div>

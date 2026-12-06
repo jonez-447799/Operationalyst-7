@@ -56,7 +56,7 @@ export const SalesProposalModal: React.FC<SalesProposalModalProps> = ({
             <div>
               <h2 className="text-base font-bold text-white flex items-center gap-2">
                 <span>Enterprise SaaS Client Proposal &amp; Contract Quote</span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
                   Ready to Sign
                 </span>
               </h2>
@@ -113,27 +113,27 @@ export const SalesProposalModal: React.FC<SalesProposalModalProps> = ({
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-300 font-mono text-[11px]">
                 <div className="p-2.5 bg-slate-950 rounded-lg border border-slate-800 flex items-start gap-2">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                   <div><strong>Security Gate Tablet View:</strong> Touch-stamping of vehicle exit times; zero fake logbook entries.</div>
                 </div>
                 <div className="p-2.5 bg-slate-950 rounded-lg border border-slate-800 flex items-start gap-2">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                   <div><strong>Daily 8 PM WhatsApp Digest:</strong> Automated mobile KPI scorecard delivered directly to management.</div>
                 </div>
                 <div className="p-2.5 bg-slate-950 rounded-lg border border-slate-800 flex items-start gap-2">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                   <div><strong>Excel / ERP Ingestion Engine:</strong> 1-click bulk import from Tally, SAP, or manual Excel registers.</div>
                 </div>
                 <div className="p-2.5 bg-slate-950 rounded-lg border border-slate-800 flex items-start gap-2">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                   <div><strong>OEM SLA Defense Certificates:</strong> Instant printable evidence to counter unjust liquidated damage debit notes.</div>
                 </div>
                 <div className="p-2.5 bg-slate-950 rounded-lg border border-slate-800 flex items-start gap-2">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                   <div><strong>Automated 8D / CAPA Problem Solving:</strong> Instant IATF 16949 root-cause reports for OEM quality audits.</div>
                 </div>
                 <div className="p-2.5 bg-slate-950 rounded-lg border border-slate-800 flex items-start gap-2">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                   <div><strong>Supervisor Training Drill:</strong> Gamified 2-minute simulation module to train shop-floor supervisors.</div>
                 </div>
               </div>
@@ -161,7 +161,7 @@ export const SalesProposalModal: React.FC<SalesProposalModalProps> = ({
               <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono">
                 <div>
                   <div className="text-xs text-slate-400">Monthly Subscription ({tier}):</div>
-                  <div className="text-2xl font-black text-emerald-400">
+                  <div className="text-2xl font-black text-amber-400">
                     {currency}{monthlyPrice.toLocaleString('en-IN')} <span className="text-xs font-normal text-slate-400">/ month</span>
                   </div>
                   <div className="text-[11px] text-slate-400 mt-0.5">Billed monthly; cancel anytime with 30 days notice.</div>
@@ -188,9 +188,9 @@ export const SalesProposalModal: React.FC<SalesProposalModalProps> = ({
 
               <div className="space-y-1 sm:text-right">
                 <span className="text-slate-400 block text-[10px]">FOR AUDITING FIRM / VENDOR:</span>
-                <div className="w-48 border-b border-slate-700 pb-1 font-bold text-emerald-400 sm:ml-auto">{firmName}</div>
+                <div className="w-48 border-b border-slate-700 pb-1 font-bold text-amber-400 sm:ml-auto">{firmName}</div>
                 <div className="text-[11px] text-slate-400">{founderTitle} ({founderName})</div>
-                <div className="text-[10px] text-emerald-400">100% Satisfaction SLA Guarantee</div>
+                <div className="text-[10px] text-amber-400">100% Satisfaction SLA Guarantee</div>
               </div>
             </div>
           </div>

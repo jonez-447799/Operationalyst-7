@@ -77,11 +77,11 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => setActiveTab('reconcile')}
               className={`px-2 py-1.5 transition-colors border-b-2 whitespace-nowrap flex items-center gap-1 ${
                 activeTab === 'reconcile'
-                  ? 'border-emerald-600 text-emerald-950 font-bold'
-                  : 'border-transparent text-slate-600 hover:text-emerald-700'
+                  ? 'border-amber-600 text-amber-950 font-bold'
+                  : 'border-transparent text-slate-600 hover:text-amber-700'
               }`}
             >
-              <BookOpen className="w-3.5 h-3.5 text-emerald-600 hidden sm:inline" />
+              <BookOpen className="w-3.5 h-3.5 text-amber-600 hidden sm:inline" />
               <span>Gate & LR Ingest</span>
             </button>
             <button

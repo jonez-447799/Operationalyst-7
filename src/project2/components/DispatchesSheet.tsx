@@ -235,8 +235,8 @@ export const DispatchesSheet: React.FC<DispatchesSheetProps> = ({
             onClick={() => setStatusFilter('pass')}
             className={`px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer transition ${
               statusFilter === 'pass'
-                ? 'bg-emerald-950/40 text-emerald-300 border border-emerald-500/40 font-semibold'
-                : 'bg-slate-900/60 text-slate-400 hover:text-emerald-400 border border-slate-800'
+                ? 'bg-amber-950/40 text-amber-300 border border-amber-500/40 font-semibold'
+                : 'bg-slate-900/60 text-slate-400 hover:text-amber-400 border border-slate-800'
             }`}
           >
             Passes ({calculatedRows.filter(r => r.otif).length})
@@ -365,7 +365,7 @@ export const DispatchesSheet: React.FC<DispatchesSheetProps> = ({
                       <div className="flex items-center gap-1">
                         <span>{row.po}</span>
                         {row.isWhatsAppOrder && (
-                          <span className="px-1 py-0.2 rounded text-[9px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-sans" title="WhatsApp commitment">
+                          <span className="px-1 py-0.2 rounded text-[9px] bg-amber-500/20 text-amber-300 border border-amber-500/30 font-sans" title="WhatsApp commitment">
                             WA
                           </span>
                         )}
@@ -462,7 +462,7 @@ export const DispatchesSheet: React.FC<DispatchesSheetProps> = ({
                     {/* Calculated: On Time? */}
                     <td className="py-2.5 px-3 text-center bg-slate-950/40">
                       {row.onTime ? (
-                        <span className="inline-flex items-center gap-1 text-emerald-400 font-bold font-mono">
+                        <span className="inline-flex items-center gap-1 text-amber-400 font-bold font-mono">
                           <CheckCircle className="w-3.5 h-3.5" /> Yes
                         </span>
                       ) : (
@@ -475,7 +475,7 @@ export const DispatchesSheet: React.FC<DispatchesSheetProps> = ({
                     {/* Calculated: In Full? */}
                     <td className="py-2.5 px-3 text-center bg-slate-950/40">
                       {row.inFull ? (
-                        <span className="inline-flex items-center gap-1 text-emerald-400 font-bold font-mono">
+                        <span className="inline-flex items-center gap-1 text-amber-400 font-bold font-mono">
                           <CheckCircle className="w-3.5 h-3.5" /> Yes
                         </span>
                       ) : (
@@ -488,7 +488,7 @@ export const DispatchesSheet: React.FC<DispatchesSheetProps> = ({
                     {/* Calculated: OTIF */}
                     <td className="py-2.5 px-3 text-center bg-slate-950/60">
                       {row.otif ? (
-                        <span className="px-2 py-0.5 rounded text-[11px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded text-[11px] font-black uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">
                           Pass
                         </span>
                       ) : (
@@ -558,7 +558,7 @@ export const DispatchesSheet: React.FC<DispatchesSheetProps> = ({
           <div className="flex items-center gap-4 font-mono">
             <span>Showing: <strong className="text-white">{filteredRows.length}</strong> lines</span>
             <span>•</span>
-            <span>Passes: <strong className="text-emerald-400">{passesCount}</strong></span>
+            <span>Passes: <strong className="text-amber-400">{passesCount}</strong></span>
             <span>•</span>
             <span>Fails: <strong className="text-rose-400">{failsCount}</strong></span>
           </div>

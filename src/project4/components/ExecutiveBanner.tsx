@@ -83,8 +83,8 @@ export const ExecutiveBanner: React.FC<ExecutiveBannerProps> = ({
             >
               {copied ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
-                  <span className="text-emerald-300">Copied to Clipboard</span>
+                  <Check className="w-3.5 h-3.5 text-amber-400" />
+                  <span className="text-amber-300">Copied to Clipboard</span>
                 </>
               ) : (
                 <>
@@ -189,11 +189,11 @@ export const ExecutiveBanner: React.FC<ExecutiveBannerProps> = ({
           onClick={onFilterAll}
           className="text-left p-3.5 rounded-xl border bg-slate-900/80 border-slate-800 hover:border-slate-700 hover:bg-slate-850 transition-all"
         >
-          <div className="flex items-center justify-between text-xs text-emerald-400 font-semibold mb-1">
+          <div className="flex items-center justify-between text-xs text-amber-400 font-semibold mb-1">
             <span>Slow at Counter</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <CheckCircle2 className="w-4 h-4 text-amber-400" />
           </div>
-          <div className="text-xl sm:text-2xl font-black text-emerald-300 font-mono tracking-tight">
+          <div className="text-xl sm:text-2xl font-black text-amber-300 font-mono tracking-tight">
             {summary.slowAtCounter}
           </div>
           <div className="text-[11px] text-slate-400 mt-1 font-medium">

@@ -197,7 +197,7 @@ export const CommitmentLadder: React.FC<CommitmentLadderProps> = ({
                 Step 0{activeStep.stepNumber} of 06
               </span>
               <span className="text-slate-600">·</span>
-              <span className="text-xs font-mono text-emerald-400 font-semibold">
+              <span className="text-xs font-mono text-amber-400 font-semibold">
                 {activeStep.commitmentLevel}
               </span>
               <span className="text-slate-600">·</span>
@@ -208,7 +208,7 @@ export const CommitmentLadder: React.FC<CommitmentLadderProps> = ({
 
           <button
             onClick={() => handleStepCta(activeStep.action)}
-            className="min-h-[42px] px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black text-xs font-mono flex items-center justify-center gap-1.5 cursor-pointer transition shadow-md touch-manipulation active:scale-95 shrink-0"
+            className="min-h-[42px] px-5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-teal-400 hover:from-amber-400 hover:to-teal-300 text-slate-950 font-black text-xs font-mono flex items-center justify-center gap-1.5 cursor-pointer transition shadow-md touch-manipulation active:scale-95 shrink-0"
           >
             <span>{activeStep.ctaText}</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -226,9 +226,9 @@ export const CommitmentLadder: React.FC<CommitmentLadderProps> = ({
             <div className="text-slate-200 font-semibold">{activeStep.whatYouGive}</div>
           </div>
 
-          <div className="p-3.5 rounded-lg bg-slate-900 border border-emerald-500/30 bg-emerald-950/10 space-y-1">
-            <div className="text-[10px] uppercase text-emerald-300 font-bold">What you receive:</div>
-            <div className="text-emerald-300 font-semibold">{activeStep.whatYouGet}</div>
+          <div className="p-3.5 rounded-lg bg-slate-900 border border-amber-500/30 bg-amber-950/10 space-y-1">
+            <div className="text-[10px] uppercase text-amber-300 font-bold">What you receive:</div>
+            <div className="text-amber-300 font-semibold">{activeStep.whatYouGet}</div>
           </div>
         </div>
       </div>

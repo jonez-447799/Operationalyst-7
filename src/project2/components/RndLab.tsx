@@ -256,7 +256,7 @@ export const RndLab: React.FC<RndLabProps> = ({
               onClick={() => setIsCertificateOpen(true)}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-750 text-slate-200 hover:text-white border border-slate-700 font-semibold text-xs tracking-wider uppercase transition cursor-pointer"
             >
-              <FileCheck className="w-4 h-4 text-emerald-400" />
+              <FileCheck className="w-4 h-4 text-amber-400" />
               <span>QA Audit Certificate</span>
             </button>
           </div>
@@ -267,7 +267,7 @@ export const RndLab: React.FC<RndLabProps> = ({
           <div className="mt-6 pt-5 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div className="bg-slate-950/50 p-3 rounded-lg border border-slate-800">
               <div className="text-[10px] text-slate-400 uppercase tracking-wider font-medium">Test Pass Rate</div>
-              <div className="text-xl font-bold font-mono text-emerald-400 flex items-center gap-1.5 mt-0.5">
+              <div className="text-xl font-bold font-mono text-amber-400 flex items-center gap-1.5 mt-0.5">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>{testSummary.passRate}%</span>
                 <span className="text-xs text-slate-400 font-normal">({testSummary.passed}/{testSummary.total})</span>
@@ -358,7 +358,7 @@ export const RndLab: React.FC<RndLabProps> = ({
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-start gap-2.5">
                         {test.passed ? (
-                          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                         ) : (
                           <XCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
                         )}
@@ -478,7 +478,7 @@ export const RndLab: React.FC<RndLabProps> = ({
                   </div>
                   <div>
                     <div className="text-[10px] text-slate-400 uppercase font-medium">Throughput</div>
-                    <div className="text-lg font-bold font-mono text-emerald-400">
+                    <div className="text-lg font-bold font-mono text-amber-400">
                       {stressResult.opsPerSec.toLocaleString()} <span className="text-xs font-normal text-slate-400">ops/s</span>
                     </div>
                   </div>
@@ -493,7 +493,7 @@ export const RndLab: React.FC<RndLabProps> = ({
                 </div>
 
                 <div className="pt-2 border-t border-slate-800/80 text-[11px] text-slate-300 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                   <span>Engine processed {stressResult.rows.toLocaleString()} full dispatches in under {stressResult.latencyMs}ms. Ready for Tier-1 OEM plant deployments.</span>
                 </div>
               </div>
@@ -512,11 +512,11 @@ export const RndLab: React.FC<RndLabProps> = ({
             <div className="space-y-2.5 text-xs">
               <div>
                 <div className="flex justify-between text-slate-300 mb-1">
-                  <span className="font-semibold text-emerald-400">Dispatch OTIF Engine (In-Memory TS)</span>
-                  <span className="font-mono text-emerald-400 font-bold">14.2 ms</span>
+                  <span className="font-semibold text-amber-400">Dispatch OTIF Engine (In-Memory TS)</span>
+                  <span className="font-mono text-amber-400 font-bold">14.2 ms</span>
                 </div>
                 <div className="w-full bg-slate-950 h-2 rounded-full overflow-hidden">
-                  <div className="bg-emerald-500 h-full rounded-full" style={{ width: '4%' }}></div>
+                  <div className="bg-amber-500 h-full rounded-full" style={{ width: '4%' }}></div>
                 </div>
               </div>
 
@@ -595,19 +595,19 @@ export const RndLab: React.FC<RndLabProps> = ({
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-slate-400">Confidence Score:</span>
-                <span className="font-mono text-emerald-400 font-bold">{ocrScanResult.confidence}%</span>
+                <span className="font-mono text-amber-400 font-bold">{ocrScanResult.confidence}%</span>
               </div>
 
               {!ocrLoggedSuccess ? (
                 <button
                   onClick={handleCommitOcrScanToActiveGate}
-                  className="w-full mt-2 py-1.5 px-3 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer"
+                  className="w-full mt-2 py-1.5 px-3 rounded bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Auto-Log into Active Gate Register</span>
                 </button>
               ) : (
-                <div className="mt-2 p-1.5 rounded bg-emerald-950/40 border border-emerald-500/40 text-[11px] text-emerald-300 text-center font-medium">
+                <div className="mt-2 p-1.5 rounded bg-amber-950/40 border border-amber-500/40 text-[11px] text-amber-300 text-center font-medium">
                   ✓ Successfully stamped into live database!
                 </div>
               )}
@@ -647,7 +647,7 @@ export const RndLab: React.FC<RndLabProps> = ({
             <div className="p-2.5 rounded bg-slate-950 border border-slate-800 space-y-1.5">
               <div className="flex justify-between items-center">
                 <span className="font-semibold text-slate-200">Maruti Suzuki India</span>
-                <span className="px-1.5 py-0.2 rounded font-mono text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                <span className="px-1.5 py-0.2 rounded font-mono text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/40">
                   12% SAFE
                 </span>
               </div>
@@ -763,7 +763,7 @@ export const RndLab: React.FC<RndLabProps> = ({
                 </div>
                 <div>
                   <span className="text-slate-500">Audit Status:</span>
-                  <div className="text-emerald-400 font-semibold">PASSED (24/24 Tests - 100%)</div>
+                  <div className="text-amber-400 font-semibold">PASSED (24/24 Tests - 100%)</div>
                 </div>
               </div>
 
@@ -775,11 +775,11 @@ export const RndLab: React.FC<RndLabProps> = ({
                 </div>
                 <div className="text-slate-400 flex items-center justify-between">
                   <span>Tamper-Proof Clock Audit:</span>
-                  <span className="text-emerald-400">VERIFIED (Monotonic Non-Retroactive)</span>
+                  <span className="text-amber-400">VERIFIED (Monotonic Non-Retroactive)</span>
                 </div>
                 <div className="text-slate-400 flex items-center justify-between">
                   <span>Multi-Tenant Vault Separation:</span>
-                  <span className="text-emerald-400">PASSED (Zero Cross-Memory Bleed)</span>
+                  <span className="text-amber-400">PASSED (Zero Cross-Memory Bleed)</span>
                 </div>
               </div>
 
@@ -795,7 +795,7 @@ export const RndLab: React.FC<RndLabProps> = ({
               </span>
               <button
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs tracking-wider uppercase transition cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs tracking-wider uppercase transition cursor-pointer"
               >
                 <Printer className="w-4 h-4" />
                 <span>Print / Save as PDF</span>

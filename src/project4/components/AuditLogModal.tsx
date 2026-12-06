@@ -74,7 +74,7 @@ export const AuditLogModal: React.FC<AuditLogModalProps> = ({
                     <span className="font-mono text-[10px] text-slate-400 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800">
                       {log.timestamp}
                     </span>
-                    <span className="font-bold text-emerald-400 font-mono">
+                    <span className="font-bold text-amber-400 font-mono">
                       {log.action}
                     </span>
                     {log.itemCode && (

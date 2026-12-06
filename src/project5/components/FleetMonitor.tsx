@@ -115,7 +115,7 @@ export const FleetMonitor: React.FC<FleetMonitorProps> = ({
               >
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                   <div className="flex items-center gap-2">
-                    <Truck className={`w-4 h-4 ${isDelayed ? 'text-rose-400' : 'text-emerald-400'}`} />
+                    <Truck className={`w-4 h-4 ${isDelayed ? 'text-rose-400' : 'text-amber-400'}`} />
                     <span className="font-mono font-bold text-xs sm:text-sm text-neutral-100">
                       {v.vehicleNo}
                     </span>
@@ -124,7 +124,7 @@ export const FleetMonitor: React.FC<FleetMonitorProps> = ({
                   <span className={`text-[10px] font-mono px-2 py-0.5 rounded border uppercase ${
                     isDelayed 
                       ? 'bg-rose-500/10 text-rose-400 border-rose-500/30' 
-                      : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
+                      : 'bg-amber-500/10 text-amber-400 border-amber-500/30'
                   }`}>
                     {v.status}
                   </span>
@@ -144,7 +144,7 @@ export const FleetMonitor: React.FC<FleetMonitorProps> = ({
                 {/* Progress bar */}
                 <div className="w-full bg-neutral-800 h-1.5 rounded-full mt-2.5 overflow-hidden">
                   <div 
-                    className={`h-full rounded-full transition-all ${isDelayed ? 'bg-rose-500' : 'bg-emerald-500'}`} 
+                    className={`h-full rounded-full transition-all ${isDelayed ? 'bg-rose-500' : 'bg-amber-500'}`} 
                     style={{ width: `${v.progressPercent}%` }}
                   />
                 </div>
@@ -168,7 +168,7 @@ export const FleetMonitor: React.FC<FleetMonitorProps> = ({
                     <span className={`text-xs font-mono px-2 py-0.5 rounded border ${
                       selectedVehicle.status === 'Delayed' 
                         ? 'bg-rose-500/10 text-rose-400 border-rose-500/30' 
-                        : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
+                        : 'bg-amber-500/10 text-amber-400 border-amber-500/30'
                     }`}>
                       {selectedVehicle.status}
                     </span>
@@ -183,14 +183,14 @@ export const FleetMonitor: React.FC<FleetMonitorProps> = ({
                     href={`tel:${selectedVehicle.driverPhone}`}
                     className="px-3 py-1.5 rounded-lg border border-neutral-700 bg-neutral-800 hover:bg-neutral-700 text-xs font-semibold flex items-center gap-1.5 text-neutral-200 transition-colors"
                   >
-                    <Phone className="w-3.5 h-3.5 text-emerald-400" />
+                    <Phone className="w-3.5 h-3.5 text-amber-400" />
                     <span>Call Driver</span>
                   </a>
                   <a
                     href={`https://wa.me/${selectedVehicle.driverPhone.replace(/[^0-9]/g, '')}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold flex items-center gap-1.5 text-white transition-colors"
+                    className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-xs font-semibold flex items-center gap-1.5 text-white transition-colors"
                   >
                     <span>WhatsApp</span>
                   </a>
@@ -208,7 +208,7 @@ export const FleetMonitor: React.FC<FleetMonitorProps> = ({
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-neutral-200">Dest: {selectedVehicle.destination}</span>
-                    <MapPin className="w-4 h-4 text-emerald-500" />
+                    <MapPin className="w-4 h-4 text-amber-500" />
                   </div>
                 </div>
 
@@ -216,7 +216,7 @@ export const FleetMonitor: React.FC<FleetMonitorProps> = ({
                 <div className="relative my-8">
                   <div className="h-3 w-full bg-neutral-800 rounded-full border border-neutral-700 relative overflow-hidden">
                     <div 
-                      className={`h-full rounded-full ${selectedVehicle.status === 'Delayed' ? 'bg-rose-500' : 'bg-emerald-500'}`}
+                      className={`h-full rounded-full ${selectedVehicle.status === 'Delayed' ? 'bg-rose-500' : 'bg-amber-500'}`}
                       style={{ width: `${selectedVehicle.progressPercent}%` }}
                     />
                   </div>
@@ -256,7 +256,7 @@ export const FleetMonitor: React.FC<FleetMonitorProps> = ({
                 </div>
                 <div className="p-3 rounded-lg border border-neutral-800 bg-neutral-950/50">
                   <div className="text-neutral-500 text-[10px]">ESTIMATED ARRIVAL</div>
-                  <div className={`text-base font-bold mt-1 ${selectedVehicle.delayMinutes > 0 ? 'text-rose-400' : 'text-emerald-400'}`}>
+                  <div className={`text-base font-bold mt-1 ${selectedVehicle.delayMinutes > 0 ? 'text-rose-400' : 'text-amber-400'}`}>
                     {selectedVehicle.eta}
                   </div>
                 </div>

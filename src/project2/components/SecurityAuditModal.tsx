@@ -88,13 +88,13 @@ export const SecurityAuditModal: React.FC<SecurityAuditModalProps> = ({
         {/* Header */}
         <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/90">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
               <h2 className="text-base font-bold text-white flex items-center gap-2">
                 <span>Enterprise Security &amp; Compliance Center</span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
                   IATF 16949 &amp; ISO 9001
                 </span>
               </h2>
@@ -117,7 +117,7 @@ export const SecurityAuditModal: React.FC<SecurityAuditModalProps> = ({
             onClick={() => setActiveTab('overview')}
             className={`py-3 px-3 border-b-2 transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'overview'
-                ? 'border-emerald-500 text-emerald-400 font-bold'
+                ? 'border-amber-500 text-amber-400 font-bold'
                 : 'border-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -129,14 +129,14 @@ export const SecurityAuditModal: React.FC<SecurityAuditModalProps> = ({
             onClick={() => setActiveTab('pin')}
             className={`py-3 px-3 border-b-2 transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'pin'
-                ? 'border-emerald-500 text-emerald-400 font-bold'
+                ? 'border-amber-500 text-amber-400 font-bold'
                 : 'border-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
             <Lock className="w-3.5 h-3.5" />
             <span>Supervisor PIN Lock</span>
             {securityConfig.isPinLockEnabled && (
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
             )}
           </button>
 
@@ -144,7 +144,7 @@ export const SecurityAuditModal: React.FC<SecurityAuditModalProps> = ({
             onClick={() => setActiveTab('auditlog')}
             className={`py-3 px-3 border-b-2 transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'auditlog'
-                ? 'border-emerald-500 text-emerald-400 font-bold'
+                ? 'border-amber-500 text-amber-400 font-bold'
                 : 'border-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -156,7 +156,7 @@ export const SecurityAuditModal: React.FC<SecurityAuditModalProps> = ({
             onClick={() => setActiveTab('certificate')}
             className={`py-3 px-3 border-b-2 transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'certificate'
-                ? 'border-emerald-500 text-emerald-400 font-bold'
+                ? 'border-amber-500 text-amber-400 font-bold'
                 : 'border-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -172,8 +172,8 @@ export const SecurityAuditModal: React.FC<SecurityAuditModalProps> = ({
           {activeTab === 'overview' && (
             <div className="space-y-5">
               
-              <div className="p-4 bg-emerald-950/20 border border-emerald-500/30 rounded-xl space-y-2">
-                <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
+              <div className="p-4 bg-amber-950/20 border border-amber-500/30 rounded-xl space-y-2">
+                <div className="flex items-center gap-2 text-amber-400 font-bold text-sm">
                   <ShieldCheck className="w-4 h-4" />
                   <span>How This Tool Protects Your Factory Against Fraud &amp; Disputes</span>
                 </div>
@@ -230,7 +230,7 @@ export const SecurityAuditModal: React.FC<SecurityAuditModalProps> = ({
 
                 {/* Pillar 4 */}
                 <div className="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-2">
-                  <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs">
+                  <div className="flex items-center gap-2 text-amber-400 font-bold text-xs">
                     <FileCheck className="w-4 h-4" />
                     <span>4. Air-Gapped Privacy &amp; Offline Ready</span>
                   </div>
@@ -249,7 +249,7 @@ export const SecurityAuditModal: React.FC<SecurityAuditModalProps> = ({
                 <span className="text-xs font-bold text-white uppercase tracking-wider block">
                   What to say when the Plant Manager asks: "Is our factory data safe?"
                 </span>
-                <div className="p-3 bg-slate-900 rounded-lg border-l-4 border-emerald-500 text-xs text-slate-200 leading-relaxed">
+                <div className="p-3 bg-slate-900 rounded-lg border-l-4 border-amber-500 text-xs text-slate-200 leading-relaxed">
                   "Sir, this system is engineered strictly according to automotive IATF 16949 audit requirements. Your gate guard cannot edit past records, your proprietary customer POs are isolated in a local cryptographic vault, and every dispatch has an unalterable timestamp that no driver or customer procurement officer can dispute."
                 </div>
               </div>
@@ -264,7 +264,7 @@ export const SecurityAuditModal: React.FC<SecurityAuditModalProps> = ({
               <div className="p-4 bg-slate-950 rounded-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <Lock className="w-4 h-4 text-emerald-400" />
+                    <Lock className="w-4 h-4 text-amber-400" />
                     <span className="font-bold text-white text-sm">Supervisor PIN Protection</span>
                   </div>
                   <p className="text-xs text-slate-400">
@@ -277,7 +277,7 @@ export const SecurityAuditModal: React.FC<SecurityAuditModalProps> = ({
                     onClick={() => handleTogglePinLock(!securityConfig.isPinLockEnabled)}
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
                       securityConfig.isPinLockEnabled
-                        ? 'bg-emerald-600 hover:bg-emerald-500 text-white'
+                        ? 'bg-amber-600 hover:bg-amber-500 text-white'
                         : 'bg-slate-800 hover:bg-slate-700 text-slate-300'
                     }`}
                   >
@@ -312,7 +312,7 @@ export const SecurityAuditModal: React.FC<SecurityAuditModalProps> = ({
                         maxLength={6}
                         value={pinInput}
                         onChange={e => setPinInput(e.target.value)}
-                        className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono text-sm tracking-widest focus:outline-none focus:border-emerald-500"
+                        className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono text-sm tracking-widest focus:outline-none focus:border-amber-500"
                         placeholder="1234"
                       />
                       <button
@@ -332,7 +332,7 @@ export const SecurityAuditModal: React.FC<SecurityAuditModalProps> = ({
                       maxLength={6}
                       value={confirmPinInput}
                       onChange={e => setConfirmPinInput(e.target.value)}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono text-sm tracking-widest focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono text-sm tracking-widest focus:outline-none focus:border-amber-500"
                       placeholder="1234"
                     />
                   </div>
@@ -345,7 +345,7 @@ export const SecurityAuditModal: React.FC<SecurityAuditModalProps> = ({
                   )}
 
                   {pinSaveSuccess && (
-                    <div className="text-emerald-400 text-xs flex items-center gap-1">
+                    <div className="text-amber-400 text-xs flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>Supervisor PIN successfully saved and activated!</span>
                     </div>
@@ -355,7 +355,7 @@ export const SecurityAuditModal: React.FC<SecurityAuditModalProps> = ({
                 <div className="pt-2 flex justify-end">
                   <button
                     type="submit"
-                    className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg text-xs transition cursor-pointer flex items-center gap-1.5 shadow"
+                    className="px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-lg text-xs transition cursor-pointer flex items-center gap-1.5 shadow"
                   >
                     <span>Save &amp; Activate PIN</span>
                   </button>
@@ -377,8 +377,8 @@ export const SecurityAuditModal: React.FC<SecurityAuditModalProps> = ({
                     Every dispatch creation, rule edit, and role transition is permanently signed.
                   </p>
                 </div>
-                <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-mono">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <div className="flex items-center gap-1.5 text-xs text-amber-400 font-mono">
+                  <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
                   <span>Tamper Log: ACTIVE</span>
                 </div>
               </div>
@@ -414,7 +414,7 @@ export const SecurityAuditModal: React.FC<SecurityAuditModalProps> = ({
                     </p>
 
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-slate-500 border-t border-slate-900 pt-1">
-                      <span>Hash: <span className="text-emerald-400/80">{log.digitalSignature}</span></span>
+                      <span>Hash: <span className="text-amber-400/80">{log.digitalSignature}</span></span>
                       <span>Device: {log.ipHash || 'Authorized Factory Gate'}</span>
                     </div>
                   </div>
@@ -455,7 +455,7 @@ export const SecurityAuditModal: React.FC<SecurityAuditModalProps> = ({
                       Conforming to IATF 16949:2016 Clause 8.5.4 (Preservation &amp; Delivery Integrity) and ISO 9001:2015
                     </p>
                   </div>
-                  <div className="w-14 h-14 rounded-full border-2 border-emerald-600 flex items-center justify-center text-emerald-700 font-bold text-xs uppercase text-center p-1 leading-tight">
+                  <div className="w-14 h-14 rounded-full border-2 border-amber-600 flex items-center justify-center text-amber-700 font-bold text-xs uppercase text-center p-1 leading-tight">
                     IATF 16949 COMPLIANT
                   </div>
                 </div>
@@ -482,21 +482,21 @@ export const SecurityAuditModal: React.FC<SecurityAuditModalProps> = ({
                   
                   <div className="space-y-2">
                     <div className="flex items-start gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                       <div>
                         <strong>Immutable Gate-Out Timestamping:</strong> Security guard vehicle exit times are immutably signed at gate-out moment and protected from backdating or retroactive manipulation.
                       </div>
                     </div>
 
                     <div className="flex items-start gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                       <div>
                         <strong>Role-Based Access Enforcement:</strong> Gate security guards possess zero permission to edit executive financial penalty records or alter customer contractual grace hours.
                       </div>
                     </div>
 
                     <div className="flex items-start gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                       <div>
                         <strong>Multi-Tenant Data Cryptographic Partitioning:</strong> Proprietary customer purchase order numbers, billing quantities, and part drawings remain isolated in scoped tenant vaults.
                       </div>

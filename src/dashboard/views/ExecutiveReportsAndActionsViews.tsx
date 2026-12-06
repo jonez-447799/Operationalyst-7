@@ -413,9 +413,16 @@ export const ActionsView: React.FC<{
 
   const syncCapaToServerAndBrowser = (updatedCapaItems: PlantCapaItem[]) => {
     writePlantDatasetToBrowser(snapshot.plant.id, { capaItems: updatedCapaItems });
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+    if (typeof window !== 'undefined') {
+      const ak = window.sessionStorage.getItem('operationalyst_founder_admin_key_v1');
+      const pt = window.sessionStorage.getItem('operationalyst_plant_token_v1');
+      if (ak) headers['x-admin-key'] = ak;
+      if (pt) headers['x-plant-token'] = pt;
+    }
     fetch(`/api/plant-workspaces/${snapshot.plant.id}`, {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify({ capaItems: updatedCapaItems }),
     }).catch(() => {});
   };
@@ -548,7 +555,7 @@ export const ActionsView: React.FC<{
           <h2 className="text-sm font-bold text-white">
             CAPA Financial Realization Funnel (Identified Exposure ₹ → Verified Realized Cash ₹)
           </h2>
-          <span className="text-xs font-mono text-emerald-400 tabular-nums">
+          <span className="text-xs font-mono text-amber-400 tabular-nums">
             Realization Rate: {financialSummary.realizationRatePct.toFixed(1)}% of Target
           </span>
         </div>
@@ -595,13 +602,13 @@ export const ActionsView: React.FC<{
             </div>
           </div>
 
-          <div className="bg-slate-950 border border-emerald-500/30 rounded-lg p-3.5">
-            <div className="text-[11px] font-sans text-emerald-400">
+          <div className="bg-slate-950 border border-amber-500/30 rounded-lg p-3.5">
+            <div className="text-[11px] font-sans text-amber-400">
               4. Verified Realized Cash (₹)
             </div>
             <div
               data-testid="capa-funnel-realized"
-              className="text-lg font-bold text-emerald-400 mt-1"
+              className="text-lg font-bold text-amber-400 mt-1"
             >
               ₹{financialSummary.totalRealizedRecoveryInr.toLocaleString('en-IN')}
             </div>
@@ -836,7 +843,7 @@ export const ActionsView: React.FC<{
                       onChange={(e) =>
                         handleRealizedRecoveryChange(act.id, Number(e.target.value) || 0)
                       }
-                      className="w-28 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-right font-mono text-emerald-400 font-semibold tabular-nums"
+                      className="w-28 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-right font-mono text-amber-400 font-semibold tabular-nums"
                     />
                   </td>
                   <td className="py-3 px-3 whitespace-nowrap">
@@ -994,7 +1001,7 @@ export const DataImportsView: React.FC<{
           <div className="bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <CheckCircle2 className="w-4 h-4 text-amber-400" />
                 <h3 className="text-sm font-bold text-white">
                   Step 7 — Latest Dataset Validation &amp; Processing Result
                 </h3>
@@ -1011,7 +1018,7 @@ export const DataImportsView: React.FC<{
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
               <div className="bg-slate-900 border border-slate-800 rounded-lg p-3">
                 <div className="text-slate-400 text-[11px]">Accepted Rows</div>
-                <div className="text-lg font-mono font-bold text-emerald-300 mt-0.5">
+                <div className="text-lg font-mono font-bold text-amber-300 mt-0.5">
                   {snapshot.p1TotalSkuCount +
                     snapshot.p2DualGate.totalDispatches +
                     snapshot.p3TotalTripCount +
@@ -1039,7 +1046,7 @@ export const DataImportsView: React.FC<{
               </div>
               <div className="bg-slate-900 border border-slate-800 rounded-lg p-3">
                 <div className="text-slate-400 text-[11px]">Missing Required Fields</div>
-                <div className="text-lg font-mono font-bold text-emerald-300 mt-0.5">0</div>
+                <div className="text-lg font-mono font-bold text-amber-300 mt-0.5">0</div>
               </div>
             </div>
           </div>
@@ -1110,7 +1117,14 @@ export const AdministrationView: React.FC<{
   const fetchServerGovernanceState = async () => {
     setLoadingAudit(true);
     try {
-      const res = await fetch('/api/audit-events?limit=100');
+      const headers: Record<string, string> = {};
+      if (typeof window !== 'undefined') {
+        const ak = window.sessionStorage.getItem('operationalyst_founder_admin_key_v1');
+        const pt = window.sessionStorage.getItem('operationalyst_plant_token_v1');
+        if (ak) headers['x-admin-key'] = ak;
+        if (pt) headers['x-plant-token'] = pt;
+      }
+      const res = await fetch('/api/audit-events?limit=100', { headers });
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data.events)) {
@@ -1195,7 +1209,7 @@ export const AdministrationView: React.FC<{
               onOpenLeadInbox();
             }
           }}
-          className="px-4 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-mono font-bold text-xs inline-flex items-center gap-2 cursor-pointer"
+          className="px-4 py-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-mono font-bold text-xs inline-flex items-center gap-2 cursor-pointer"
         >
           <span>Founder Lead Inbox</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -1219,7 +1233,7 @@ export const AdministrationView: React.FC<{
           <div className="text-[11px] font-mono uppercase text-slate-400">
             Total Published Walkthrough Snapshots
           </div>
-          <div className="text-2xl font-mono font-black text-emerald-300 mt-1">
+          <div className="text-2xl font-mono font-black text-amber-300 mt-1">
             {storageCounters.totalWalkthroughSnapshots}
           </div>
           <div className="text-[11px] text-slate-400 mt-1">
@@ -1244,7 +1258,7 @@ export const AdministrationView: React.FC<{
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-bold text-white flex items-center gap-2">
-              <Activity className="w-4 h-4 text-emerald-400" />
+              <Activity className="w-4 h-4 text-amber-400" />
               <span>Durable Server-Side Governance Audit Trail (/api/audit-events)</span>
             </h2>
             <p className="text-slate-400 mt-0.5">
@@ -1304,7 +1318,7 @@ export const AdministrationView: React.FC<{
                       <span className="font-mono font-bold text-white">{ev.action}</span>
                       <div className="text-[10px] font-mono text-slate-400">{ev.category}</div>
                     </td>
-                    <td className="py-2.5 px-3 font-mono uppercase text-emerald-300 whitespace-nowrap">
+                    <td className="py-2.5 px-3 font-mono uppercase text-amber-300 whitespace-nowrap">
                       {ev.plantId}
                     </td>
                     <td className="py-2.5 px-3 text-slate-200 whitespace-nowrap">{ev.actor}</td>

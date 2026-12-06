@@ -89,18 +89,18 @@ export const SampleAuditReportModal: React.FC<SampleAuditReportModalProps> = ({
               onClick={() => {
                 window.location.href = '/?view=sample-audit';
               }}
-              className="px-3 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-emerald-500/40 text-emerald-300 font-bold text-[11px] inline-flex items-center gap-1.5 cursor-pointer transition"
+              className="px-3 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-amber-500/40 text-amber-300 font-bold text-[11px] inline-flex items-center gap-1.5 cursor-pointer transition"
             >
-              <ExternalLink className="w-3.5 h-3.5 text-emerald-400" />
+              <ExternalLink className="w-3.5 h-3.5 text-amber-400" />
               <span>Open Full-Page Sample Report (/audit)</span>
             </button>
             <button
               type="button"
               data-testid="sample-modal-open-walkthrough-btn"
               onClick={handleLaunchWalkthrough}
-              className="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-bold text-[11px] inline-flex items-center gap-1.5 cursor-pointer transition"
+              className="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-bold text-[11px] inline-flex items-center gap-1.5 cursor-pointer transition"
             >
-              <ExternalLink className="w-3.5 h-3.5 text-emerald-400" />
+              <ExternalLink className="w-3.5 h-3.5 text-amber-400" />
               <span>Open Live 4-Pillar Interactive Walkthrough (P1–P4)</span>
             </button>
           </div>
@@ -110,7 +110,7 @@ export const SampleAuditReportModal: React.FC<SampleAuditReportModalProps> = ({
         <div className="flex items-start justify-between border-b border-slate-800 pb-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">
+              <span className="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider">
                 Forensic Deliverable Preview (P1–P4)
               </span>
               <span className="text-slate-600">·</span>
@@ -147,7 +147,7 @@ export const SampleAuditReportModal: React.FC<SampleAuditReportModalProps> = ({
             onClick={() => setActiveTab('summary')}
             className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition cursor-pointer ${
               activeTab === 'summary'
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -246,9 +246,9 @@ export const SampleAuditReportModal: React.FC<SampleAuditReportModalProps> = ({
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-950 border border-emerald-500/40 bg-emerald-950/10">
-                <div className="text-[10px] text-emerald-300 uppercase font-bold">Pareto Priority Focus</div>
-                <div className="text-xl sm:text-2xl font-black text-emerald-400 mt-1">
+              <div className="p-4 rounded-xl bg-slate-950 border border-amber-500/40 bg-amber-950/10">
+                <div className="text-[10px] text-amber-300 uppercase font-bold">Pareto Priority Focus</div>
+                <div className="text-xl sm:text-2xl font-black text-amber-400 mt-1">
                   {illustrativeMode.prioritySkusHeadline}
                 </div>
                 <div className="text-[10px] text-slate-400 mt-0.5">
@@ -258,9 +258,9 @@ export const SampleAuditReportModal: React.FC<SampleAuditReportModalProps> = ({
             </div>
 
             {/* Connected Multi-Pillar Summary (P1-P4 Live Sandbox Verification) */}
-            <div className="p-4 rounded-xl bg-slate-950 border border-emerald-500/30 space-y-3">
+            <div className="p-4 rounded-xl bg-slate-950 border border-amber-500/30 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
-                <span className="text-xs font-mono font-bold text-emerald-300 uppercase tracking-wider">
+                <span className="text-xs font-mono font-bold text-amber-300 uppercase tracking-wider">
                   Mode B: 20-SKU Sandbox (Live P1–P4 Engine Verification)
                 </span>
                 <span className="text-[11px] font-mono text-slate-400">
@@ -269,7 +269,7 @@ export const SampleAuditReportModal: React.FC<SampleAuditReportModalProps> = ({
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-mono">
                 <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 space-y-1">
-                  <div className="text-[10px] text-emerald-400 font-bold flex items-center gap-1">
+                  <div className="text-[10px] text-amber-400 font-bold flex items-center gap-1">
                     <Package className="w-3.5 h-3.5" />
                     <span>P1 • DEAD STOCK &amp; CASH</span>
                   </div>
@@ -373,7 +373,7 @@ export const SampleAuditReportModal: React.FC<SampleAuditReportModalProps> = ({
                     <td className="py-2.5 px-3">₹8,500</td>
                     <td className="py-2.5 px-3 text-right font-bold text-rose-400">₹4,08,000</td>
                     <td className="py-2.5 px-3 text-center text-rose-400 font-bold">214d</td>
-                    <td className="py-2.5 px-3 text-emerald-300">Vendor Contra Debit Note</td>
+                    <td className="py-2.5 px-3 text-amber-300">Vendor Contra Debit Note</td>
                   </tr>
                   <tr>
                     <td className="py-2.5 px-3 font-bold text-rose-300">#BRG-4092</td>
@@ -382,7 +382,7 @@ export const SampleAuditReportModal: React.FC<SampleAuditReportModalProps> = ({
                     <td className="py-2.5 px-3">₹2,400</td>
                     <td className="py-2.5 px-3 text-right font-bold text-rose-400">₹2,88,000</td>
                     <td className="py-2.5 px-3 text-center text-rose-400 font-bold">198d</td>
-                    <td className="py-2.5 px-3 text-emerald-300">Tier-1 Consignment Offset</td>
+                    <td className="py-2.5 px-3 text-amber-300">Tier-1 Consignment Offset</td>
                   </tr>
                   <tr>
                     <td className="py-2.5 px-3 font-bold text-rose-300">#SFT-1044</td>
@@ -432,7 +432,7 @@ export const SampleAuditReportModal: React.FC<SampleAuditReportModalProps> = ({
               </div>
 
               <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                <span className="text-[10px] text-emerald-400 font-bold">WEEK 02 · VENDOR CONTRA NOTES</span>
+                <span className="text-[10px] text-amber-400 font-bold">WEEK 02 · VENDOR CONTRA NOTES</span>
                 <p className="text-slate-300 leading-relaxed font-sans">
                   Issue formal debit notes for defective or obsolete vendor-supplied forgings and bearings where warranty or contract returns apply.
                 </p>
@@ -462,7 +462,7 @@ export const SampleAuditReportModal: React.FC<SampleAuditReportModalProps> = ({
             <div className="p-5 sm:p-6 rounded-2xl bg-slate-950 border border-slate-800 space-y-5 print-page print-page-break">
               <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-800 pb-3">
                 <div>
-                  <div className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-widest">
+                  <div className="text-[10px] font-mono font-bold text-amber-400 uppercase tracking-widest">
                     PAGE 1 OF 2 — EXECUTIVE WORKING CAPITAL &amp; OPERATIONAL LEAKAGE SUMMARY
                   </div>
                   <h3 className="text-base sm:text-lg font-black text-white mt-0.5">
@@ -479,7 +479,7 @@ export const SampleAuditReportModal: React.FC<SampleAuditReportModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs font-mono">
                 <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
-                  <div className="text-emerald-400 font-bold uppercase">
+                  <div className="text-amber-400 font-bold uppercase">
                     P1 • Dead Stock &amp; Cash Release (20 SKUs)
                   </div>
                   <div className="text-slate-200">
@@ -642,7 +642,7 @@ export const SampleAuditReportModal: React.FC<SampleAuditReportModalProps> = ({
                 onClose();
                 onRequestAudit();
               }}
-              className="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black text-xs font-mono flex items-center justify-center gap-1.5 cursor-pointer transition shadow-md touch-manipulation active:scale-95"
+              className="px-5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-teal-400 hover:from-amber-400 hover:to-teal-300 text-slate-950 font-black text-xs font-mono flex items-center justify-center gap-1.5 cursor-pointer transition shadow-md touch-manipulation active:scale-95"
             >
               <span>Request Free Pilot Audit</span>
               <ArrowRight className="w-3.5 h-3.5" />

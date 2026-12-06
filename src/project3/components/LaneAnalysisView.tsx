@@ -78,12 +78,12 @@ export const LaneAnalysisView: React.FC<LaneAnalysisViewProps> = ({
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-3">
-                <span className="text-emerald-800 block text-[11px]">Best Clean Benchmark Rate</span>
-                <span className="text-2xl font-bold font-mono text-emerald-900 block mt-0.5">
+              <div className="bg-amber-50 border border-amber-200 rounded-lg p-3">
+                <span className="text-amber-800 block text-[11px]">Best Clean Benchmark Rate</span>
+                <span className="text-2xl font-bold font-mono text-amber-900 block mt-0.5">
                   {formatTonneRate(selectedLane.bestCleanRate)}
                 </span>
-                <span className="text-[11px] text-emerald-700 mt-1 block">
+                <span className="text-[11px] text-amber-700 mt-1 block">
                   Set by <strong>{selectedLane.bestTransporter}</strong> (Single-drop clean trip)
                 </span>
               </div>
@@ -152,7 +152,7 @@ export const LaneAnalysisView: React.FC<LaneAnalysisViewProps> = ({
                           <span className="font-mono text-slate-400">{t.date}</span>
                           <span className="font-bold text-slate-900">{t.transporter}</span>
                           {isBenchmark && (
-                            <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded font-semibold">
+                            <span className="text-[10px] font-mono text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded font-semibold">
                               Benchmark
                             </span>
                           )}
@@ -172,7 +172,7 @@ export const LaneAnalysisView: React.FC<LaneAnalysisViewProps> = ({
                       <div className="mt-2.5 flex items-center gap-3">
                         <div className="flex-1 bg-slate-100 h-3 rounded-full overflow-hidden flex">
                           <div 
-                            className={`h-full ${isBenchmark ? 'bg-emerald-500' : isSplit ? 'bg-slate-300' : 'bg-amber-500'}`}
+                            className={`h-full ${isBenchmark ? 'bg-amber-500' : isSplit ? 'bg-slate-300' : 'bg-amber-500'}`}
                             style={{ width: `${Math.min(100, (t.ratePerTonne / (selectedLane.worstRatePerTonne * 1.05)) * 100)}%` }}
                           />
                         </div>
@@ -180,7 +180,7 @@ export const LaneAnalysisView: React.FC<LaneAnalysisViewProps> = ({
                           {isSplit ? (
                             <span className="text-slate-400">Excluded (Split)</span>
                           ) : variance <= 1 ? (
-                            <span className="text-emerald-700 font-semibold">Baseline</span>
+                            <span className="text-amber-700 font-semibold">Baseline</span>
                           ) : (
                             <span className="text-amber-800 font-bold">+{variancePct}% ({formatINR(t.rateLeak)})</span>
                           )}

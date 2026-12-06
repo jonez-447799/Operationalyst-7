@@ -395,7 +395,7 @@ export const ProjectDrillDownModal: React.FC<ProjectDrillDownModalProps> = ({
                       <div>Hand Stock: <strong className="text-white">{sku.physicalQty} pcs</strong></div>
                       <div>Burn rate: <strong className="text-white">{(sku.monthlyVelocity / 30).toFixed(1)} pcs/day</strong></div>
                       <div>Monthly Issues: <strong className="text-amber-400">{sku.monthlyVelocity}/mo</strong></div>
-                      <div>Reorder Qty: <strong className="text-emerald-400">{sku.recommendedReorderQty} pcs</strong></div>
+                      <div>Reorder Qty: <strong className="text-amber-400">{sku.recommendedReorderQty} pcs</strong></div>
                     </div>
 
                     <div className="text-[11px] text-neutral-400 flex items-center justify-between">
@@ -528,8 +528,8 @@ export const ProjectDrillDownModal: React.FC<ProjectDrillDownModalProps> = ({
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
-                <div className="p-4 rounded-xl border border-emerald-800/60 bg-emerald-950/20">
-                  <div className="text-2xl font-bold font-mono text-emerald-400">{p2LiveMetrics.passes} Passes</div>
+                <div className="p-4 rounded-xl border border-amber-800/60 bg-amber-950/20">
+                  <div className="text-2xl font-bold font-mono text-amber-400">{p2LiveMetrics.passes} Passes</div>
                   <div className="text-xs text-neutral-400 mt-1">On-Time &amp; In-Full ({p2LiveMetrics.otifPercent}%)</div>
                 </div>
                 <div className="p-4 rounded-xl border border-orange-800/60 bg-orange-950/20">
@@ -605,7 +605,7 @@ export const ProjectDrillDownModal: React.FC<ProjectDrillDownModalProps> = ({
                               );
                               window.open(`https://wa.me/?text=${msg}`, '_blank');
                             }}
-                            className="px-2 py-1 text-[11px] font-medium rounded bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-600/30 flex items-center gap-1 cursor-pointer"
+                            className="px-2 py-1 text-[11px] font-medium rounded bg-amber-600/20 text-amber-300 border border-amber-500/30 hover:bg-amber-600/30 flex items-center gap-1 cursor-pointer"
                           >
                             <Send className="w-3 h-3" />
                             <span>WhatsApp Remind</span>

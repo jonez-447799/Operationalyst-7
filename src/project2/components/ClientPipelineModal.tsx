@@ -258,7 +258,7 @@ export const ClientPipelineModal: React.FC<ClientPipelineModalProps> = ({
   const getStageBadgeColor = (stage: LeadStage) => {
     switch (stage) {
       case 'Closed Won':
-        return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+        return 'bg-amber-500/20 text-amber-300 border-amber-500/40';
       case 'Proposal Sent':
         return 'bg-blue-500/20 text-blue-300 border-blue-500/40';
       case 'Demo / Trial Given':
@@ -323,10 +323,10 @@ export const ClientPipelineModal: React.FC<ClientPipelineModalProps> = ({
 
           <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-800">
             <span className="text-slate-400 text-[11px] block">Closed Won MRR</span>
-            <div className="text-base font-black text-emerald-400">
+            <div className="text-base font-black text-amber-400">
               ₹{closedWonValue.toLocaleString('en-IN')} <span className="text-[10px] text-slate-400 font-normal">/mo</span>
             </div>
-            <div className="text-[10px] text-emerald-500/80 mt-0.5">Live Onboarded Plants</div>
+            <div className="text-[10px] text-amber-500/80 mt-0.5">Live Onboarded Plants</div>
           </div>
 
           <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-800">
@@ -504,9 +504,9 @@ export const ClientPipelineModal: React.FC<ClientPipelineModalProps> = ({
                             )}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-200 border border-emerald-500/40 text-[11px] font-semibold transition"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-600/30 hover:bg-amber-600/50 text-amber-200 border border-amber-500/40 text-[11px] font-semibold transition"
                           >
-                            <MessageSquare className="w-3 h-3 text-emerald-400" />
+                            <MessageSquare className="w-3 h-3 text-amber-400" />
                             <span>WhatsApp</span>
                           </a>
                         </div>

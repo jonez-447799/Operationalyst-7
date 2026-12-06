@@ -109,12 +109,12 @@ export const FirebaseCloudSyncBar: React.FC<FirebaseCloudSyncBarProps> = ({
           compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-xs'
         } ${
           user
-            ? 'bg-emerald-950/80 border-emerald-500/40 text-emerald-300 hover:bg-emerald-900/70'
+            ? 'bg-amber-950/80 border-amber-500/40 text-amber-300 hover:bg-amber-900/70'
             : 'bg-slate-900 border-slate-700 text-slate-200 hover:bg-slate-800'
         }`}
         title="Manage Google Sign-In and saved plant snapshots"
       >
-        <Cloud className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+        <Cloud className="w-3.5 h-3.5 text-amber-400 shrink-0" />
         <span className="font-bold">
           {user
             ? `Workspace (${user.displayName?.split(' ')[0] || 'Account'})`
@@ -136,8 +136,8 @@ export const FirebaseCloudSyncBar: React.FC<FirebaseCloudSyncBarProps> = ({
               {/* Header */}
               <div className="px-5 py-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center">
-                    <Cloud className="w-4 h-4 text-emerald-400" />
+                  <div className="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/40 flex items-center justify-center">
+                    <Cloud className="w-4 h-4 text-amber-400" />
                   </div>
                   <div>
                     <h2 id="firebase-hub-modal-title" className="text-sm font-bold text-white">
@@ -165,7 +165,7 @@ export const FirebaseCloudSyncBar: React.FC<FirebaseCloudSyncBarProps> = ({
                 <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="space-y-1">
                     <div className="font-bold text-white flex items-center gap-1.5">
-                      <UserCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <UserCheck className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                       <span>
                         {!authReady
                           ? 'Checking account...'
@@ -188,7 +188,7 @@ export const FirebaseCloudSyncBar: React.FC<FirebaseCloudSyncBarProps> = ({
                         data-testid="firebase-google-signin-btn"
                         onClick={signInWithGoogle}
                         disabled={syncing}
-                        className="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer transition"
+                        className="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer transition"
                       >
                         <LogIn className="w-3.5 h-3.5" />
                         <span>{syncing ? 'Signing In...' : 'Sign In with Google'}</span>
@@ -226,7 +226,7 @@ export const FirebaseCloudSyncBar: React.FC<FirebaseCloudSyncBarProps> = ({
                       Saved Cloud Records
                     </span>
                     {lastSyncedAt && (
-                      <span className="text-[10px] font-mono text-emerald-400">
+                      <span className="text-[10px] font-mono text-amber-400">
                         Updated {new Date(lastSyncedAt).toLocaleTimeString()}
                       </span>
                     )}
@@ -249,7 +249,7 @@ export const FirebaseCloudSyncBar: React.FC<FirebaseCloudSyncBarProps> = ({
                     </div>
                     <div className="p-3 rounded-lg bg-slate-900 border border-slate-800">
                       <div className="text-[10px] text-slate-400">Floor Audit Notes</div>
-                      <div className="text-base font-bold text-emerald-300 mt-0.5 tabular-nums">
+                      <div className="text-base font-bold text-amber-300 mt-0.5 tabular-nums">
                         {auditNotes.length}
                       </div>
                       <div className="text-[10px] text-slate-500">Action Dispositions</div>
@@ -297,7 +297,7 @@ export const FirebaseCloudSyncBar: React.FC<FirebaseCloudSyncBarProps> = ({
                 {user && syncedWorkspaces.length > 0 && (
                   <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
                     <div className="flex items-center gap-2">
-                      <ClipboardList className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <ClipboardList className="w-4 h-4 text-amber-400 shrink-0" />
                       <h3 className="font-mono font-bold text-slate-200 uppercase text-[11px]">
                         Floor Disposition Notes ({syncedWorkspaces[0].plantName})
                       </h3>
@@ -313,7 +313,7 @@ export const FirebaseCloudSyncBar: React.FC<FirebaseCloudSyncBarProps> = ({
                             id="cloud-note-pillar"
                             value={notePillar}
                             onChange={(e) => setNotePillar(e.target.value as NotePillar)}
-                            className="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-2 text-xs text-slate-100 focus:outline-none focus:border-emerald-500"
+                            className="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-2 text-xs text-slate-100 focus:outline-none focus:border-amber-500"
                           >
                             {ALLOWED_NOTE_PILLARS.map((pillar) => (
                               <option key={pillar} value={pillar}>
@@ -336,12 +336,12 @@ export const FirebaseCloudSyncBar: React.FC<FirebaseCloudSyncBarProps> = ({
                               if (noteValidationError) setNoteValidationError(null);
                             }}
                             placeholder="Log reorder freeze, dispatch bottleneck, or bin variance..."
-                            className="flex-1 rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-emerald-500"
+                            className="flex-1 rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
                           />
                           <button
                             type="submit"
                             disabled={syncing}
-                            className="px-3 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono font-bold text-xs inline-flex items-center gap-1 cursor-pointer transition shrink-0"
+                            className="px-3 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono font-bold text-xs inline-flex items-center gap-1 cursor-pointer transition shrink-0"
                           >
                             <Plus className="w-3.5 h-3.5" />
                             <span>Add</span>
@@ -368,7 +368,7 @@ export const FirebaseCloudSyncBar: React.FC<FirebaseCloudSyncBarProps> = ({
                                 <span
                                   className={
                                     note.actionStatus === 'RESOLVED'
-                                      ? 'text-emerald-400'
+                                      ? 'text-amber-400'
                                       : 'text-amber-300'
                                   }
                                 >
@@ -388,7 +388,7 @@ export const FirebaseCloudSyncBar: React.FC<FirebaseCloudSyncBarProps> = ({
                                   })
                                 }
                                 disabled={syncing}
-                                className="px-2.5 py-1 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-mono text-[10px] font-bold cursor-pointer shrink-0"
+                                className="px-2.5 py-1 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-mono text-[10px] font-bold cursor-pointer shrink-0"
                               >
                                 Mark Resolved
                               </button>
@@ -401,8 +401,8 @@ export const FirebaseCloudSyncBar: React.FC<FirebaseCloudSyncBarProps> = ({
                 )}
 
                 {syncSuccessToast && (
-                  <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-xs flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mono text-xs flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
                     <span>{syncSuccessToast}</span>
                   </div>
                 )}

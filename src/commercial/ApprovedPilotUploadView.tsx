@@ -146,13 +146,13 @@ export const ApprovedPilotUploadView: React.FC<ApprovedPilotUploadViewProps> = (
       try {
         const storedAdminKey =
           typeof window !== 'undefined'
-            ? window.sessionStorage.getItem('operationalyst_admin_key') || 'operationalyst-local-dev-key'
-            : 'operationalyst-local-dev-key';
+            ? window.sessionStorage.getItem('operationalyst_founder_admin_key_v1') ||
+              window.sessionStorage.getItem('operationalyst_admin_key') ||
+              ''
+            : '';
         const query = tokenParam ? `?token=${encodeURIComponent(tokenParam)}` : '';
         const res = await fetch(`/api/pilot-upload/${encodeURIComponent(effectiveLeadId)}${query}`, {
-          headers: {
-            'x-admin-key': storedAdminKey,
-          },
+          headers: storedAdminKey ? { 'x-admin-key': storedAdminKey } : {},
         });
         const data = await res.json();
         if (cancelled) return;
@@ -348,8 +348,10 @@ export const ApprovedPilotUploadView: React.FC<ApprovedPilotUploadViewProps> = (
     try {
       const storedAdminKey =
         typeof window !== 'undefined'
-          ? window.sessionStorage.getItem('operationalyst_admin_key') || 'operationalyst-local-dev-key'
-          : 'operationalyst-local-dev-key';
+          ? window.sessionStorage.getItem('operationalyst_founder_admin_key_v1') ||
+            window.sessionStorage.getItem('operationalyst_admin_key') ||
+            ''
+          : '';
 
       const payload = {
         uploadToken: tokenParam || undefined,
@@ -442,7 +444,7 @@ export const ApprovedPilotUploadView: React.FC<ApprovedPilotUploadViewProps> = (
               </button>
             )}
             <div className="hidden sm:flex items-center gap-2 pl-2 border-l border-slate-800">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
                 <Lock className="w-3 h-3" />
                 STEP-2 TOKEN-GATED UPLOAD PORTAL
               </span>
@@ -458,7 +460,7 @@ export const ApprovedPilotUploadView: React.FC<ApprovedPilotUploadViewProps> = (
               onClick={() => downloadPilotDataKitXlsx()}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-slate-700 bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition-colors"
             >
-              <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-400" />
+              <FileSpreadsheet className="w-3.5 h-3.5 text-amber-400" />
               Download 5-Sheet .XLSX Data Guide
             </button>
             <button
@@ -496,7 +498,7 @@ export const ApprovedPilotUploadView: React.FC<ApprovedPilotUploadViewProps> = (
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
                   <div className="flex flex-wrap items-center gap-2 mb-2">
-                    <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+                    <span className="text-xs font-mono uppercase tracking-wider text-amber-400 font-semibold">
                       STEP 2 OF 2 · APPROVED PILOT DATA INGESTION & QUARANTINE FIREWALL
                     </span>
                     {loadingLead ? (
@@ -604,15 +606,15 @@ export const ApprovedPilotUploadView: React.FC<ApprovedPilotUploadViewProps> = (
             </section>
 
             {statusBanner && (
-              <div className="rounded-lg border border-emerald-500/40 bg-emerald-950/30 px-4 py-3 text-xs text-emerald-200 flex items-center justify-between gap-3">
+              <div className="rounded-lg border border-amber-500/40 bg-amber-950/30 px-4 py-3 text-xs text-amber-200 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
                   <span>{statusBanner}</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setStatusBanner(null)}
-                  className="text-emerald-400 hover:text-emerald-200 font-mono text-[11px]"
+                  className="text-amber-400 hover:text-amber-200 font-mono text-[11px]"
                 >
                   Dismiss
                 </button>
@@ -639,17 +641,17 @@ export const ApprovedPilotUploadView: React.FC<ApprovedPilotUploadViewProps> = (
                 </div>
               </div>
 
-              <div className="rounded-lg border border-emerald-500/30 bg-emerald-950/15 p-4">
-                <div className="text-xs font-mono uppercase text-emerald-400">
+              <div className="rounded-lg border border-amber-500/30 bg-amber-950/15 p-4">
+                <div className="text-xs font-mono uppercase text-amber-400">
                   Valid Rows Accepted
                 </div>
-                <div className="text-2xl font-bold font-mono text-emerald-300 mt-1">
+                <div className="text-2xl font-bold font-mono text-amber-300 mt-1">
                   {totalValidAcrossAll}{' '}
-                  <span className="text-xs font-normal text-emerald-400/80">
+                  <span className="text-xs font-normal text-amber-400/80">
                     ({validationState.P1.qualitySummary.validAccepted} P1 SKUs)
                   </span>
                 </div>
-                <div className="text-[11px] text-emerald-300/70 mt-1">
+                <div className="text-[11px] text-amber-300/70 mt-1">
                   Completeness: {validationState.P1.qualitySummary.completenessPct}% P1 schema pass
                 </div>
               </div>
@@ -710,7 +712,7 @@ export const ApprovedPilotUploadView: React.FC<ApprovedPilotUploadViewProps> = (
                         onClick={() => setActivePillar(pillar)}
                         className={`px-3 py-1.5 rounded text-xs font-semibold transition-colors flex items-center gap-2 ${
                           isActive
-                            ? 'bg-emerald-600 text-white'
+                            ? 'bg-amber-600 text-white'
                             : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800'
                         }`}
                       >
@@ -724,7 +726,7 @@ export const ApprovedPilotUploadView: React.FC<ApprovedPilotUploadViewProps> = (
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-xs font-semibold text-emerald-300 cursor-pointer transition-colors">
+                  <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-xs font-semibold text-amber-300 cursor-pointer transition-colors">
                     <Upload className="w-3.5 h-3.5" />
                     Upload {activePillar} .CSV / .XLSX
                     <input
@@ -750,7 +752,7 @@ export const ApprovedPilotUploadView: React.FC<ApprovedPilotUploadViewProps> = (
                     >
                       <span className="text-amber-300">{sourceHeader}</span>
                       <span className="text-slate-500">→</span>
-                      <span className="text-emerald-300">{canonicalCol}</span>
+                      <span className="text-amber-300">{canonicalCol}</span>
                     </span>
                   )
                 )}
@@ -787,7 +789,7 @@ export const ApprovedPilotUploadView: React.FC<ApprovedPilotUploadViewProps> = (
                       <button
                         type="button"
                         onClick={handleApplyInlineRepairsAndRevalidate}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-emerald-500/50 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 text-xs font-semibold transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-amber-500/50 bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 text-xs font-semibold transition-colors"
                       >
                         <RefreshCw className="w-3.5 h-3.5" />
                         Re-Validate Repaired Cells
@@ -950,7 +952,7 @@ export const ApprovedPilotUploadView: React.FC<ApprovedPilotUploadViewProps> = (
               <div className="p-5 space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-bold text-slate-200 flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                    <ShieldCheck className="w-4 h-4 text-amber-400" />
                     Verified Clean {activePillar} Rows Ready for P1–P4 Engine ({currentPillarValidation.validRows.length} Rows)
                   </h3>
                   {anonymizeInBrowser && (
@@ -1027,7 +1029,7 @@ export const ApprovedPilotUploadView: React.FC<ApprovedPilotUploadViewProps> = (
               <div className="px-5 py-4 bg-slate-950 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4">
                 <div className="text-xs text-slate-400">
                   Ready to commit{' '}
-                  <strong className="text-emerald-300 font-mono">
+                  <strong className="text-amber-300 font-mono">
                     {validationState.P1.validRows.length} valid P1 SKUs
                   </strong>{' '}
                   ({validationState.P2.validRows.length} P2, {validationState.P3.validRows.length} P3,{' '}
@@ -1039,7 +1041,7 @@ export const ApprovedPilotUploadView: React.FC<ApprovedPilotUploadViewProps> = (
                   type="button"
                   disabled={submittingIngest || validationState.P1.validRows.length === 0}
                   onClick={handleCommitAndIngest}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-bold tracking-wide transition-colors shadow-lg shadow-emerald-950/50"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-50 text-white text-xs font-bold tracking-wide transition-colors shadow-lg shadow-amber-950/50"
                 >
                   {submittingIngest ? (
                     <>
@@ -1066,10 +1068,10 @@ export const ApprovedPilotUploadView: React.FC<ApprovedPilotUploadViewProps> = (
 
             {/* Step-2 Ingestion Ledger Confirmation Card */}
             {ingestSuccess && (
-              <section className="rounded-lg border-2 border-emerald-500/50 bg-emerald-950/20 p-6 space-y-4">
+              <section className="rounded-lg border-2 border-amber-500/50 bg-amber-950/20 p-6 space-y-4">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
-                    <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs font-mono font-bold mb-2">
+                    <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs font-mono font-bold mb-2">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       STEP-2 INGESTION COMPLETE · IMPRUN LEDGER RECORDED
                     </div>
@@ -1089,17 +1091,17 @@ export const ApprovedPilotUploadView: React.FC<ApprovedPilotUploadViewProps> = (
                         ingestSuccess.snapshot.shareToken
                       )
                     }
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition-colors"
                   >
                     <ExternalLink className="w-4 h-4" />
                     Open Generated 4-Pillar Executive Walkthrough ({ingestSuccess.snapshot.workspaceId})
                   </button>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-3 border-t border-emerald-500/20 text-xs font-mono">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-3 border-t border-amber-500/20 text-xs font-mono">
                   <div className="rounded bg-slate-950/80 border border-slate-800 p-3">
                     <div className="text-slate-400 text-[11px]">IMPORT RUN ID</div>
-                    <div className="text-emerald-300 font-bold mt-0.5">
+                    <div className="text-amber-300 font-bold mt-0.5">
                       {ingestSuccess.importRun.importRunId}
                     </div>
                   </div>
@@ -1115,7 +1117,7 @@ export const ApprovedPilotUploadView: React.FC<ApprovedPilotUploadViewProps> = (
                       onClick={handleCopySha256}
                       className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] inline-flex items-center gap-1 shrink-0"
                     >
-                      {copiedHash ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                      {copiedHash ? <Check className="w-3 h-3 text-amber-400" /> : <Copy className="w-3 h-3" />}
                       {copiedHash ? 'Copied' : 'Copy SHA-256'}
                     </button>
                   </div>

@@ -77,7 +77,7 @@ export const RateDriftSimulator: React.FC<RateDriftSimulatorProps> = ({
                 key={item.month}
                 className={`p-3.5 rounded-xl border flex flex-col justify-between ${
                   item.leakPct === 0
-                    ? 'border-emerald-300 bg-emerald-50/60'
+                    ? 'border-amber-300 bg-amber-50/60'
                     : item.leakPct <= 50
                     ? 'border-amber-200 bg-amber-50/40'
                     : 'border-rose-200 bg-rose-50/50'
@@ -94,7 +94,7 @@ export const RateDriftSimulator: React.FC<RateDriftSimulatorProps> = ({
                 <div className="mt-3 pt-2 border-t border-slate-200/60">
                   <span className="text-[10px] text-slate-500 block">Money Re-Leaking</span>
                   <strong className={`font-mono text-sm block ${
-                    item.leakPct === 0 ? 'text-emerald-700' : 'text-rose-700'
+                    item.leakPct === 0 ? 'text-amber-700' : 'text-rose-700'
                   }`}>
                     {item.leakPct === 0 ? '₹0' : `+${formatINR(monthlyCreep)}`}
                   </strong>
@@ -127,12 +127,12 @@ export const RateDriftSimulator: React.FC<RateDriftSimulatorProps> = ({
           </span>
         </div>
 
-        <div className="bg-emerald-50 border border-emerald-300 rounded-xl p-4">
-          <span className="text-[11px] font-mono text-emerald-800 font-bold block">Net Owner Value Created</span>
-          <div className="text-xl font-black font-mono text-emerald-900 mt-1">
+        <div className="bg-amber-50 border border-amber-300 rounded-xl p-4">
+          <span className="text-[11px] font-mono text-amber-800 font-bold block">Net Owner Value Created</span>
+          <div className="text-xl font-black font-mono text-amber-900 mt-1">
             {formatINR(Math.max(0, netRetainerROI))}
           </div>
-          <span className="text-xs text-emerald-950/80 mt-1 block">
+          <span className="text-xs text-amber-950/80 mt-1 block">
             Guaranteed net savings after paying the monthly audit retainer.
           </span>
         </div>

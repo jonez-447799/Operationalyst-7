@@ -57,7 +57,7 @@ export const SecurityLockModal: React.FC<SecurityLockModalProps> = ({
               </p>
             </div>
           </div>
-          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-950/60 text-emerald-400 border border-emerald-800">
+          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-950/60 text-amber-400 border border-amber-800">
             ENCRYPTED
           </span>
         </div>
@@ -65,7 +65,7 @@ export const SecurityLockModal: React.FC<SecurityLockModalProps> = ({
         <div className="mt-4 p-3.5 rounded-lg bg-neutral-950 border border-neutral-800 text-xs space-y-2">
           <div className="flex items-center justify-between text-neutral-400">
             <span>Encryption Standard</span>
-            <span className="font-mono text-emerald-400 font-bold">AES-GCM (256-bit)</span>
+            <span className="font-mono text-amber-400 font-bold">AES-GCM (256-bit)</span>
           </div>
           <div className="flex items-center justify-between text-neutral-400">
             <span>Key Derivation</span>

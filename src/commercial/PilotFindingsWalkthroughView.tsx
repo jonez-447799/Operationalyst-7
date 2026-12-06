@@ -622,8 +622,8 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
             </button>
 
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <div className="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center">
+                <ShieldCheck className="w-4 h-4 text-amber-400" />
               </div>
               <div>
                 <h1 className="text-base sm:text-lg font-bold text-white leading-tight">
@@ -653,9 +653,9 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                     type="button"
                     data-testid="walkthrough-view-paid-receipt-btn"
                     onClick={() => setShowPaidReceiptModal(true)}
-                    className="px-3.5 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/50 text-emerald-300 text-xs font-mono font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-3.5 py-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/50 text-amber-300 text-xs font-mono font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-amber-400" />
                     <span>View / Print Official Paid Receipt ({paidReceipt.receiptId})</span>
                   </button>
                 )}
@@ -688,7 +688,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                   <button
                     type="button"
                     onClick={handleDownloadFindingsXlsx}
-                    className="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Download Findings (.XLSX)</span>
@@ -758,7 +758,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
               </div>
               <button
                 type="submit"
-                className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer"
               >
                 Load Walkthrough Briefing
               </button>
@@ -783,7 +783,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                         ? 'bg-rose-500/20 border-rose-500/40 text-rose-300'
                         : effectiveAccessMode === 'UTR_PENDING_VERIFICATION'
                         ? 'bg-amber-500/20 border-amber-500/40 text-amber-300'
-                        : 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
+                        : 'bg-amber-500/20 border-amber-500/40 text-amber-300'
                     }`}
                   >
                     Access Mode: {effectiveAccessMode}
@@ -791,14 +791,14 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                 </div>
                 <p className="text-slate-300">
                   Every approved submission receives a{' '}
-                  <strong className="text-emerald-300">
+                  <strong className="text-amber-300">
                     Free 3-SKU Diagnostic Teaser &amp; Executive Exposure Summary
                   </strong>{' '}
                   upfront, with an optional{' '}
                   <strong className="text-white">
                     ₹{(billingConfig.tier2FullAuditPriceInr || 14999).toLocaleString('en-IN')} Full Plant Audit &amp; 6-Sheet Action Workbook
                   </strong>{' '}
-                  unlock via 0%-fee UPI (<code className="text-emerald-300">{billingConfig.upiId || '9080540047@yespop'}</code>) or NEFT/IMPS.
+                  unlock via 0%-fee UPI (<code className="text-amber-300">{billingConfig.upiId || '9080540047@yespop'}</code>) or NEFT/IMPS.
                 </p>
               </div>
 
@@ -835,7 +835,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                   onClick={() => setPaywallPreviewOverride('FULL_UNLOCKED')}
                   className={`px-3 py-1.5 rounded-lg border text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition ${
                     effectiveAccessMode === 'FULL_UNLOCKED'
-                      ? 'bg-emerald-500 text-slate-950 border-emerald-400'
+                      ? 'bg-amber-500 text-slate-950 border-amber-400'
                       : 'bg-slate-950 text-slate-300 border-slate-700 hover:text-white'
                   }`}
                 >
@@ -851,7 +851,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
               className={`rounded-2xl border p-4 sm:p-5 space-y-3 text-xs no-print ${
                 snapshot.retentionStatus === 'PURGED' || showDemoCertTombstone
                   ? 'bg-rose-950/30 border-rose-500/40'
-                  : 'bg-slate-900 border-emerald-500/30'
+                  : 'bg-slate-900 border-amber-500/30'
               }`}
             >
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -864,7 +864,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                           ? 'bg-rose-500/20 border-rose-500/40 text-rose-200'
                           : snapshot.retentionStatus === 'EXTENDED_BY_CLIENT'
                           ? 'bg-sky-500/20 border-sky-500/40 text-sky-200'
-                          : 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
+                          : 'bg-amber-500/15 border-amber-500/30 text-amber-300'
                       }`}
                     >
                       <Clock className="w-3.5 h-3.5" />
@@ -938,7 +938,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                       type="button"
                       data-testid="walkthrough-return-live-demo-btn"
                       onClick={() => setShowDemoCertTombstone(false)}
-                      className="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                      className="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>Return to Live 20-SKU Sandbox Walkthrough</span>
@@ -950,7 +950,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
               {retentionNotice && (
                 <div
                   data-testid="walkthrough-retention-notice"
-                  className="p-3 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 font-mono text-xs"
+                  className="p-3 rounded-xl bg-amber-950/60 border border-amber-500/40 text-amber-200 font-mono text-xs"
                 >
                   {retentionNotice}
                 </div>
@@ -998,7 +998,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                     type="button"
                     data-testid="print-deletion-certificate-btn"
                     onClick={() => window.print()}
-                    className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono font-bold text-xs inline-flex items-center gap-2 cursor-pointer no-print"
+                    className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono font-bold text-xs inline-flex items-center gap-2 cursor-pointer no-print"
                   >
                     <Printer className="w-4 h-4" />
                     <span>Print / Save Deletion Certificate (PDF)</span>
@@ -1011,7 +1011,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                     <div className="text-[11px] text-slate-400 uppercase">Certificate ID</div>
                     <div
                       data-testid="tombstone-certificate-id"
-                      className="text-base font-black text-emerald-300"
+                      className="text-base font-black text-amber-300"
                     >
                       {deletionCertificate?.certificateId ||
                         snapshot.deletionCertificateId ||
@@ -1054,7 +1054,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
 
                 {/* Scrubbed Row Counts Summary */}
                 <div className="p-5 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
-                  <div className="text-xs font-mono font-bold text-emerald-400 uppercase">
+                  <div className="text-xs font-mono font-bold text-amber-400 uppercase">
                     Multi-Store Scrubbed Record Inventory (Zero Raw Line Items Remaining)
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 font-mono text-xs">
@@ -1100,7 +1100,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                       <div className="text-[10px] text-slate-400 uppercase">
                         Quarantined Rows Scrubbed
                       </div>
-                      <div className="text-base font-bold text-emerald-300 mt-0.5">
+                      <div className="text-base font-bold text-amber-300 mt-0.5">
                         {deletionCertificate?.recordsPurgedSummary.quarantinedRowsPurged ??
                           (snapshot.dataQualityOverview?.quarantinedRejected || 0)}{' '}
                         rows → 0
@@ -1128,13 +1128,13 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-slate-950 border border-emerald-500/30 space-y-1.5">
-                    <div className="text-[11px] font-bold text-emerald-400 uppercase">
+                  <div className="p-4 rounded-xl bg-slate-950 border border-amber-500/30 space-y-1.5">
+                    <div className="text-[11px] font-bold text-amber-400 uppercase">
                       Post-Purge Zeroed-Arrays SHA-256 Verification Hash
                     </div>
                     <div
                       data-testid="tombstone-postpurge-sha256"
-                      className="text-emerald-300 break-all bg-slate-900 p-2.5 rounded border border-emerald-500/30"
+                      className="text-amber-300 break-all bg-slate-900 p-2.5 rounded border border-amber-500/30"
                     >
                       {deletionCertificate?.postPurgeVerificationHash ||
                         'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}
@@ -1150,7 +1150,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                     Issued by <strong className="text-white">Operationalyst (Snowin Ventures, Chennai)</strong> · Signed by{' '}
                     <strong className="text-white">C. Jones Snowin</strong>
                   </div>
-                  <span className="font-mono text-emerald-400">
+                  <span className="font-mono text-amber-400">
                     Step-2 Upload Token Status: PURGED_REVOKED
                   </span>
                 </div>
@@ -1158,10 +1158,10 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
             ) : (
               <>
             {/* Executive Header Card */}
-            <section className="bg-slate-900 border border-emerald-500/30 rounded-2xl p-5 sm:p-7 space-y-4">
+            <section className="bg-slate-900 border border-amber-500/30 rounded-2xl p-5 sm:p-7 space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-4">
                 <div className="space-y-1.5">
-                  <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-mono font-bold uppercase">
+                  <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-mono font-bold uppercase">
                     <Lock className="w-3 h-3" />
                     <span>VERIFIED PILOT AUDIT BRIEFING • {snapshot.workspaceId}</span>
                   </div>
@@ -1173,7 +1173,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                   </h2>
                   <div className="flex flex-wrap items-center gap-4 text-xs text-slate-300 font-mono">
                     <span className="flex items-center gap-1.5">
-                      <UserCheck className="w-3.5 h-3.5 text-emerald-400" />
+                      <UserCheck className="w-3.5 h-3.5 text-amber-400" />
                       <span>Prepared by: {snapshot.preparedBy || 'C. Jones Snowin'}</span>
                     </span>
                     <span className="flex items-center gap-1.5">
@@ -1199,7 +1199,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
 
               {snapshot.executiveNotes && (
                 <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                  <div className="text-[11px] font-mono font-bold text-emerald-400 uppercase">
+                  <div className="text-[11px] font-mono font-bold text-amber-400 uppercase">
                     Founder Executive Observation ({snapshot.preparedBy || 'C. Jones Snowin'}):
                   </div>
                   <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
@@ -1232,9 +1232,9 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                         rows
                       </div>
                     </div>
-                    <div className="p-2 rounded bg-slate-900 border border-emerald-500/30">
-                      <div className="text-[10px] text-emerald-400 uppercase">Valid Accepted</div>
-                      <div className="text-sm font-bold text-emerald-300">
+                    <div className="p-2 rounded bg-slate-900 border border-amber-500/30">
+                      <div className="text-[10px] text-amber-400 uppercase">Valid Accepted</div>
+                      <div className="text-sm font-bold text-amber-300">
                         {snapshot.dataQualityOverview?.validAccepted ??
                           snapshot.summaryMetrics.totalSkus}{' '}
                         rows
@@ -1306,11 +1306,11 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                     onClick={() => setActivePillarTab('p1')}
                     className={`px-3.5 py-2 rounded-xl border inline-flex items-center gap-2 font-bold cursor-pointer transition ${
                       activePillarTab === 'p1'
-                        ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300'
+                        ? 'bg-amber-500/20 border-amber-500/50 text-amber-300'
                         : 'bg-slate-950 border-slate-800 text-slate-300 hover:text-white'
                     }`}
                   >
-                    <Package className="w-3.5 h-3.5 text-emerald-400" />
+                    <Package className="w-3.5 h-3.5 text-amber-400" />
                     <span>
                       P1 • Dead Stock ({formatCurrency(snapshot.summaryMetrics.deadStockValue)})
                     </span>
@@ -1459,13 +1459,13 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                     </div>
                   </div>
 
-                  <div className="bg-slate-900 border border-emerald-500/40 rounded-xl p-4">
-                    <div className="text-[11px] text-emerald-300 uppercase">
+                  <div className="bg-slate-900 border border-amber-500/40 rounded-xl p-4">
+                    <div className="text-[11px] text-amber-300 uppercase">
                       Target Cash Release Potential
                     </div>
                     <div
                       data-testid="walkthrough-target-release"
-                      className="text-xl sm:text-2xl font-black text-emerald-400 mt-1"
+                      className="text-xl sm:text-2xl font-black text-amber-400 mt-1"
                     >
                       {formatCurrency(snapshot.summaryMetrics.targetCashRelease)}
                     </div>
@@ -1490,7 +1490,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
 
                     <div className="grid grid-cols-2 gap-3 font-mono text-xs">
                       <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
-                        <div className="text-emerald-400 font-bold">0 – 30 Days (Active)</div>
+                        <div className="text-amber-400 font-bold">0 – 30 Days (Active)</div>
                         <div className="text-lg font-bold text-white mt-1">
                           {formatCurrency(snapshot.ownerReport.ageingBreakdown.range0_30)}
                         </div>
@@ -1656,7 +1656,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                                         ? 'bg-rose-500/15 text-rose-300 border-rose-500/40'
                                         : sku.status === 'Slow'
                                         ? 'bg-amber-500/15 text-amber-300 border-amber-500/40'
-                                        : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
+                                        : 'bg-amber-500/15 text-amber-300 border-amber-500/40'
                                     }`}
                                   >
                                     {sku.status} • Class {sku.abcClass}
@@ -1704,7 +1704,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                             Your Top 3 Dormant SKUs above represent only the initial sample slice. Unlock all{' '}
                             <strong className="text-white">{snapshot.evaluatedSkus.length} evaluated SKUs</strong>,
                             the complete P2 Gate OTIF &amp; P3 Freight Leakage schedules, and the downloadable{' '}
-                            <strong className="text-emerald-300">6-Sheet .XLSX Action Workbook</strong> via direct
+                            <strong className="text-amber-300">6-Sheet .XLSX Action Workbook</strong> via direct
                             0%-fee UPI or NEFT/IMPS transfer to founder{' '}
                             <strong className="text-white">{billingConfig.beneficiaryName}</strong>.
                           </p>
@@ -1717,7 +1717,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                             onClick={() => setSelectedBillingTier('TIER2_FULL_AUDIT')}
                             className={`px-3.5 py-2 rounded-xl border text-left cursor-pointer transition ${
                               selectedBillingTier === 'TIER2_FULL_AUDIT'
-                                ? 'bg-emerald-500/20 border-emerald-500 text-emerald-200 font-bold'
+                                ? 'bg-amber-500/20 border-amber-500 text-amber-200 font-bold'
                                 : 'bg-slate-900 border-slate-800 text-slate-400'
                             }`}
                           >
@@ -1746,12 +1746,12 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                       {/* 3 Direct Payment Actions (UPI + Proforma Invoice + Optional Razorpay) */}
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
                         {/* 1. Direct UPI (0% Fee) + Scannable Desktop QR Code */}
-                        <div className="p-4 rounded-xl bg-slate-900 border border-emerald-500/40 space-y-3">
+                        <div className="p-4 rounded-xl bg-slate-900 border border-amber-500/40 space-y-3">
                           <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-bold text-emerald-400 uppercase">
+                            <span className="text-[11px] font-bold text-amber-400 uppercase">
                               OPTION A • 1-CLICK UPI &amp; QR (0% GATEWAY FEE)
                             </span>
-                            <CreditCard className="w-4 h-4 text-emerald-400" />
+                            <CreditCard className="w-4 h-4 text-amber-400" />
                           </div>
                           <div className="text-slate-300 text-[11px]">
                             UPI ID: <strong className="text-white">{billingConfig.upiId}</strong>
@@ -1774,7 +1774,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                             <a
                               href={proformaInvoice.upiPaymentUri}
                               data-testid="walkthrough-upi-pay-link"
-                              className="flex-1 px-3 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-center inline-flex items-center justify-center gap-1.5"
+                              className="flex-1 px-3 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-center inline-flex items-center justify-center gap-1.5"
                             >
                               <span>
                                 Pay ₹{proformaInvoice.amountInr.toLocaleString('en-IN')} via UPI App (0% Fee)
@@ -1874,7 +1874,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                             type="submit"
                             data-testid="walkthrough-submit-utr-btn"
                             disabled={submittingUtr}
-                            className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs cursor-pointer disabled:opacity-50"
+                            className="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer disabled:opacity-50"
                           >
                             {submittingUtr
                               ? 'Submitting UTR Reference...'
@@ -1885,7 +1885,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                         {utrNotice && (
                           <div
                             data-testid="walkthrough-utr-notice"
-                            className="p-3 rounded-lg bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 text-xs"
+                            className="p-3 rounded-lg bg-amber-950/60 border border-amber-500/40 text-amber-200 text-xs"
                           >
                             {utrNotice}
                           </div>
@@ -1921,7 +1921,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
 
                   <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
                     <div className="text-[11px] text-slate-300 uppercase">On-Time Gate</div>
-                    <div className="text-xl sm:text-2xl font-black text-emerald-300 mt-1">
+                    <div className="text-xl sm:text-2xl font-black text-amber-300 mt-1">
                       {p2Summary.onTimePercent}%
                     </div>
                     <div className="text-[11px] text-slate-400 mt-1">
@@ -1931,7 +1931,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
 
                   <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
                     <div className="text-[11px] text-slate-300 uppercase">In-Full Quantity Gate</div>
-                    <div className="text-xl sm:text-2xl font-black text-emerald-300 mt-1">
+                    <div className="text-xl sm:text-2xl font-black text-amber-300 mt-1">
                       {p2Summary.inFullPercent}%
                     </div>
                     <div className="text-[11px] text-slate-400 mt-1">
@@ -2001,7 +2001,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                                 <span
                                   className={`inline-block px-2 py-0.5 rounded border text-[10px] font-bold ${
                                     row.otif
-                                      ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
+                                      ? 'bg-amber-500/15 text-amber-300 border-amber-500/40'
                                       : 'bg-rose-500/15 text-rose-300 border-rose-500/40'
                                   }`}
                                 >
@@ -2065,9 +2065,9 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                     </div>
                   </div>
 
-                  <div className="bg-slate-900 border border-emerald-500/30 rounded-xl p-4">
-                    <div className="text-[11px] text-emerald-300 uppercase">Clean vs Split Loads</div>
-                    <div className="text-xl sm:text-2xl font-black text-emerald-400 mt-1">
+                  <div className="bg-slate-900 border border-amber-500/30 rounded-xl p-4">
+                    <div className="text-[11px] text-amber-300 uppercase">Clean vs Split Loads</div>
+                    <div className="text-xl sm:text-2xl font-black text-amber-400 mt-1">
                       {p3Summary.cleanTrips} Clean
                     </div>
                     <div className="text-[11px] text-slate-400 mt-1">
@@ -2157,9 +2157,9 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                     </div>
                   </div>
 
-                  <div className="bg-slate-900 border border-emerald-500/30 rounded-xl p-4">
-                    <div className="text-[11px] text-emerald-300 uppercase">Unrecorded Surplus</div>
-                    <div className="text-xl sm:text-2xl font-black text-emerald-400 mt-1">
+                  <div className="bg-slate-900 border border-amber-500/30 rounded-xl p-4">
+                    <div className="text-[11px] text-amber-300 uppercase">Unrecorded Surplus</div>
+                    <div className="text-xl sm:text-2xl font-black text-amber-400 mt-1">
                       {formatCurrency(p4Summary.foundStockRupees)}
                     </div>
                     <div className="text-[11px] text-slate-400 mt-1">
@@ -2224,7 +2224,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                                   (bin.gapRupees || 0) < 0
                                     ? 'text-rose-400'
                                     : (bin.gapRupees || 0) > 0
-                                    ? 'text-emerald-400'
+                                    ? 'text-amber-400'
                                     : 'text-slate-300'
                                 }`}
                               >
@@ -2250,7 +2250,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
               <div className="space-y-4 print-page-break">
                 <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-800 pb-3">
                   <div>
-                    <div className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-widest">
+                    <div className="text-[10px] font-mono font-bold text-amber-400 uppercase tracking-widest">
                       PAGE 1 OF 2 — EXECUTIVE WORKING CAPITAL &amp; OPERATIONAL LEAKAGE SUMMARY
                     </div>
                     <h3 className="text-base sm:text-lg font-black text-white mt-0.5">
@@ -2260,14 +2260,14 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                       Prepared by {snapshot.preparedBy || 'C. Jones Snowin'} (Operationalyst / Snowin Ventures, Chennai) · As-Of Date: {snapshot.rules.asOfDate}
                     </p>
                   </div>
-                  <span className="px-2.5 py-1 rounded bg-slate-950 border border-slate-800 text-xs font-mono text-emerald-300">
+                  <span className="px-2.5 py-1 rounded bg-slate-950 border border-slate-800 text-xs font-mono text-amber-300">
                     {snapshot.workspaceId}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-mono">
                   <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                    <div className="text-emerald-400 font-bold uppercase">
+                    <div className="text-amber-400 font-bold uppercase">
                       P1 • Dead Stock &amp; Cash Release
                     </div>
                     <div className="text-white font-bold">
@@ -2341,7 +2341,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                   <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                    <div className="font-mono font-bold text-emerald-300 uppercase">
+                    <div className="font-mono font-bold text-amber-300 uppercase">
                       P1 • Top High-Exposure SKUs (Dead &amp; Slow Stock)
                     </div>
                     <ul className="space-y-1.5 text-slate-300 list-disc list-inside">
@@ -2352,7 +2352,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                         .map((sku) => (
                           <li key={sku.id}>
                             <strong className="text-white font-mono">{sku.itemCode}</strong> ({sku.itemName}):{' '}
-                            <span className="text-emerald-300 font-mono">
+                            <span className="text-amber-300 font-mono">
                               {formatCurrency(sku.closingValue || 0)}
                             </span>{' '}
                             ({sku.daysIdle}d idle) — {sku.action}
@@ -2424,7 +2424,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
               </div>
               <a
                 href="mailto:joneszz2004@gmail.com"
-                className="inline-flex items-center gap-1.5 text-emerald-300 hover:text-emerald-200 font-mono font-bold shrink-0"
+                className="inline-flex items-center gap-1.5 text-amber-300 hover:text-amber-200 font-mono font-bold shrink-0"
               >
                 <Mail className="w-3.5 h-3.5" />
                 <span>joneszz2004@gmail.com</span>
@@ -2459,7 +2459,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                   type="button"
                   data-testid="print-proforma-invoice-btn"
                   onClick={() => window.print()}
-                  className="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Print / Save Invoice PDF</span>
@@ -2491,7 +2491,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                 <div className="text-slate-300">
                   Date: {proformaInvoice.issuedAt.slice(0, 10)} · Currency: INR
                 </div>
-                <div className="text-emerald-300 font-bold">
+                <div className="text-amber-300 font-bold">
                   Status: {proformaInvoice.paymentStatus}
                   {proformaInvoice.utrReferenceNumber
                     ? ` (UTR: ${proformaInvoice.utrReferenceNumber})`
@@ -2527,9 +2527,9 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
             </div>
 
             {/* Direct NEFT / IMPS & UPI Remittance Instructions + Scannable QR Code */}
-            <div className="p-4 rounded-xl bg-slate-950 border border-emerald-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="p-4 rounded-xl bg-slate-950 border border-amber-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="space-y-2 flex-1">
-                <div className="text-emerald-400 font-bold uppercase text-[11px]">
+                <div className="text-amber-400 font-bold uppercase text-[11px]">
                   Direct Bank NEFT / IMPS &amp; 0%-Fee UPI Remittance Details
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-300">
@@ -2537,7 +2537,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                     Beneficiary: <strong className="text-white">{proformaInvoice.neftImpsInstructions.beneficiaryName}</strong>
                   </div>
                   <div>
-                    UPI ID (0% Fee): <strong className="text-emerald-300">{proformaInvoice.neftImpsInstructions.upiId}</strong>
+                    UPI ID (0% Fee): <strong className="text-amber-300">{proformaInvoice.neftImpsInstructions.upiId}</strong>
                   </div>
                   <div>
                     Bank Name: <strong className="text-white">{proformaInvoice.neftImpsInstructions.bankName}</strong>
@@ -2590,11 +2590,11 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
           data-testid="paid-receipt-modal"
           className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
         >
-          <div className="bg-slate-900 border border-emerald-500/50 rounded-2xl max-w-3xl w-full p-6 sm:p-8 space-y-6 text-xs font-mono">
+          <div className="bg-slate-900 border border-amber-500/50 rounded-2xl max-w-3xl w-full p-6 sm:p-8 space-y-6 text-xs font-mono">
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-4">
               <div className="space-y-1">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 font-bold uppercase text-[11px]">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-amber-500/20 border border-amber-500/50 text-amber-300 font-bold uppercase text-[11px]">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-amber-400" />
                   <span>OFFICIAL B2B PAID RECEIPT • {paidReceipt.receiptId} • {paidReceipt.stamp}</span>
                 </div>
                 <h3 className="text-lg sm:text-xl font-black text-white font-sans">
@@ -2610,7 +2610,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                   type="button"
                   data-testid="print-paid-receipt-btn"
                   onClick={() => window.print()}
-                  className="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Print / Save Paid Receipt PDF</span>
@@ -2636,11 +2636,11 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-950 border border-emerald-500/40 space-y-1">
-                <div className="text-[10px] text-emerald-400 uppercase font-bold">
+              <div className="p-4 rounded-xl bg-slate-950 border border-amber-500/40 space-y-1">
+                <div className="text-[10px] text-amber-400 uppercase font-bold">
                   Payment Verification &amp; UTR Stamp
                 </div>
-                <div className="text-sm font-black text-emerald-300">
+                <div className="text-sm font-black text-amber-300">
                   {paidReceipt.stamp} — ₹{paidReceipt.amountPaidInr.toLocaleString('en-IN')} INR
                 </div>
                 <div className="text-slate-200">
@@ -2666,7 +2666,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                     <tr key={i} className="bg-slate-900">
                       <td className="py-3 px-4 text-slate-200 font-sans">{item.description}</td>
                       <td className="py-3 px-4 text-slate-400">{item.hsnSacCode}</td>
-                      <td className="py-3 px-4 text-right font-bold text-emerald-300">
+                      <td className="py-3 px-4 text-right font-bold text-amber-300">
                         ₹{item.lineTotalInr.toLocaleString('en-IN')}
                       </td>
                     </tr>

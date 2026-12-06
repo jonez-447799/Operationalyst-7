@@ -135,7 +135,7 @@ export const InventoryChecklistModal: React.FC<InventoryChecklistModalProps> = (
         <div className="flex items-start justify-between border-b border-slate-800 pb-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">
+              <span className="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider">
                 Free Practical Tool · Zero Login Required
               </span>
               <span className="text-slate-600">·</span>
@@ -168,7 +168,7 @@ export const InventoryChecklistModal: React.FC<InventoryChecklistModalProps> = (
                   ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
                   : flaggedCount > 0
                   ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                  : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                  : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
               }`}
             >
               {flaggedCount} of 7 Flagged
@@ -180,7 +180,7 @@ export const InventoryChecklistModal: React.FC<InventoryChecklistModalProps> = (
               onClick={handleCopy}
               className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center gap-1.5 transition cursor-pointer"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-slate-400" />}
+              {copied ? <Check className="w-3.5 h-3.5 text-amber-400" /> : <Copy className="w-3.5 h-3.5 text-slate-400" />}
               <span>{copied ? 'Copied to Clipboard' : 'Copy Checklist'}</span>
             </button>
           </div>
@@ -261,7 +261,7 @@ export const InventoryChecklistModal: React.FC<InventoryChecklistModalProps> = (
                 onClose();
                 onRequestAudit();
               }}
-              className="w-full sm:w-auto px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black text-xs font-mono flex items-center justify-center gap-1.5 cursor-pointer transition shadow-md touch-manipulation active:scale-95"
+              className="w-full sm:w-auto px-5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-teal-400 hover:from-amber-400 hover:to-teal-300 text-slate-950 font-black text-xs font-mono flex items-center justify-center gap-1.5 cursor-pointer transition shadow-md touch-manipulation active:scale-95"
             >
               <span>Request Full File Audit</span>
               <ArrowRight className="w-3.5 h-3.5" />

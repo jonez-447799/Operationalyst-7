@@ -615,8 +615,8 @@ export const DailyHuddleView: React.FC<DailyHuddleViewProps> = ({
                 <Calendar className="w-3.5 h-3.5 text-neutral-500" />
                 <span>{getTodayFormatted()}</span>
               </span>
-              <span className="text-xs font-mono text-emerald-400 flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5 text-emerald-500" />
+              <span className="text-xs font-mono text-amber-400 flex items-center gap-1">
+                <Clock className="w-3.5 h-3.5 text-amber-500" />
                 <span>Shift A (08:30 AM – 04:30 PM)</span>
               </span>
             </div>
@@ -642,7 +642,7 @@ export const DailyHuddleView: React.FC<DailyHuddleViewProps> = ({
 
             <button
               onClick={handleCopyWhatsApp}
-              className="min-h-[44px] px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-bold flex items-center gap-1.5 cursor-pointer transition shadow-md touch-manipulation active:scale-[0.98]"
+              className="min-h-[44px] px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-mono text-xs font-bold flex items-center gap-1.5 cursor-pointer transition shadow-md touch-manipulation active:scale-[0.98]"
               title="Copy formatted 9:00 AM WhatsApp briefing for the factory operations group"
             >
               {copiedToast ? <Check className="w-4 h-4 text-white" /> : <Share2 className="w-4 h-4 text-white" />}
@@ -665,7 +665,7 @@ export const DailyHuddleView: React.FC<DailyHuddleViewProps> = ({
           <div className="p-3.5 rounded-xl bg-neutral-950/70 border border-neutral-800/70 space-y-1">
             <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400">
               <span>Huddle Completion</span>
-              <span className="font-bold text-emerald-400">{stats.percent}%</span>
+              <span className="font-bold text-amber-400">{stats.percent}%</span>
             </div>
             <div className="text-lg sm:text-xl font-mono font-black text-white">
               {stats.completedCount} <span className="text-xs font-normal text-neutral-500">of {stats.total} tasks</span>
@@ -673,7 +673,7 @@ export const DailyHuddleView: React.FC<DailyHuddleViewProps> = ({
             {/* Visual mini progress bar */}
             <div className="w-full bg-neutral-800 h-1.5 rounded-full overflow-hidden mt-1.5">
               <div
-                className="bg-gradient-to-r from-emerald-500 to-teal-400 h-full rounded-full transition-all duration-300"
+                className="bg-gradient-to-r from-amber-500 to-teal-400 h-full rounded-full transition-all duration-300"
                 style={{ width: `${stats.percent}%` }}
               />
             </div>
@@ -712,16 +712,16 @@ export const DailyHuddleView: React.FC<DailyHuddleViewProps> = ({
               <span className="text-neutral-500 text-[10px]">P1–P4</span>
             </div>
             <div className="grid grid-cols-4 gap-1 text-center font-mono text-[10px]">
-              <div className={`py-1 rounded border ${stats.p1Done === stats.p1Total ? 'bg-emerald-950/60 border-emerald-500/50 text-emerald-300 font-bold' : 'bg-neutral-900 border-neutral-800 text-amber-400'}`}>
+              <div className={`py-1 rounded border ${stats.p1Done === stats.p1Total ? 'bg-amber-950/60 border-amber-500/50 text-amber-300 font-bold' : 'bg-neutral-900 border-neutral-800 text-amber-400'}`}>
                 P1 {stats.p1Done}/{stats.p1Total}
               </div>
-              <div className={`py-1 rounded border ${stats.p2Done === stats.p2Total ? 'bg-emerald-950/60 border-emerald-500/50 text-emerald-300 font-bold' : 'bg-neutral-900 border-neutral-800 text-emerald-400'}`}>
+              <div className={`py-1 rounded border ${stats.p2Done === stats.p2Total ? 'bg-amber-950/60 border-amber-500/50 text-amber-300 font-bold' : 'bg-neutral-900 border-neutral-800 text-amber-400'}`}>
                 P2 {stats.p2Done}/{stats.p2Total}
               </div>
-              <div className={`py-1 rounded border ${stats.p3Done === stats.p3Total ? 'bg-emerald-950/60 border-emerald-500/50 text-emerald-300 font-bold' : 'bg-neutral-900 border-neutral-800 text-cyan-400'}`}>
+              <div className={`py-1 rounded border ${stats.p3Done === stats.p3Total ? 'bg-amber-950/60 border-amber-500/50 text-amber-300 font-bold' : 'bg-neutral-900 border-neutral-800 text-cyan-400'}`}>
                 P3 {stats.p3Done}/{stats.p3Total}
               </div>
-              <div className={`py-1 rounded border ${stats.p4Done === stats.p4Total ? 'bg-emerald-950/60 border-emerald-500/50 text-emerald-300 font-bold' : 'bg-neutral-900 border-neutral-800 text-fuchsia-400'}`}>
+              <div className={`py-1 rounded border ${stats.p4Done === stats.p4Total ? 'bg-amber-950/60 border-amber-500/50 text-amber-300 font-bold' : 'bg-neutral-900 border-neutral-800 text-fuchsia-400'}`}>
                 P4 {stats.p4Done}/{stats.p4Total}
               </div>
             </div>
@@ -755,7 +755,7 @@ export const DailyHuddleView: React.FC<DailyHuddleViewProps> = ({
                   isCompleted
                     ? 'bg-neutral-900/40 border-neutral-800/50 opacity-75'
                     : item.engine === 'p2'
-                    ? 'bg-gradient-to-br from-emerald-950/30 to-neutral-900 border-emerald-500/40 shadow-lg'
+                    ? 'bg-gradient-to-br from-amber-950/30 to-neutral-900 border-amber-500/40 shadow-lg'
                     : item.engine === 'p1'
                     ? 'bg-gradient-to-br from-amber-950/30 to-neutral-900 border-amber-500/40 shadow-lg'
                     : 'bg-gradient-to-br from-fuchsia-950/30 to-neutral-900 border-fuchsia-500/40 shadow-lg'
@@ -768,7 +768,7 @@ export const DailyHuddleView: React.FC<DailyHuddleViewProps> = ({
                       item.engine === 'p1'
                         ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
                         : item.engine === 'p2'
-                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                        ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
                         : item.engine === 'p3'
                         ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30'
                         : 'bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30'
@@ -803,8 +803,8 @@ export const DailyHuddleView: React.FC<DailyHuddleViewProps> = ({
                     onClick={() => toggleAction(item.id)}
                     className={`min-h-[38px] px-3 py-1 rounded-lg text-xs font-mono font-bold flex items-center gap-1.5 cursor-pointer transition touch-manipulation active:scale-95 ${
                       isCompleted
-                        ? 'bg-emerald-950/70 text-emerald-300 border border-emerald-700/60'
-                        : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm'
+                        ? 'bg-amber-950/70 text-amber-300 border border-amber-700/60'
+                        : 'bg-amber-600 hover:bg-amber-500 text-white shadow-sm'
                     }`}
                   >
                     {isCompleted ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Circle className="w-3.5 h-3.5" />}
@@ -846,8 +846,8 @@ export const DailyHuddleView: React.FC<DailyHuddleViewProps> = ({
             onClick={() => setActiveFilter('completed')}
             className={`px-3 py-1.5 rounded-lg font-bold transition cursor-pointer ${
               activeFilter === 'completed'
-                ? 'bg-emerald-950/70 text-emerald-300 border border-emerald-800/70'
-                : 'text-neutral-400 hover:text-emerald-300'
+                ? 'bg-amber-950/70 text-amber-300 border border-amber-800/70'
+                : 'text-neutral-400 hover:text-amber-300'
             }`}
           >
             Completed ({stats.completedCount})
@@ -865,7 +865,7 @@ export const DailyHuddleView: React.FC<DailyHuddleViewProps> = ({
           <button
             onClick={() => setActiveFilter('p2')}
             className={`px-2.5 py-1.5 rounded-lg font-semibold transition cursor-pointer flex items-center gap-1 ${
-              activeFilter === 'p2' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'text-neutral-400 hover:text-emerald-300'
+              activeFilter === 'p2' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'text-neutral-400 hover:text-amber-300'
             }`}
           >
             <Truck className="w-3.5 h-3.5" />
@@ -902,7 +902,7 @@ export const DailyHuddleView: React.FC<DailyHuddleViewProps> = ({
       <div className="space-y-3">
         {filteredActions.length === 0 ? (
           <div className="p-12 text-center rounded-2xl border border-dashed border-neutral-800 text-neutral-400 space-y-2">
-            <CheckCircle2 className="w-8 h-8 text-emerald-400 mx-auto" />
+            <CheckCircle2 className="w-8 h-8 text-amber-400 mx-auto" />
             <p className="font-bold text-white text-base">All Filtered Tasks Cleared!</p>
             <p className="text-xs text-neutral-500">
               No tasks currently match the selected filter. Change filters above or reset the checklist.
@@ -931,14 +931,14 @@ export const DailyHuddleView: React.FC<DailyHuddleViewProps> = ({
                       onClick={() => toggleAction(action.id)}
                       className={`min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 mt-0.5 rounded-lg transition cursor-pointer touch-manipulation flex items-center justify-center shrink-0 ${
                         isCompleted
-                          ? 'text-emerald-400 bg-emerald-500/10'
+                          ? 'text-amber-400 bg-amber-500/10'
                           : 'text-neutral-500 hover:text-neutral-300 hover:bg-neutral-800'
                       }`}
                       title={isCompleted ? 'Mark as incomplete' : 'Mark task completed'}
                       aria-label="Toggle task completion"
                     >
                       {isCompleted ? (
-                        <CheckCircle2 className="w-6 h-6 text-emerald-400" />
+                        <CheckCircle2 className="w-6 h-6 text-amber-400" />
                       ) : (
                         <Circle className="w-6 h-6 text-neutral-500" />
                       )}
@@ -952,7 +952,7 @@ export const DailyHuddleView: React.FC<DailyHuddleViewProps> = ({
                             action.engine === 'p1'
                               ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
                               : action.engine === 'p2'
-                              ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                              ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
                               : action.engine === 'p3'
                               ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30'
                               : 'bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/30'
@@ -1005,10 +1005,10 @@ export const DailyHuddleView: React.FC<DailyHuddleViewProps> = ({
 
                       {/* Resolution Note if present */}
                       {action.resolutionNote && (
-                        <div className="mt-2 p-2.5 rounded-lg bg-emerald-950/30 border border-emerald-500/20 text-xs text-emerald-200 flex items-start gap-2">
-                          <MessageSquare className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                        <div className="mt-2 p-2.5 rounded-lg bg-amber-950/30 border border-amber-500/20 text-xs text-amber-200 flex items-start gap-2">
+                          <MessageSquare className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
                           <div>
-                            <span className="font-bold font-mono text-emerald-300 mr-1.5">Standup Note:</span>
+                            <span className="font-bold font-mono text-amber-300 mr-1.5">Standup Note:</span>
                             <span>{action.resolutionNote}</span>
                           </div>
                         </div>
@@ -1030,7 +1030,7 @@ export const DailyHuddleView: React.FC<DailyHuddleViewProps> = ({
                           <div className="flex items-center gap-2">
                             <button
                               onClick={() => saveResolutionNote(action.id)}
-                              className="px-3 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-mono font-bold cursor-pointer"
+                              className="px-3 py-1 rounded bg-amber-600 hover:bg-amber-500 text-white text-xs font-mono font-bold cursor-pointer"
                             >
                               Save Note
                             </button>
@@ -1046,8 +1046,8 @@ export const DailyHuddleView: React.FC<DailyHuddleViewProps> = ({
 
                       {/* Completed audit stamp */}
                       {isCompleted && action.completedAt && (
-                        <div className="pt-1 text-[11px] font-mono text-emerald-400 flex items-center gap-1.5">
-                          <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                        <div className="pt-1 text-[11px] font-mono text-amber-400 flex items-center gap-1.5">
+                          <CheckCircle2 className="w-3 h-3 text-amber-400" />
                           <span>Cleared by {action.completedBy || 'Lead'} • {action.completedAt}</span>
                         </div>
                       )}
@@ -1095,7 +1095,7 @@ export const DailyHuddleView: React.FC<DailyHuddleViewProps> = ({
                         className={`min-h-[36px] px-3 py-1.5 rounded-lg font-mono text-xs font-bold flex items-center gap-1.5 cursor-pointer transition touch-manipulation active:scale-95 ${
                           isCompleted
                             ? 'bg-neutral-800 text-neutral-400 border border-neutral-700'
-                            : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm'
+                            : 'bg-amber-600 hover:bg-amber-500 text-white shadow-sm'
                         }`}
                       >
                         {isCompleted ? <Check className="w-3.5 h-3.5" /> : <Circle className="w-3.5 h-3.5" />}

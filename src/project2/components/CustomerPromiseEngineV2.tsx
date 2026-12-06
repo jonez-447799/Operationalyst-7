@@ -305,7 +305,7 @@ export const CustomerPromiseEngineV2: React.FC<CustomerPromiseEngineV2Props> = (
   // Business Meaning Band
   const performanceBand =
     metrics.otifPercent >= 95
-      ? { label: '95%–100%: Excellent', color: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/40' }
+      ? { label: '95%–100%: Excellent', color: 'text-amber-400 bg-amber-500/15 border-amber-500/40' }
       : metrics.otifPercent >= 90
       ? { label: '90%–95%: Good', color: 'text-cyan-400 bg-cyan-500/15 border-cyan-500/40' }
       : metrics.otifPercent >= 80
@@ -313,12 +313,12 @@ export const CustomerPromiseEngineV2: React.FC<CustomerPromiseEngineV2Props> = (
       : { label: 'Below 80%: Serious Issue (Revenue At Risk)', color: 'text-rose-400 bg-rose-500/15 border-rose-500/40' };
 
   return (
-    <div className="bg-slate-900 border border-emerald-500/40 rounded-2xl p-5 sm:p-6 space-y-6 shadow-2xl mt-6 no-print">
+    <div className="bg-slate-900 border border-amber-500/40 rounded-2xl p-5 sm:p-6 space-y-6 shadow-2xl mt-6 no-print">
       {/* Executive V2.0 Header Banner */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-mono uppercase font-bold">
+            <span className="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px] font-mono uppercase font-bold">
               P2 Version 2.0 • Customer Promise Reliability Engine
             </span>
             <span className={`px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-bold ${performanceBand.color}`}>
@@ -339,7 +339,7 @@ export const CustomerPromiseEngineV2: React.FC<CustomerPromiseEngineV2Props> = (
             onClick={() => setActiveSubView('severity_revenue')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${
               activeSubView === 'severity_revenue'
-                ? 'bg-emerald-500 text-slate-950'
+                ? 'bg-amber-500 text-slate-950'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -349,7 +349,7 @@ export const CustomerPromiseEngineV2: React.FC<CustomerPromiseEngineV2Props> = (
             onClick={() => setActiveSubView('customer_heatmap')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${
               activeSubView === 'customer_heatmap'
-                ? 'bg-emerald-500 text-slate-950'
+                ? 'bg-amber-500 text-slate-950'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -370,7 +370,7 @@ export const CustomerPromiseEngineV2: React.FC<CustomerPromiseEngineV2Props> = (
             onClick={() => setActiveSubView('transporter_pareto')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${
               activeSubView === 'transporter_pareto'
-                ? 'bg-emerald-500 text-slate-950'
+                ? 'bg-amber-500 text-slate-950'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -382,7 +382,7 @@ export const CustomerPromiseEngineV2: React.FC<CustomerPromiseEngineV2Props> = (
       {/* Executive Plant-Wise, Overall, Customer & SKU OTIF Strip */}
       <div className="bg-slate-950/80 border border-slate-800 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-mono uppercase font-bold text-emerald-400">
+          <span className="text-[10px] font-mono uppercase font-bold text-amber-400">
             Executive Multi-Plant OTIF Benchmarks:
           </span>
           <span className="font-mono font-bold text-white bg-slate-900 border border-slate-700 px-2.5 py-0.5 rounded">
@@ -396,7 +396,7 @@ export const CustomerPromiseEngineV2: React.FC<CustomerPromiseEngineV2Props> = (
           <span className="px-2.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-bold">
             Plant 2 (Sriperumbudur Unit): 91%
           </span>
-          <span className="px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">
+          <span className="px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold">
             Plant 3 (Hosur Precision): 95%
           </span>
         </div>
@@ -448,14 +448,14 @@ export const CustomerPromiseEngineV2: React.FC<CustomerPromiseEngineV2Props> = (
           </div>
         </div>
 
-        <div className="bg-slate-950 border border-emerald-500/30 rounded-xl p-4">
-          <div className="text-[10px] font-mono uppercase text-emerald-300 font-bold">
+        <div className="bg-slate-950 border border-amber-500/30 rounded-xl p-4">
+          <div className="text-[10px] font-mono uppercase text-amber-300 font-bold">
             Pre-Dispatch Orders At Risk (Next 72h)
           </div>
           <div className="text-2xl font-black font-mono text-amber-400 mt-1">
             {v2Analytics.predictiveUpcomingOrders.filter((o) => o.riskScore >= 80).length} High-Risk POs
           </div>
-          <div className="text-[11px] text-emerald-400 mt-1 font-medium">
+          <div className="text-[11px] text-amber-400 mt-1 font-medium">
             Preventive alerts active before dispatch date arrives
           </div>
         </div>
@@ -468,7 +468,7 @@ export const CustomerPromiseEngineV2: React.FC<CustomerPromiseEngineV2Props> = (
           <div className="lg:col-span-6 bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <Layers className="w-4 h-4 text-emerald-400" />
+                <Layers className="w-4 h-4 text-amber-400" />
                 <span>6-Category Root Cause &amp; Production-to-Dispatch Link</span>
               </h3>
               <span className="text-[10px] font-mono text-slate-400">Answers &ldquo;WHY was it late?&rdquo;</span>
@@ -503,7 +503,7 @@ export const CustomerPromiseEngineV2: React.FC<CustomerPromiseEngineV2Props> = (
                       </div>
                       <div className="w-full h-2 rounded-full bg-slate-900 overflow-hidden">
                         <div
-                          className="h-full bg-emerald-500 rounded-full"
+                          className="h-full bg-amber-500 rounded-full"
                           style={{ width: `${Math.max(4, pct)}%` }}
                         />
                       </div>
@@ -543,8 +543,8 @@ export const CustomerPromiseEngineV2: React.FC<CustomerPromiseEngineV2Props> = (
             </div>
 
             {copiedAlert && (
-              <div className="p-2 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-mono flex items-center gap-2">
-                <Check className="w-4 h-4 text-emerald-400" />
+              <div className="p-2 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-mono flex items-center gap-2">
+                <Check className="w-4 h-4 text-amber-400" />
                 <span>WhatsApp Alert Copied for {copiedAlert}! Pre-formatted for CEO Monday 9 AM review.</span>
               </div>
             )}
@@ -596,7 +596,7 @@ export const CustomerPromiseEngineV2: React.FC<CustomerPromiseEngineV2Props> = (
                         ₹{(c.annualRevLakhs / 100).toFixed(2)} Cr
                       </td>
                       <td className="py-2 px-2.5 text-right font-bold">
-                        <span className={c.otif < 75 ? 'text-rose-400' : 'text-emerald-400'}>
+                        <span className={c.otif < 75 ? 'text-rose-400' : 'text-amber-400'}>
                           {c.otif}% ({c.passes}/{c.total})
                         </span>
                       </td>
@@ -606,7 +606,7 @@ export const CustomerPromiseEngineV2: React.FC<CustomerPromiseEngineV2Props> = (
                             Account At Risk
                           </span>
                         ) : (
-                          <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold uppercase">
+                          <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-bold uppercase">
                             Protected
                           </span>
                         )}
@@ -620,7 +620,7 @@ export const CustomerPromiseEngineV2: React.FC<CustomerPromiseEngineV2Props> = (
                             setCopiedAlert(c.customer);
                             setTimeout(() => setCopiedAlert(null), 3000);
                           }}
-                          className="p-1 rounded bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 transition cursor-pointer"
+                          className="p-1 rounded bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 transition cursor-pointer"
                           title="Copy pre-formatted WhatsApp alert for CEO / Dispatch Head"
                         >
                           <MessageSquare className="w-3.5 h-3.5" />
@@ -708,7 +708,7 @@ export const CustomerPromiseEngineV2: React.FC<CustomerPromiseEngineV2Props> = (
                   <span className="text-[9px] font-mono text-slate-300">{m.otif}%</span>
                   <div
                     className={`w-full rounded-t ${
-                      m.otif >= 80 ? 'bg-emerald-500' : m.otif >= 70 ? 'bg-amber-500' : 'bg-rose-500'
+                      m.otif >= 80 ? 'bg-amber-500' : m.otif >= 70 ? 'bg-amber-500' : 'bg-rose-500'
                     }`}
                     style={{ height: `${Math.max(15, m.otif)}%` }}
                   />
@@ -732,7 +732,7 @@ export const CustomerPromiseEngineV2: React.FC<CustomerPromiseEngineV2Props> = (
                 Delay Risk + Material Availability + Production Status + Dispatch Readiness + Customer Priority = Risk Score %
               </span>
             </div>
-            <span className="text-emerald-400 font-bold shrink-0">
+            <span className="text-amber-400 font-bold shrink-0">
               Flags &ldquo;Order At Risk&rdquo; BEFORE dispatch date arrives
             </span>
           </div>
@@ -767,7 +767,7 @@ export const CustomerPromiseEngineV2: React.FC<CustomerPromiseEngineV2Props> = (
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-slate-800 text-[11px] text-emerald-300">
+                <div className="pt-2 border-t border-slate-800 text-[11px] text-amber-300">
                   <strong>Preventive Action Today:</strong> {ord.recommendedAction}
                 </div>
               </div>
@@ -804,13 +804,13 @@ export const CustomerPromiseEngineV2: React.FC<CustomerPromiseEngineV2Props> = (
                       <td className="py-2.5 px-3 font-sans font-bold text-white">{c.carrier}</td>
                       <td className="py-2.5 px-3 text-right text-slate-300">{c.total} trips</td>
                       <td className="py-2.5 px-3 text-right font-bold">
-                        <span className={c.otifPercent >= 80 ? 'text-emerald-400' : 'text-rose-400'}>
+                        <span className={c.otifPercent >= 80 ? 'text-amber-400' : 'text-rose-400'}>
                           {c.otifPercent}%
                         </span>
                       </td>
                       <td className="py-2.5 px-3 text-center font-sans">
                         {c.otifPercent >= 80 ? (
-                          <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">
+                          <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">
                             Preferred Carrier
                           </span>
                         ) : (

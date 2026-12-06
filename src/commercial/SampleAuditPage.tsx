@@ -193,7 +193,7 @@ export const SampleAuditPage: React.FC<SampleAuditPageProps> = ({
               <span>Back to Homepage</span>
             </button>
             <div className="hidden sm:block">
-              <div className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider">
+              <div className="text-xs font-mono font-bold text-amber-400 uppercase tracking-wider">
                 OPERATIONALYST · ILLUSTRATIVE 48-HOUR FACTORY AUDIT REPORT (`/audit`)
               </div>
               <div className="text-[11px] text-slate-400">
@@ -209,14 +209,14 @@ export const SampleAuditPage: React.FC<SampleAuditPageProps> = ({
               onClick={() => downloadAuditTemplate('sample_audit_topbar')}
               className="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 hover:text-white text-xs font-mono font-bold inline-flex items-center gap-1.5 cursor-pointer transition"
             >
-              <Download className="w-3.5 h-3.5 text-emerald-400" />
+              <Download className="w-3.5 h-3.5 text-amber-400" />
               <span>Download 5-Column Template (.CSV)</span>
             </button>
             <button
               type="button"
               data-testid="sample-audit-request-pilot-btn"
               onClick={() => openModalFrom('sample_audit_sticky_cta')}
-              className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-lg shadow-emerald-500/20 transition"
+              className="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-lg shadow-amber-500/20 transition"
             >
               <span>Run This on Your Stock (Free 48h Pilot) →</span>
             </button>
@@ -229,7 +229,7 @@ export const SampleAuditPage: React.FC<SampleAuditPageProps> = ({
         <section className="p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-2xl space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-6">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-bold uppercase">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono font-bold uppercase">
                 <Layers className="w-3.5 h-3.5" />
                 <span>SAMPLE DELIVERABLE · 48-HOUR EXECUTIVE INVENTORY DIAGNOSTIC</span>
               </div>
@@ -237,7 +237,7 @@ export const SampleAuditPage: React.FC<SampleAuditPageProps> = ({
                 Factory Working-Capital &amp; Non-Moving SKU Audit Report
               </h1>
               <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
-                Generated from a standard 5-column export (<code className="font-mono text-emerald-300">Part_ID, Part_Description, Closing_Stock_Qty, Unit_Cost_INR, Last_Movement_Date</code>). Inspect both the 12,400-SKU Auto-Component Plant Case and the live 20-SKU Platform Sandbox below.
+                Generated from a standard 5-column export (<code className="font-mono text-amber-300">Part_ID, Part_Description, Closing_Stock_Qty, Unit_Cost_INR, Last_Movement_Date</code>). Inspect both the 12,400-SKU Auto-Component Plant Case and the live 20-SKU Platform Sandbox below.
               </p>
             </div>
 
@@ -255,7 +255,7 @@ export const SampleAuditPage: React.FC<SampleAuditPageProps> = ({
                 onClick={() => setDatasetMode('MODE_A_12400')}
                 className={`px-3.5 py-2 rounded-lg text-xs font-mono font-bold transition cursor-pointer ${
                   datasetMode === 'MODE_A_12400'
-                    ? 'bg-emerald-500 text-slate-950 shadow'
+                    ? 'bg-amber-500 text-slate-950 shadow'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -269,7 +269,7 @@ export const SampleAuditPage: React.FC<SampleAuditPageProps> = ({
                 onClick={() => setDatasetMode('MODE_B_20')}
                 className={`px-3.5 py-2 rounded-lg text-xs font-mono font-bold transition cursor-pointer ${
                   datasetMode === 'MODE_B_20'
-                    ? 'bg-emerald-500 text-slate-950 shadow'
+                    ? 'bg-amber-500 text-slate-950 shadow'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -320,14 +320,14 @@ export const SampleAuditPage: React.FC<SampleAuditPageProps> = ({
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-emerald-950/25 border border-emerald-500/30 space-y-1">
-                <div className="text-xs font-mono text-emerald-300 uppercase font-bold">
+              <div className="p-5 rounded-2xl bg-amber-950/25 border border-amber-500/30 space-y-1">
+                <div className="text-xs font-mono text-amber-300 uppercase font-bold">
                   Monday Priority Floor Targets
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-emerald-400 font-mono">
+                <div className="text-2xl sm:text-3xl font-black text-amber-400 font-mono">
                   18 Priority SKUs
                 </div>
-                <div className="text-xs text-emerald-200/80 font-mono">
+                <div className="text-xs text-amber-200/80 font-mono">
                   76% of Stagnant Capital Concentrated Here
                 </div>
               </div>
@@ -373,14 +373,14 @@ export const SampleAuditPage: React.FC<SampleAuditPageProps> = ({
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-emerald-950/25 border border-emerald-500/30 space-y-1">
-                <div className="text-xs font-mono text-emerald-300 uppercase font-bold">
+              <div className="p-5 rounded-2xl bg-amber-950/25 border border-amber-500/30 space-y-1">
+                <div className="text-xs font-mono text-amber-300 uppercase font-bold">
                   Monday Priority Floor Targets
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-emerald-400 font-mono">
+                <div className="text-2xl sm:text-3xl font-black text-amber-400 font-mono">
                   10 Priority SKUs
                 </div>
-                <div className="text-xs text-emerald-200/80 font-mono">
+                <div className="text-xs text-amber-200/80 font-mono">
                   8 Dead + 2 Slow Items · Highest: {liveSandboxMetrics.highestValueCategory}
                 </div>
               </div>
@@ -421,16 +421,16 @@ export const SampleAuditPage: React.FC<SampleAuditPageProps> = ({
                 Top Flagged SKUs Requiring Monday Floor Investigation
               </h2>
               <p className="text-xs sm:text-sm text-slate-300">
-                Ranked by locked rupee exposure and carrying-cost burn. Critical machine reserve spares (<code className="font-mono text-emerald-300">BRG-6205-ZZ</code>) are automatically isolated under Item 07 so essential maintenance stock is never mistakenly scrapped.
+                Ranked by locked rupee exposure and carrying-cost burn. Critical machine reserve spares (<code className="font-mono text-amber-300">BRG-6205-ZZ</code>) are automatically isolated under Item 07 so essential maintenance stock is never mistakenly scrapped.
               </p>
             </div>
 
             <button
               type="button"
               onClick={() => downloadPilotDataKitXlsx()}
-              className="px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-bold inline-flex items-center gap-1.5 cursor-pointer self-start shrink-0"
+              className="px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-amber-500/40 text-amber-300 text-xs font-mono font-bold inline-flex items-center gap-1.5 cursor-pointer self-start shrink-0"
             >
-              <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-400" />
+              <FileSpreadsheet className="w-3.5 h-3.5 text-amber-400" />
               <span>Export 5-Sheet Audit Kit (.XLSX)</span>
             </button>
           </div>
@@ -498,10 +498,10 @@ export const SampleAuditPage: React.FC<SampleAuditPageProps> = ({
         </section>
 
         {/* Bottom Conversion & Privacy Guarantee CTA Card */}
-        <section className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/30 border border-emerald-500/30 shadow-2xl space-y-5">
+        <section className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/30 border border-amber-500/30 shadow-2xl space-y-5">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-emerald-400 uppercase">
+              <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-amber-400 uppercase">
                 <Clock className="w-3.5 h-3.5" />
                 <span>48-HOUR TURNAROUND · DIRECT FOUNDER REVIEW</span>
               </div>
@@ -509,10 +509,10 @@ export const SampleAuditPage: React.FC<SampleAuditPageProps> = ({
                 Ready to See Which SKUs Are Quietly Burning Working Capital in Your Plant?
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Start with a 5-column export from Tally Prime, SAP, Busy, or Excel. Clicking below opens the 4-Field Express Request and immediately downloads <code className="font-mono text-emerald-300">Operationalyst_5_Column_Audit_Template.csv</code>.
+                Start with a 5-column export from Tally Prime, SAP, Busy, or Excel. Clicking below opens the 4-Field Express Request and immediately downloads <code className="font-mono text-amber-300">Operationalyst_5_Column_Audit_Template.csv</code>.
               </p>
-              <div className="pt-1 flex items-center gap-2 text-[11px] text-emerald-200 font-mono">
-                <Lock className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <div className="pt-1 flex items-center gap-2 text-[11px] text-amber-200 font-mono">
+                <Lock className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                 <span>
                   Plain-English Privacy Guarantee: Strip vendor &amp; customer names. Purged within 14 days with a cryptographic Deletion Certificate (DELCERT-...).
                 </span>
@@ -523,7 +523,7 @@ export const SampleAuditPage: React.FC<SampleAuditPageProps> = ({
               <button
                 type="button"
                 onClick={() => openModalFrom('sample_audit_bottom_cta')}
-                className="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer shadow-lg shadow-emerald-500/20 transition"
+                className="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer shadow-lg shadow-amber-500/20 transition"
               >
                 <span>Run This on Your Stock (Free 48h Pilot)</span>
                 <ArrowRight className="w-4 h-4" />
@@ -533,7 +533,7 @@ export const SampleAuditPage: React.FC<SampleAuditPageProps> = ({
                 onClick={() => downloadAuditTemplate('sample_audit_bottom_csv')}
                 className="px-4 py-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 font-mono text-xs inline-flex items-center gap-2 cursor-pointer transition"
               >
-                <Download className="w-3.5 h-3.5 text-emerald-400" />
+                <Download className="w-3.5 h-3.5 text-amber-400" />
                 <span>Download 5-Column CSV</span>
               </button>
               {onOpenPlatform && (

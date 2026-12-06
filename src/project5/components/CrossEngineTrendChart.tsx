@@ -193,7 +193,7 @@ export const CrossEngineTrendChart: React.FC<CrossEngineTrendChartProps> = ({
             </div>
           </div>
           {otifDelta >= 0 ? (
-            <ArrowUpRight className="w-4 h-4 text-emerald-400 shrink-0" />
+            <ArrowUpRight className="w-4 h-4 text-amber-400 shrink-0" />
           ) : (
             <ArrowDownRight className="w-4 h-4 text-rose-400 shrink-0" />
           )}
@@ -207,7 +207,7 @@ export const CrossEngineTrendChart: React.FC<CrossEngineTrendChartProps> = ({
             </div>
           </div>
           {accuracyDelta >= 0 ? (
-            <ArrowUpRight className="w-4 h-4 text-emerald-400 shrink-0" />
+            <ArrowUpRight className="w-4 h-4 text-amber-400 shrink-0" />
           ) : (
             <ArrowDownRight className="w-4 h-4 text-rose-400 shrink-0" />
           )}
@@ -220,19 +220,19 @@ export const CrossEngineTrendChart: React.FC<CrossEngineTrendChartProps> = ({
               {formatShortINR(metrics.deadCash)}
             </div>
           </div>
-          <span className="text-[10px] text-emerald-400 font-bold">
+          <span className="text-[10px] text-amber-400 font-bold">
             {deadCashDeltaLakhs >= 0 ? `-₹${deadCashDeltaLakhs}L` : `+₹${Math.abs(deadCashDeltaLakhs)}L`}
           </span>
         </div>
 
-        <div className="p-2 rounded-lg bg-slate-900/90 border border-emerald-500/30 flex items-center justify-between">
+        <div className="p-2 rounded-lg bg-slate-900/90 border border-amber-500/30 flex items-center justify-between">
           <div>
             <div className="text-[10px] text-slate-400">P3 Freight Leak Trend</div>
-            <div className="font-bold text-emerald-300">
+            <div className="font-bold text-amber-300">
               {formatShortINR(metrics.freightLeakage)}
             </div>
           </div>
-          <span className="text-[10px] text-emerald-400 font-bold">
+          <span className="text-[10px] text-amber-400 font-bold">
             {freightLeakDeltaK >= 0 ? `-₹${freightLeakDeltaK}K` : `+₹${Math.abs(freightLeakDeltaK)}K`}
           </span>
         </div>
@@ -309,11 +309,11 @@ export const CrossEngineTrendChart: React.FC<CrossEngineTrendChartProps> = ({
               onClick={() => toggleLine('freightLeakThousands')}
               className={`min-h-[32px] sm:min-h-0 px-2 py-1 rounded-md border cursor-pointer transition touch-manipulation flex items-center gap-1.5 ${
                 visibleLines.freightLeakThousands
-                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50 font-bold'
+                  ? 'bg-amber-500/20 text-amber-300 border-amber-500/50 font-bold'
                   : 'bg-slate-900 text-slate-500 border-slate-800'
               }`}
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span className="w-2 h-2 rounded-full bg-amber-400"></span>
               <span>P3 Freight Leak (₹{trendData[3].freightLeakThousands}K)</span>
             </button>
 
@@ -390,7 +390,7 @@ export const CrossEngineTrendChart: React.FC<CrossEngineTrendChartProps> = ({
                             <span>P2 Rev Risk:</span>
                             <span className="font-bold">₹{pt?.revenueAtRiskLakhs}L</span>
                           </div>
-                          <div className="flex justify-between text-emerald-300">
+                          <div className="flex justify-between text-amber-300">
                             <span>P3 Freight Leak:</span>
                             <span className="font-bold">₹{pt?.freightLeakThousands}K</span>
                           </div>
@@ -411,13 +411,13 @@ export const CrossEngineTrendChart: React.FC<CrossEngineTrendChartProps> = ({
               <>
                 <ReferenceLine
                   y={95}
-                  stroke="#10b981"
+                  stroke="#f59e0b"
                   strokeDasharray="4 4"
                   strokeWidth={1.5}
                   label={{
                     value: '95% Target',
                     position: 'top',
-                    fill: '#10b981',
+                    fill: '#f59e0b',
                     fontSize: 10,
                     fontFamily: 'monospace',
                   }}
@@ -487,9 +487,9 @@ export const CrossEngineTrendChart: React.FC<CrossEngineTrendChartProps> = ({
                     type="monotone"
                     dataKey="freightLeakThousands"
                     name="P3 Freight Leak (₹K)"
-                    stroke="#34d399"
+                    stroke="#fbbf24"
                     strokeWidth={2.5}
-                    dot={{ r: 4, fill: '#34d399', strokeWidth: 1.5, stroke: '#0f172a' }}
+                    dot={{ r: 4, fill: '#fbbf24', strokeWidth: 1.5, stroke: '#0f172a' }}
                     activeDot={{ r: 6 }}
                   />
                 )}

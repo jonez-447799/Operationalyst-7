@@ -223,7 +223,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-emerald-500/20 selection:text-emerald-300">
+    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-amber-500/20 selection:text-amber-300">
       {/* ===================================================================== */}
       {/* SECTION 1: NAVIGATION                                                 */}
       {/* ===================================================================== */}
@@ -231,8 +231,8 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
         <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
           {/* Logo & Wordmark */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center shrink-0">
-              <Layers className="w-4 h-4 text-emerald-400" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center shrink-0">
+              <Layers className="w-4 h-4 text-amber-400" />
             </div>
             <div className="min-w-0">
               <span className="text-sm sm:text-lg font-black tracking-tight text-white uppercase font-mono block truncate">
@@ -246,19 +246,19 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
 
           {/* Clean Navigation Links */}
           <nav className="hidden lg:flex items-center gap-4 text-xs font-semibold text-slate-300">
-            <a href="#how-it-works" className="hover:text-emerald-400 transition">
+            <a href="#how-it-works" className="hover:text-amber-400 transition">
               How It Works
             </a>
-            <a href="#audit" className="hover:text-emerald-400 transition">
+            <a href="#audit" className="hover:text-amber-400 transition">
               Factory Audit
             </a>
-            <a href="#stakeholders" className="hover:text-emerald-400 transition">
+            <a href="#stakeholders" className="hover:text-amber-400 transition">
               By Role
             </a>
             <button
               type="button"
               onClick={() => handleOpenSampleReport('nav')}
-              className="hover:text-emerald-400 transition cursor-pointer text-left"
+              className="hover:text-amber-400 transition cursor-pointer text-left"
             >
               View Sample Report
             </button>
@@ -266,12 +266,12 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
               type="button"
               data-testid="nav-full-sample-report-btn"
               onClick={handleOpenDedicatedSamplePage}
-              className="hover:text-emerald-400 transition cursor-pointer text-left inline-flex items-center gap-1"
+              className="hover:text-amber-400 transition cursor-pointer text-left inline-flex items-center gap-1"
             >
               <span>Full-Page Sample Report</span>
-              <ExternalLink className="w-3 h-3 text-emerald-400" />
+              <ExternalLink className="w-3 h-3 text-amber-400" />
             </button>
-            <a href="#data-trust" className="hover:text-emerald-400 transition">
+            <a href="#data-trust" className="hover:text-amber-400 transition">
               Data &amp; Trust
             </a>
             <button
@@ -286,10 +286,10 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
             <button
               type="button"
               onClick={() => setIsCampaignStudioOpen(true)}
-              className="px-2.5 py-1 rounded-md bg-slate-900 border border-emerald-500/30 text-emerald-300 hover:text-emerald-200 text-[11px] font-mono transition flex items-center gap-1 cursor-pointer"
+              className="px-2.5 py-1 rounded-md bg-slate-900 border border-amber-500/30 text-amber-300 hover:text-amber-200 text-[11px] font-mono transition flex items-center gap-1 cursor-pointer"
               title="View 6 Ad Variations, Founder Teleprompter & Outreach Playbook"
             >
-              <Megaphone className="w-3 h-3 text-emerald-400" />
+              <Megaphone className="w-3 h-3 text-amber-400" />
               <span>Campaigns</span>
             </button>
             <button
@@ -298,7 +298,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
               className="text-slate-400 hover:text-white transition flex items-center gap-1 cursor-pointer font-mono text-[11px]"
               title="Launch the underlying multi-engine software platform"
             >
-              <Activity className="w-3.5 h-3.5 text-emerald-400" />
+              <Activity className="w-3.5 h-3.5 text-amber-400" />
               <span>View Platform</span>
             </button>
           </nav>
@@ -313,13 +313,13 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
               onClick={handleViewPlatform}
               className="hidden sm:flex lg:hidden min-h-[38px] px-2.5 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:text-white border border-slate-800 text-xs font-mono font-semibold items-center gap-1 cursor-pointer"
             >
-              <Activity className="w-3.5 h-3.5 text-emerald-400" />
+              <Activity className="w-3.5 h-3.5 text-amber-400" />
               <span>Platform</span>
             </button>
             <button
               type="button"
               onClick={() => handleOpenAuditModal('nav_button')}
-              className="min-h-[36px] sm:min-h-[38px] px-2.5 sm:px-4 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px] sm:text-xs flex items-center gap-1 cursor-pointer transition shadow-md touch-manipulation active:scale-95 whitespace-nowrap"
+              className="min-h-[36px] sm:min-h-[38px] px-2.5 sm:px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[11px] sm:text-xs flex items-center gap-1 cursor-pointer transition shadow-md touch-manipulation active:scale-95 whitespace-nowrap"
             >
               <span>Request Pilot Audit</span>
               <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
@@ -334,9 +334,9 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
             >
               <span>Menu</span>
               {isMobileNavOpen ? (
-                <ChevronUp className="w-3.5 h-3.5 text-emerald-400" />
+                <ChevronUp className="w-3.5 h-3.5 text-amber-400" />
               ) : (
-                <ChevronDown className="w-3.5 h-3.5 text-emerald-400" />
+                <ChevronDown className="w-3.5 h-3.5 text-amber-400" />
               )}
             </button>
           </div>
@@ -352,28 +352,28 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
               <a
                 href="#how-it-works"
                 onClick={() => setIsMobileNavOpen(false)}
-                className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:text-emerald-400"
+                className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:text-amber-400"
               >
                 How It Works
               </a>
               <a
                 href="#audit"
                 onClick={() => setIsMobileNavOpen(false)}
-                className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:text-emerald-400"
+                className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:text-amber-400"
               >
                 Factory Audit
               </a>
               <a
                 href="#stakeholders"
                 onClick={() => setIsMobileNavOpen(false)}
-                className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:text-emerald-400"
+                className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:text-amber-400"
               >
                 By Role
               </a>
               <a
                 href="#data-trust"
                 onClick={() => setIsMobileNavOpen(false)}
-                className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:text-emerald-400"
+                className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:text-amber-400"
               >
                 Data &amp; Trust
               </a>
@@ -383,7 +383,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                   setIsMobileNavOpen(false);
                   handleOpenSampleReport('mobile_nav');
                 }}
-                className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-left text-emerald-300 font-bold cursor-pointer"
+                className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-left text-amber-300 font-bold cursor-pointer"
               >
                 View Sample Report
               </button>
@@ -393,7 +393,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                   setIsMobileNavOpen(false);
                   handleOpenDedicatedSamplePage();
                 }}
-                className="px-3 py-2 rounded-lg bg-slate-900 border border-emerald-500/30 text-left text-emerald-300 font-bold cursor-pointer flex items-center justify-between"
+                className="px-3 py-2 rounded-lg bg-slate-900 border border-amber-500/30 text-left text-amber-300 font-bold cursor-pointer flex items-center justify-between"
               >
                 <span>Full-Page Sample Report</span>
                 <ExternalLink className="w-3 h-3" />
@@ -406,7 +406,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                 }}
                 className="col-span-2 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-left text-white font-bold cursor-pointer flex items-center justify-center gap-1.5"
               >
-                <Activity className="w-3.5 h-3.5 text-emerald-400" />
+                <Activity className="w-3.5 h-3.5 text-amber-400" />
                 <span>Launch Executive Platform View</span>
               </button>
             </div>
@@ -419,11 +419,11 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
       {/* ===================================================================== */}
       <section className="relative pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 overflow-hidden">
         {/* Subtle Ambient Radial Glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-96 bg-emerald-500/5 blur-3xl pointer-events-none" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-96 bg-amber-500/5 blur-3xl pointer-events-none" />
 
         <div className="max-w-5xl mx-auto text-center space-y-6 relative">
           {/* Small Label */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-emerald-400 text-xs font-mono font-bold tracking-wider uppercase">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-amber-400 text-xs font-mono font-bold tracking-wider uppercase">
             <span>FACTORY INVENTORY INTELLIGENCE</span>
           </div>
 
@@ -445,7 +445,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
             <button
               type="button"
               onClick={() => handleOpenAuditModal('hero_primary')}
-              className="w-full sm:w-auto min-h-[48px] px-8 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer transition shadow-xl touch-manipulation active:scale-95"
+              className="w-full sm:w-auto min-h-[48px] px-8 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer transition shadow-xl touch-manipulation active:scale-95"
             >
               <span>Request a Pilot Audit</span>
               <ArrowRight className="w-4 h-4" />
@@ -456,7 +456,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
               onClick={() => handleOpenSampleReport('hero_secondary')}
               className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-750 text-slate-200 font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer transition touch-manipulation active:scale-95"
             >
-              <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
+              <FileSpreadsheet className="w-4 h-4 text-amber-400" />
               <span>View Sample Report</span>
             </button>
           </div>
@@ -476,7 +476,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                   window.location.href = '?view=sample-audit';
                 }
               }}
-              className="text-emerald-400 hover:text-emerald-300 underline inline-flex items-center gap-1 cursor-pointer font-bold"
+              className="text-amber-400 hover:text-amber-300 underline inline-flex items-center gap-1 cursor-pointer font-bold"
             >
               <span>Open Full-Page Sample Report (/audit)</span>
               <ExternalLink className="w-3 h-3" />
@@ -489,7 +489,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
             <div className="p-5 sm:p-6 rounded-2xl bg-slate-900/90 border border-slate-800 text-left shadow-2xl space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                  <span className="w-2 h-2 rounded-full bg-amber-400" />
                   <span className="text-xs font-mono font-bold text-white uppercase tracking-wider">
                     Inventory Export ➔ Structured Analysis ➔ Priority Review
                   </span>
@@ -519,9 +519,9 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                   <div className="text-[10px] text-slate-500 mt-0.5">Velocity Deceleration (41 SKUs)</div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-slate-950 border border-emerald-500/30">
-                  <div className="text-[10px] uppercase text-emerald-300 font-bold">Priority Action Items</div>
-                  <div className="text-xl sm:text-2xl font-black text-emerald-400 mt-1">18 SKUs</div>
+                <div className="p-3.5 rounded-xl bg-slate-950 border border-amber-500/30">
+                  <div className="text-[10px] uppercase text-amber-300 font-bold">Priority Action Items</div>
+                  <div className="text-xl sm:text-2xl font-black text-amber-400 mt-1">18 SKUs</div>
                   <div className="text-[10px] text-slate-500 mt-0.5">76% of Stagnant Capital</div>
                 </div>
               </div>
@@ -533,7 +533,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                   <span className="text-slate-300">Active: 72% · Slow: 18% · Stagnant: 10%</span>
                 </div>
                 <div className="w-full h-3 rounded-full bg-slate-800 overflow-hidden flex">
-                  <div className="h-full bg-emerald-500" style={{ width: '72%' }} title="Active 0-90d: 72%" />
+                  <div className="h-full bg-amber-500" style={{ width: '72%' }} title="Active 0-90d: 72%" />
                   <div className="h-full bg-amber-500" style={{ width: '18%' }} title="Slow-Moving 90-180d: 18%" />
                   <div className="h-full bg-rose-500" style={{ width: '10%' }} title="Non-Moving >180d: 10%" />
                 </div>
@@ -556,7 +556,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
       <section className="py-16 sm:py-20 px-4 sm:px-6 bg-slate-900/40 border-y border-slate-850">
         <div className="max-w-5xl mx-auto space-y-10">
           <div className="text-center space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">
+            <span className="text-xs font-mono font-bold text-amber-400 uppercase tracking-widest">
               PROBLEM RECOGNITION
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-white">
@@ -599,7 +599,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
       <section id="how-it-works" className="py-16 sm:py-20 px-4 sm:px-6 bg-slate-900/40 border-y border-slate-850">
         <div className="max-w-6xl mx-auto space-y-10">
           <div className="text-center space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">
+            <span className="text-xs font-mono font-bold text-amber-400 uppercase tracking-widest">
               THE PROCESS
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-white">
@@ -618,7 +618,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                 className="p-4 sm:p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-2 flex flex-col justify-between"
               >
                 <div className="space-y-1.5">
-                  <div className="text-lg font-black font-mono text-emerald-400">{step.step}</div>
+                  <div className="text-lg font-black font-mono text-amber-400">{step.step}</div>
                   <h3 className="text-base font-bold text-white">{step.title}</h3>
                   <p className="text-xs text-slate-300 leading-relaxed font-sans">{step.detail}</p>
                 </div>
@@ -653,7 +653,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
               key={del.title}
               className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2 hover:border-slate-700 transition"
             >
-              <div className="text-[10px] font-mono font-bold text-emerald-400 uppercase">
+              <div className="text-[10px] font-mono font-bold text-amber-400 uppercase">
                 Item 0{idx + 1}
               </div>
               <h3 className="text-base font-bold text-white">{del.title}</h3>
@@ -695,7 +695,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                 <span className="text-xs font-mono font-bold text-slate-300 uppercase block">
                   Audit Findings Summary Template
                 </span>
-                <span className="text-[11px] font-mono text-emerald-400">
+                <span className="text-[11px] font-mono text-amber-400">
                   {activeSampleMode.badge}
                 </span>
               </div>
@@ -717,7 +717,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                   }}
                   className={`px-3 py-1.5 rounded-lg border font-bold cursor-pointer transition ${
                     sampleModeId === 'illustrative_12400'
-                      ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300'
+                      ? 'bg-amber-500/20 border-amber-500 text-amber-300'
                       : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
                   }`}
                 >
@@ -793,11 +793,11 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-slate-900 border border-emerald-500/30">
-                <div className="text-[10px] text-emerald-300 uppercase font-bold">Priority Review</div>
+              <div className="p-3.5 rounded-xl bg-slate-900 border border-amber-500/30">
+                <div className="text-[10px] text-amber-300 uppercase font-bold">Priority Review</div>
                 <div
                   data-testid="sample-card-priority-skus"
-                  className="text-base sm:text-lg font-black text-emerald-400 mt-0.5"
+                  className="text-base sm:text-lg font-black text-amber-400 mt-0.5"
                 >
                   {activeSampleMode.prioritySkusHeadline}
                 </div>
@@ -831,7 +831,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                     ? 'Mode A Velocity Distribution (12,400 Line Items · ₹4,82,50,000)'
                     : 'Mode B Velocity Distribution (20-SKU Sandbox · ₹6,45,650)'}
                 </span>
-                <span className="text-emerald-300">
+                <span className="text-amber-300">
                   {sampleModeId === 'illustrative_12400'
                     ? 'Active (<90d): 89.4% · Slow (90–180d): 6.8% · Non-Moving (>180d): 3.8%'
                     : 'Active (<90d): 55.5% · Slow (90–179d): 9.9% · Non-Moving (>180d): 34.6%'}
@@ -839,7 +839,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
               </div>
               <div className="w-full h-3 rounded-full bg-slate-950 overflow-hidden flex border border-slate-800">
                 <div
-                  className="h-full bg-emerald-500 transition-all duration-300"
+                  className="h-full bg-amber-500 transition-all duration-300"
                   style={{ width: sampleModeId === 'illustrative_12400' ? '89.4%' : '55.5%' }}
                 />
                 <div
@@ -865,7 +865,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                       onClick={() => setSampleTablePage(1)}
                       className={`px-2 py-0.5 rounded border cursor-pointer ${
                         sampleTablePage === 1
-                          ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300 font-bold'
+                          ? 'bg-amber-500/20 border-amber-500 text-amber-300 font-bold'
                           : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
                       }`}
                     >
@@ -877,7 +877,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                       onClick={() => setSampleTablePage(2)}
                       className={`px-2 py-0.5 rounded border cursor-pointer ${
                         sampleTablePage === 2
-                          ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300 font-bold'
+                          ? 'bg-amber-500/20 border-amber-500 text-amber-300 font-bold'
                           : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
                       }`}
                     >
@@ -956,7 +956,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                         <span className="text-slate-400 font-sans">· {item.name}</span>
                         <div className="text-[10px] text-rose-300 mt-0.5">{item.idle}</div>
                       </div>
-                      <div className="text-right font-bold text-emerald-300 shrink-0">{item.val}</div>
+                      <div className="text-right font-bold text-amber-300 shrink-0">{item.val}</div>
                     </div>
                   ))}
                 </div>
@@ -972,7 +972,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                 <button
                   type="button"
                   onClick={handleOpenDedicatedSamplePage}
-                  className="w-full sm:w-auto px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition"
+                  className="w-full sm:w-auto px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>Full-Page Sample Report (/audit)</span>
@@ -980,7 +980,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                 <button
                   type="button"
                   onClick={() => handleOpenSampleReport('sample_section')}
-                  className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition shadow"
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition shadow"
                 >
                   <FileSpreadsheet className="w-3.5 h-3.5" />
                   <span>View Sample Report</span>
@@ -996,7 +996,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
       {/* ===================================================================== */}
       <section className="py-16 sm:py-20 px-4 sm:px-6 max-w-5xl mx-auto space-y-10">
         <div className="text-center space-y-3">
-          <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">
+          <span className="text-xs font-mono font-bold text-amber-400 uppercase tracking-widest">
             SYSTEM ARCHITECTURE
           </span>
           <h2 className="text-2xl sm:text-4xl font-black text-white">
@@ -1019,8 +1019,8 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-950 border border-emerald-500/30 space-y-1.5">
-              <div className="text-[10px] text-emerald-400 font-bold uppercase">Analytical Layer</div>
+            <div className="p-4 rounded-xl bg-slate-950 border border-amber-500/30 space-y-1.5">
+              <div className="text-[10px] text-amber-400 font-bold uppercase">Analytical Layer</div>
               <div className="text-sm font-bold text-white">Operationalyst</div>
               <p className="text-[11px] text-slate-400 font-sans">
                 Velocity classification, dormancy algorithms, and risk priorities
@@ -1057,7 +1057,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
       <section id="explainable" className="py-16 sm:py-20 px-4 sm:px-6 bg-slate-900/40 border-y border-slate-850">
         <div id="methodology" className="max-w-5xl mx-auto space-y-10">
           <div className="text-center space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">
+            <span className="text-xs font-mono font-bold text-amber-400 uppercase tracking-widest">
               TRANSPARENT METHODOLOGY
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-white">
@@ -1081,7 +1081,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                   data-testid={`methodology-pill-${stg.stage.toLowerCase().replace(/\s+/g, '-')}`}
                   className="px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] font-mono text-slate-200 leading-snug flex items-start gap-2"
                 >
-                  <span className="text-emerald-400 font-bold shrink-0">{stg.stage}:</span>
+                  <span className="text-amber-400 font-bold shrink-0">{stg.stage}:</span>
                   <span className="text-slate-300">{stg.pillLabel.replace(`${stg.stage}: `, '')}</span>
                 </div>
               ))}
@@ -1089,7 +1089,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-1">
-                <div className="text-xs font-mono font-bold text-emerald-400 uppercase">
+                <div className="text-xs font-mono font-bold text-amber-400 uppercase">
                   6-Stage Deterministic Audit Pipeline (Validation → Ageing → Pareto Priority)
                 </div>
                 <p className="text-xs text-slate-400">
@@ -1106,12 +1106,12 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                 >
                   {isMethodologyDrawerOpen ? (
                     <>
-                      <ChevronUp className="w-3.5 h-3.5 text-emerald-400" />
+                      <ChevronUp className="w-3.5 h-3.5 text-amber-400" />
                       <span>Collapse 6-Stage Breakdown</span>
                     </>
                   ) : (
                     <>
-                      <ChevronDown className="w-3.5 h-3.5 text-emerald-400" />
+                      <ChevronDown className="w-3.5 h-3.5 text-amber-400" />
                       <span>Expand 6-Stage Analytical Methodology Details</span>
                     </>
                   )}
@@ -1124,7 +1124,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                     setIsMethodologyDrawerOpen(true);
                     setIsMethodologyOpen(true);
                   }}
-                  className="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-mono font-bold text-emerald-300 cursor-pointer transition"
+                  className="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-xs font-mono font-bold text-amber-300 cursor-pointer transition"
                 >
                   <span>Read the Methodology ➔</span>
                 </button>
@@ -1141,13 +1141,13 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                     key={stg.stage}
                     className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2"
                   >
-                    <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase">
+                    <span className="text-[10px] font-mono font-bold text-amber-400 uppercase">
                       {stg.stage}
                     </span>
                     <h3 className="text-sm font-bold text-white">{stg.name}</h3>
                     <p className="text-xs text-slate-300 leading-relaxed font-sans">{stg.summary}</p>
                     <div className="pt-2 border-t border-slate-800/80 space-y-1 text-[11px] font-mono">
-                      <div className="text-emerald-300">
+                      <div className="text-amber-300">
                         <span className="text-slate-400">Formula: </span>
                         <code>{stg.formula}</code>
                       </div>
@@ -1173,7 +1173,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
       {/* ===================================================================== */}
       <section id="data-trust" className="py-16 sm:py-20 px-4 sm:px-6 max-w-4xl mx-auto space-y-6">
         <div className="text-center space-y-3">
-          <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">
+          <span className="text-xs font-mono font-bold text-amber-400 uppercase tracking-widest">
             DATA GOVERNANCE &amp; TRUST
           </span>
           <h2 className="text-2xl sm:text-4xl font-black text-white">
@@ -1187,12 +1187,12 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
         {/* Phase 9: High-Contrast 1-Sentence Plain-English Privacy Guarantee Banner */}
         <div
           data-testid="landing-plain-english-privacy-banner"
-          className="p-4 sm:p-5 rounded-2xl bg-emerald-950/35 border border-emerald-500/40 flex items-start gap-3.5 shadow-lg"
+          className="p-4 sm:p-5 rounded-2xl bg-amber-950/35 border border-amber-500/40 flex items-start gap-3.5 shadow-lg"
         >
-          <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-          <p className="text-xs sm:text-sm text-emerald-100 leading-relaxed font-sans">
-            <strong className="text-emerald-300 font-bold">Plain-English Privacy Guarantee:</strong>{' '}
-            Strip vendor and customer names before sending. Reviewed only by founder C. Jones Snowin and purged within 14 days (or immediately after your call) with a cryptographic Deletion Certificate (<code className="font-mono text-emerald-300 font-bold">DELCERT-...</code>).
+          <ShieldCheck className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+          <p className="text-xs sm:text-sm text-amber-100 leading-relaxed font-sans">
+            <strong className="text-amber-300 font-bold">Plain-English Privacy Guarantee:</strong>{' '}
+            Strip vendor and customer names before sending. Reviewed only by founder C. Jones Snowin and purged within 14 days (or immediately after your call) with a cryptographic Deletion Certificate (<code className="font-mono text-amber-300 font-bold">DELCERT-...</code>).
           </p>
         </div>
 
@@ -1212,16 +1212,16 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
               data-testid="toggle-governance-faq-drawer"
               aria-expanded={showGovernanceFaqDrawer}
               onClick={() => setShowGovernanceFaqDrawer((prev) => !prev)}
-              className="px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-emerald-500/40 text-emerald-300 font-mono font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer transition shrink-0"
+              className="px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-amber-500/40 text-amber-300 font-mono font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer transition shrink-0"
             >
               {showGovernanceFaqDrawer ? (
                 <>
-                  <ChevronUp className="w-3.5 h-3.5 text-emerald-400" />
+                  <ChevronUp className="w-3.5 h-3.5 text-amber-400" />
                   <span>Collapse 7-Point Technical Governance FAQ</span>
                 </>
               ) : (
                 <>
-                  <ChevronDown className="w-3.5 h-3.5 text-emerald-400" />
+                  <ChevronDown className="w-3.5 h-3.5 text-amber-400" />
                   <span>View Full 7-Point Technical Data Governance FAQ</span>
                 </>
               )}
@@ -1250,7 +1250,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                         {item.question}
                       </span>
                       {isOpen ? (
-                        <ChevronUp className="w-4 h-4 text-emerald-400 shrink-0" />
+                        <ChevronUp className="w-4 h-4 text-amber-400 shrink-0" />
                       ) : (
                         <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
                       )}
@@ -1268,13 +1268,13 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
         </div>
 
         {/* Downloadable 5-Column Pilot Audit Data Kit */}
-        <div className="p-5 rounded-2xl bg-slate-900 border border-emerald-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="p-5 rounded-2xl bg-slate-900 border border-amber-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="text-xs font-mono font-bold text-emerald-400 uppercase">
+            <div className="text-xs font-mono font-bold text-amber-400 uppercase">
               5-Column Pilot Audit Data Kit (Tally Prime / SAP / Busy / Excel)
             </div>
             <p className="text-xs text-slate-300">
-              Inspect the exact 5-column export structure (<code className="font-mono text-emerald-300">Part_ID, Part_Description, Closing_Stock_Qty, Unit_Cost_INR, Last_Movement_Date</code>) and part-number anonymization guide before requesting an audit.
+              Inspect the exact 5-column export structure (<code className="font-mono text-amber-300">Part_ID, Part_Description, Closing_Stock_Qty, Unit_Cost_INR, Last_Movement_Date</code>) and part-number anonymization guide before requesting an audit.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -1286,7 +1286,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                 });
                 downloadPilotDataKitXlsx();
               }}
-              className="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs font-mono inline-flex items-center gap-1.5 cursor-pointer transition"
+              className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs font-mono inline-flex items-center gap-1.5 cursor-pointer transition"
             >
               <FileSpreadsheet className="w-3.5 h-3.5" />
               <span>Download 5-Column Data Guide (.XLSX)</span>
@@ -1308,8 +1308,8 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
       {/* ===================================================================== */}
       <section className="py-16 sm:py-20 px-4 sm:px-6 bg-slate-900/40 border-y border-slate-850">
         <div className="max-w-4xl mx-auto space-y-8 text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-bold">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono font-bold">
+            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
             <span>FOUNDER-LED PILOT PROGRAM</span>
           </div>
 
@@ -1325,23 +1325,23 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
           {/* Benefits Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs font-mono text-center">
             <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-              <span className="text-emerald-400 font-bold block mb-1">01</span>
+              <span className="text-amber-400 font-bold block mb-1">01</span>
               <span>Founder-led review</span>
             </div>
             <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-              <span className="text-emerald-400 font-bold block mb-1">02</span>
+              <span className="text-amber-400 font-bold block mb-1">02</span>
               <span>Defined audit scope</span>
             </div>
             <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-              <span className="text-emerald-400 font-bold block mb-1">03</span>
+              <span className="text-amber-400 font-bold block mb-1">03</span>
               <span>Clear deliverables</span>
             </div>
             <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-              <span className="text-emerald-400 font-bold block mb-1">04</span>
+              <span className="text-amber-400 font-bold block mb-1">04</span>
               <span>Structured findings</span>
             </div>
             <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 col-span-2 sm:col-span-1">
-              <span className="text-emerald-400 font-bold block mb-1">05</span>
+              <span className="text-amber-400 font-bold block mb-1">05</span>
               <span>No auto-subscription</span>
             </div>
           </div>
@@ -1355,7 +1355,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
             <button
               type="button"
               onClick={() => handleOpenAuditModal('founder_pilot_section')}
-              className="min-h-[48px] px-8 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm sm:text-base inline-flex items-center justify-center gap-2 cursor-pointer transition shadow-xl touch-manipulation active:scale-95"
+              className="min-h-[48px] px-8 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm sm:text-base inline-flex items-center justify-center gap-2 cursor-pointer transition shadow-xl touch-manipulation active:scale-95"
             >
               <span>Apply for a Pilot Audit</span>
               <ArrowRight className="w-4 h-4" />
@@ -1370,7 +1370,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
       <section id="about" className="py-16 sm:py-20 px-4 sm:px-6 bg-slate-900/40 border-t border-slate-850">
         <div className="max-w-4xl mx-auto space-y-6 text-center">
           <div className="text-center space-y-2">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">
+            <span className="text-xs font-mono font-bold text-amber-400 uppercase tracking-widest">
               ABOUT THE FOUNDER
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-white">
@@ -1380,7 +1380,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
 
           <div className="p-6 rounded-2xl bg-slate-950 border border-slate-800 max-w-xl mx-auto text-left space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-bold flex items-center justify-center font-mono text-base">
+              <div className="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 font-bold flex items-center justify-center font-mono text-base">
                 CJ
               </div>
               <div>
@@ -1405,9 +1405,9 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
               <a
                 href="mailto:joneszz2004@gmail.com"
                 data-testid="founder-contact-email-link"
-                className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-emerald-500/30 text-emerald-300 hover:text-white inline-flex items-center gap-2 transition"
+                className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-500/30 text-amber-300 hover:text-white inline-flex items-center gap-2 transition"
               >
-                <Mail className="w-3.5 h-3.5 text-emerald-400" />
+                <Mail className="w-3.5 h-3.5 text-amber-400" />
                 <span>Direct Founder Desk (C. Jones Snowin)</span>
               </a>
               <a
@@ -1456,7 +1456,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                     {idx + 1}. {faq.q}
                   </span>
                   {isOpen ? (
-                    <ChevronUp className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <ChevronUp className="w-4 h-4 text-amber-400 shrink-0" />
                   ) : (
                     <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
                   )}
@@ -1477,7 +1477,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
       {/* ===================================================================== */}
       <section className="py-20 px-4 sm:px-6 bg-gradient-to-b from-slate-900 to-slate-950 border-t border-slate-800 text-center relative overflow-hidden">
         <div className="max-w-4xl mx-auto space-y-6 relative">
-          <span className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 text-xs font-mono font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30 text-xs font-mono font-bold uppercase tracking-wider">
             FACTORY INVENTORY AUDIT
           </span>
 
@@ -1493,7 +1493,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
             <button
               type="button"
               onClick={() => handleOpenAuditModal('final_cta')}
-              className="w-full sm:w-auto min-h-[48px] px-8 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer transition shadow-xl touch-manipulation active:scale-95"
+              className="w-full sm:w-auto min-h-[48px] px-8 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer transition shadow-xl touch-manipulation active:scale-95"
             >
               <span>Request a Pilot Audit</span>
               <ArrowRight className="w-4 h-4" />
@@ -1504,7 +1504,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
               onClick={() => handleOpenSampleReport('final_cta')}
               className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer transition touch-manipulation active:scale-95"
             >
-              <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
+              <FileSpreadsheet className="w-4 h-4 text-amber-400" />
               <span>View Sample Report</span>
             </button>
           </div>
@@ -1522,7 +1522,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
         <div className="max-w-7xl mx-auto space-y-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2 text-center sm:text-left">
-              <Layers className="w-4 h-4 text-emerald-400 shrink-0" />
+              <Layers className="w-4 h-4 text-amber-400 shrink-0" />
               <span>
                 <strong className="text-white">Operationalyst</strong> · Factory Inventory Intelligence Platform. Built by C. Jones Snowin.
               </span>
@@ -1565,7 +1565,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
               <button
                 type="button"
                 onClick={handleViewPlatform}
-                className="text-emerald-400 hover:text-emerald-300 font-bold transition cursor-pointer flex items-center gap-1"
+                className="text-amber-400 hover:text-amber-300 font-bold transition cursor-pointer flex items-center gap-1"
               >
                 <Activity className="w-3 h-3" />
                 <span>View Platform</span>
@@ -1582,7 +1582,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                 type="button"
                 data-testid="footer-privacy-policy-btn"
                 onClick={() => handleOpenLegalModal('privacy')}
-                className="text-slate-400 hover:text-emerald-300 transition underline underline-offset-4 cursor-pointer"
+                className="text-slate-400 hover:text-amber-300 transition underline underline-offset-4 cursor-pointer"
               >
                 Privacy &amp; Data Governance Policy
               </button>
@@ -1591,7 +1591,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                 type="button"
                 data-testid="footer-terms-of-service-btn"
                 onClick={() => handleOpenLegalModal('terms')}
-                className="text-slate-400 hover:text-emerald-300 transition underline underline-offset-4 cursor-pointer"
+                className="text-slate-400 hover:text-amber-300 transition underline underline-offset-4 cursor-pointer"
               >
                 Pilot Audit Terms of Service
               </button>

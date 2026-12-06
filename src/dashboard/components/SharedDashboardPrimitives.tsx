@@ -64,10 +64,10 @@ export const StatusBadge: React.FC<{ status: OperationalStatus; size?: 'sm' | 'm
       label: 'Monitoring',
     },
     Verified: {
-      bg: 'bg-emerald-950/70',
-      text: 'text-emerald-200',
-      border: 'border-emerald-500/40',
-      icon: <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />,
+      bg: 'bg-amber-950/70',
+      text: 'text-amber-200',
+      border: 'border-amber-500/40',
+      icon: <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />,
       label: 'Verified',
     },
     Incomplete: {
@@ -95,7 +95,7 @@ export const StatusBadge: React.FC<{ status: OperationalStatus; size?: 'sm' | 'm
 export const ValueClassificationBadge: React.FC<{ type: ValueClassification }> = ({ type }) => {
   const map: Record<ValueClassification, { cls: string; desc: string }> = {
     Actual: {
-      cls: 'bg-emerald-950/60 text-emerald-300 border-emerald-500/30',
+      cls: 'bg-amber-950/60 text-amber-300 border-amber-500/30',
       desc: 'Recorded ledger or gate figure',
     },
     Calculated: {
@@ -263,7 +263,7 @@ export const KPIStatusCard: React.FC<{
     kpi.changeDirection === 'up_bad' || kpi.changeDirection === 'down_bad'
       ? 'text-amber-300'
       : kpi.changeDirection === 'up_good' || kpi.changeDirection === 'down_good'
-      ? 'text-emerald-300'
+      ? 'text-amber-300'
       : 'text-slate-300';
 
   return (
@@ -505,7 +505,7 @@ export const ExecutiveBrief: React.FC<{
         <p className="text-slate-200 leading-relaxed">{brief.likelyDriver}</p>
       </div>
       <div className="bg-slate-950/80 border border-slate-800/80 rounded-lg p-3.5">
-        <div className="text-[11px] font-mono uppercase tracking-wider text-emerald-400 font-semibold mb-1.5">
+        <div className="text-[11px] font-mono uppercase tracking-wider text-amber-400 font-semibold mb-1.5">
           4. Priority Investigation
         </div>
         <p className="text-slate-200 leading-relaxed">{brief.priorityInvestigation}</p>
@@ -640,7 +640,7 @@ export const DataQualityBanner: React.FC<{
 }) => (
   <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
     <div className="flex flex-wrap items-center gap-3">
-      <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-300 bg-emerald-950/60 border border-emerald-500/30 px-2.5 py-1 rounded-md">
+      <span className="inline-flex items-center gap-1.5 font-semibold text-amber-300 bg-amber-950/60 border border-amber-500/30 px-2.5 py-1 rounded-md">
         <Database className="w-3.5 h-3.5" />
         <span>Source: {sourceName}</span>
       </span>

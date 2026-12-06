@@ -72,7 +72,7 @@ export const MondayNoteCard: React.FC<MondayNoteCardProps> = ({
         isDarkMode ? 'bg-neutral-950/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
       }`}>
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-500">
+          <div className="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-500">
             <MessageSquare className="w-4 h-4" />
           </div>
           <div>
@@ -80,7 +80,7 @@ export const MondayNoteCard: React.FC<MondayNoteCardProps> = ({
               <h2 className="text-sm sm:text-base font-bold tracking-tight">
                 The Monday WhatsApp Note
               </h2>
-              <span className="text-[11px] font-mono text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+              <span className="text-[11px] font-mono text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
                 The Product
               </span>
             </div>
@@ -117,7 +117,7 @@ export const MondayNoteCard: React.FC<MondayNoteCardProps> = ({
         }`}>
           <div className="flex items-center justify-between text-xs mb-3 text-neutral-400 pb-2 border-b border-neutral-700/30">
             <div className="flex items-center gap-1.5">
-              <Smartphone className="w-3.5 h-3.5 text-emerald-500" />
+              <Smartphone className="w-3.5 h-3.5 text-amber-500" />
               <span className="font-medium">WhatsApp Dispatch to Factory Owner</span>
             </div>
             <span className="font-mono text-[11px]">08:30 AM · Delivered</span>
@@ -135,7 +135,7 @@ export const MondayNoteCard: React.FC<MondayNoteCardProps> = ({
             <div className="space-y-1 my-2">
               <div 
                 onClick={() => onOpenProject(1)}
-                className="cursor-pointer hover:underline text-emerald-400 flex items-center justify-between group"
+                className="cursor-pointer hover:underline text-amber-400 flex items-center justify-between group"
               >
                 <span>Dead cash <strong className="text-white">₹{towerData.deadCashRupees.toLocaleString('en-IN')}</strong>.</span>
                 <span className="text-[10px] text-neutral-500 group-hover:text-amber-400">Open P1 ➔</span>
@@ -143,7 +143,7 @@ export const MondayNoteCard: React.FC<MondayNoteCardProps> = ({
               
               <div 
                 onClick={() => onOpenProject(2)}
-                className="cursor-pointer hover:underline text-emerald-400 flex items-center justify-between group"
+                className="cursor-pointer hover:underline text-amber-400 flex items-center justify-between group"
               >
                 <span>Stockout risk <strong className="text-white">{towerData.stockoutRiskCount} SKUs</strong>.</span>
                 <span className="text-[10px] text-neutral-500 group-hover:text-amber-400">Open P4 ➔</span>
@@ -151,7 +151,7 @@ export const MondayNoteCard: React.FC<MondayNoteCardProps> = ({
               
               <div 
                 onClick={() => onOpenProject(3)}
-                className="cursor-pointer hover:underline text-emerald-400 flex items-center justify-between group"
+                className="cursor-pointer hover:underline text-amber-400 flex items-center justify-between group"
               >
                 <span>Orders late <strong className="text-white">{towerData.ordersLateCount} of {towerData.dispatchesCount}</strong>.</span>
                 <span className="text-[10px] text-neutral-500 group-hover:text-amber-400">Open P2 ➔</span>
@@ -159,7 +159,7 @@ export const MondayNoteCard: React.FC<MondayNoteCardProps> = ({
               
               <div 
                 onClick={() => onOpenProject(4)}
-                className="cursor-pointer hover:underline text-emerald-400 flex items-center justify-between group"
+                className="cursor-pointer hover:underline text-amber-400 flex items-center justify-between group"
               >
                 <span>Freight per trip <strong className="text-white">₹{Math.round(freightPerTrip).toLocaleString('en-IN')}</strong>.</span>
                 <span className="text-[10px] text-neutral-500 group-hover:text-amber-400">Open P3 ➔</span>
@@ -167,7 +167,7 @@ export const MondayNoteCard: React.FC<MondayNoteCardProps> = ({
               
               <div 
                 onClick={() => onOpenProject(5)}
-                className="cursor-pointer hover:underline text-emerald-400 flex items-center justify-between group"
+                className="cursor-pointer hover:underline text-amber-400 flex items-center justify-between group"
               >
                 <span>OTIF <strong className="text-white">{Math.round(otifPercent)}%</strong>.</span>
                 <span className="text-[10px] text-neutral-500 group-hover:text-amber-400">Open OTIF ➔</span>
@@ -175,14 +175,14 @@ export const MondayNoteCard: React.FC<MondayNoteCardProps> = ({
               
               <div 
                 onClick={() => onOpenProject(6)}
-                className="cursor-pointer hover:underline text-emerald-400 flex items-center justify-between group"
+                className="cursor-pointer hover:underline text-amber-400 flex items-center justify-between group"
               >
                 <span>Unpaid bills <strong className="text-white">₹{towerData.unpaidBillsRupees.toLocaleString('en-IN')}</strong>.</span>
                 <span className="text-[10px] text-neutral-500 group-hover:text-amber-400">Open Tally ➔</span>
               </div>
             </div>
 
-            <p className="font-semibold text-emerald-400 pt-2 border-t border-neutral-700/30">
+            <p className="font-semibold text-amber-400 pt-2 border-t border-neutral-700/30">
               Reply with the one you want opened today.
             </p>
           </div>
@@ -200,7 +200,7 @@ export const MondayNoteCard: React.FC<MondayNoteCardProps> = ({
               onClick={handleCopy}
               className={`flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg border transition-all ${
                 copied
-                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                  ? 'bg-amber-600 text-white border-amber-600 shadow-sm'
                   : isDarkMode
                     ? 'bg-neutral-800 border-neutral-700 text-neutral-200 hover:bg-neutral-700'
                     : 'bg-neutral-100 border-neutral-300 text-neutral-800 hover:bg-neutral-200'
@@ -212,7 +212,7 @@ export const MondayNoteCard: React.FC<MondayNoteCardProps> = ({
 
             <button
               onClick={handleWhatsAppSend}
-              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-md active:scale-95"
+              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-lg bg-amber-600 hover:bg-amber-500 text-white transition-all shadow-md active:scale-95"
             >
               <Send className="w-4 h-4" />
               <span>{t.openInWhatsApp}</span>

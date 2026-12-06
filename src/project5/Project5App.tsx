@@ -169,7 +169,7 @@ export default function App({ onJumpToEngine }: Project5AppProps = {}) {
           </div>
           <button
             onClick={() => handlePullLiveFromP1ToP4(false)}
-            className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition shadow-sm touch-manipulation active:scale-[0.98]"
+            className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-mono font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition shadow-sm touch-manipulation active:scale-[0.98]"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Sync Live P1–P5 Numbers Now</span>
@@ -177,8 +177,8 @@ export default function App({ onJumpToEngine }: Project5AppProps = {}) {
         </div>
 
         {syncToast && (
-          <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-bold flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+          <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-mono font-bold flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-amber-400" />
             <span>{syncToast}</span>
           </div>
         )}

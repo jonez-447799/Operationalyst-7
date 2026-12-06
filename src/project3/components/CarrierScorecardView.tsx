@@ -82,23 +82,23 @@ export const CarrierScorecardView: React.FC<CarrierScorecardViewProps> = ({
       {/* Side-by-Side Carrier Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Murugan Card */}
-        <div className="bg-white border-2 border-emerald-300 rounded-xl p-6 relative flex flex-col justify-between">
+        <div className="bg-white border-2 border-amber-300 rounded-xl p-6 relative flex flex-col justify-between">
           <div>
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-xs font-mono font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">
+                <span className="text-xs font-mono font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">
                   Benchmark Carrier
                 </span>
                 <h2 className="text-xl font-bold text-slate-900 mt-2">Murugan</h2>
                 <p className="text-xs text-slate-500">5 trips · Total billed {formatINR(murugan?.totalBilled || 22700)}</p>
               </div>
-              <ShieldCheck className="w-6 h-6 text-emerald-600" />
+              <ShieldCheck className="w-6 h-6 text-amber-600" />
             </div>
 
             <div className="mt-5 space-y-2.5 text-xs">
               <div className="flex justify-between py-1 border-b border-slate-100">
                 <span className="text-slate-500">Rate Leak</span>
-                <strong className="font-mono text-emerald-700">{formatINR(murugan?.totalRateLeak || 835)} (Minimal)</strong>
+                <strong className="font-mono text-amber-700">{formatINR(murugan?.totalRateLeak || 835)} (Minimal)</strong>
               </div>
               <div className="flex justify-between py-1 border-b border-slate-100">
                 <span className="text-slate-500">Gate Detention</span>
@@ -110,18 +110,18 @@ export const CarrierScorecardView: React.FC<CarrierScorecardViewProps> = ({
               </div>
               <div className="flex justify-between py-1">
                 <span className="text-slate-500">Lane Status</span>
-                <strong className="text-emerald-700 font-semibold">Cheapest clean rate on ALL 3 lanes</strong>
+                <strong className="text-amber-700 font-semibold">Cheapest clean rate on ALL 3 lanes</strong>
               </div>
             </div>
 
-            <div className="mt-4 p-3 bg-emerald-50 text-[11px] text-emerald-900 rounded-lg leading-relaxed">
+            <div className="mt-4 p-3 bg-amber-50 text-[11px] text-amber-900 rounded-lg leading-relaxed">
               <strong>Owner Strategy:</strong> Do not fight Murugan. He is your benchmark. Offer him first refusal on all scheduled dispatches to lock in clean rates.
             </div>
           </div>
 
           <button
             onClick={() => onNavigateToTrips({ transporter: 'Murugan' })}
-            className="mt-5 w-full py-2 text-xs font-semibold text-emerald-800 bg-emerald-100 hover:bg-emerald-200 rounded-lg transition-colors flex items-center justify-center gap-1"
+            className="mt-5 w-full py-2 text-xs font-semibold text-amber-800 bg-amber-100 hover:bg-amber-200 rounded-lg transition-colors flex items-center justify-center gap-1"
           >
             <span>View Murugan Trips</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -186,7 +186,7 @@ export const CarrierScorecardView: React.FC<CarrierScorecardViewProps> = ({
                   navigator.clipboard.writeText(text);
                   window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
                 }}
-                className="flex-1 py-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors flex items-center justify-center gap-1.5"
+                className="flex-1 py-1.5 text-[11px] font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg transition-colors flex items-center justify-center gap-1.5"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>WhatsApp Claim</span>
@@ -269,7 +269,7 @@ export const CarrierScorecardView: React.FC<CarrierScorecardViewProps> = ({
 
           <div className="text-right">
             <span className="text-xs text-slate-400 block">Projected Monthly Recovery</span>
-            <span className="text-2xl sm:text-3xl font-mono font-bold text-emerald-400">
+            <span className="text-2xl sm:text-3xl font-mono font-bold text-amber-400">
               {formatINR(totalSimulatedMonthlySavings)}
             </span>
             <span className="text-[11px] text-slate-400 block mt-0.5">
@@ -321,7 +321,7 @@ export const CarrierScorecardView: React.FC<CarrierScorecardViewProps> = ({
               <button
                 onClick={() => setEnableDetentionCap(!enableDetentionCap)}
                 className={`px-2.5 py-1 text-xs font-mono rounded transition-colors ${
-                  enableDetentionCap ? 'bg-emerald-500 text-slate-900 font-bold' : 'bg-slate-700 text-slate-300'
+                  enableDetentionCap ? 'bg-amber-500 text-slate-900 font-bold' : 'bg-slate-700 text-slate-300'
                 }`}
               >
                 {enableDetentionCap ? 'Active' : 'Disabled'}
@@ -337,7 +337,7 @@ export const CarrierScorecardView: React.FC<CarrierScorecardViewProps> = ({
               value={capDetentionHours}
               onChange={(e) => setCapDetentionHours(Number(e.target.value))}
               className={`w-full h-2 rounded-lg appearance-none cursor-pointer ${
-                enableDetentionCap ? 'bg-slate-700 accent-emerald-400' : 'bg-slate-800 opacity-50'
+                enableDetentionCap ? 'bg-slate-700 accent-amber-400' : 'bg-slate-800 opacity-50'
               }`}
             />
 

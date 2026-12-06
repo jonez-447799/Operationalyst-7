@@ -78,7 +78,7 @@ export const SelfAssessmentWidget: React.FC<SelfAssessmentWidgetProps> = ({
 
   let badgeColor = 'text-amber-400 bg-amber-500/10 border-amber-500/30';
   if (evaluation.riskBand === 'STRUCTURED_BASELINE') {
-    badgeColor = 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30';
+    badgeColor = 'text-amber-400 bg-amber-500/10 border-amber-500/30';
   } else if (evaluation.riskBand === 'PARTIAL_VISIBILITY') {
     badgeColor = 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30';
   }
@@ -94,7 +94,7 @@ export const SelfAssessmentWidget: React.FC<SelfAssessmentWidgetProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">
+            <span className="text-xs font-mono font-bold text-amber-400 uppercase tracking-widest">
               SELF-ASSESSMENT · ZERO OBLIGATION
             </span>
             <span className="text-slate-600">·</span>
@@ -130,9 +130,9 @@ export const SelfAssessmentWidget: React.FC<SelfAssessmentWidgetProps> = ({
             data-testid="toggle-self-assessment-drawer"
             aria-expanded={isExpanded}
             onClick={() => setIsExpanded((prev) => !prev)}
-            className="px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-mono font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer transition"
+            className="px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-mono font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer transition"
           >
-            <ClipboardCheck className="w-3.5 h-3.5 text-emerald-400" />
+            <ClipboardCheck className="w-3.5 h-3.5 text-amber-400" />
             <span>
               {isExpanded
                 ? 'Collapse 5-Question Visibility Check'
@@ -147,7 +147,7 @@ export const SelfAssessmentWidget: React.FC<SelfAssessmentWidgetProps> = ({
           {/* Progress Bar */}
           <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
             <div
-              className="bg-emerald-500 h-full transition-all duration-300 ease-out"
+              className="bg-amber-500 h-full transition-all duration-300 ease-out"
               style={{
                 width: `${Math.round(
                   ((isCompleted ? totalQuestions : currentStep) / totalQuestions) * 100
@@ -160,7 +160,7 @@ export const SelfAssessmentWidget: React.FC<SelfAssessmentWidgetProps> = ({
       {!isCompleted && currentQ && (
         <div className="space-y-5">
           <div className="space-y-2">
-            <span className="text-xs font-mono text-emerald-400 font-bold uppercase">
+            <span className="text-xs font-mono text-amber-400 font-bold uppercase">
               Question 0{currentQ.id}:
             </span>
             <h4 className="text-base sm:text-lg font-bold text-white leading-snug">
@@ -177,7 +177,7 @@ export const SelfAssessmentWidget: React.FC<SelfAssessmentWidgetProps> = ({
                 key={opt.value}
                 onClick={() => handleSelectOption(currentQ.id, opt.value)}
                 data-testid={`self-assessment-option-${opt.value}`}
-                className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-emerald-500/50 hover:bg-slate-850 text-slate-200 hover:text-white text-xs font-mono font-bold transition flex flex-col items-center justify-center gap-1 cursor-pointer text-center group"
+                className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-500/50 hover:bg-slate-850 text-slate-200 hover:text-white text-xs font-mono font-bold transition flex flex-col items-center justify-center gap-1 cursor-pointer text-center group"
               >
                 <span>{opt.label}</span>
               </button>
@@ -200,7 +200,7 @@ export const SelfAssessmentWidget: React.FC<SelfAssessmentWidgetProps> = ({
               </span>
               <span
                 data-testid="self-assessment-score-display"
-                className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-xs font-mono font-bold text-emerald-300"
+                className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-xs font-mono font-bold text-amber-300"
               >
                 Readiness Score: {evaluation.readinessScore} / 100
               </span>
@@ -223,8 +223,8 @@ export const SelfAssessmentWidget: React.FC<SelfAssessmentWidgetProps> = ({
                 </ul>
               </div>
             ) : (
-              <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-200 flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs text-amber-200 flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
                 <span>All 5 baseline SKU ageing and cross-department controls reported active.</span>
               </div>
             )}
@@ -240,7 +240,7 @@ export const SelfAssessmentWidget: React.FC<SelfAssessmentWidgetProps> = ({
               type="button"
               data-testid="request-audit-with-diagnostic-btn"
               onClick={() => onRequestAudit(evaluation)}
-              className="px-4 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition shadow"
+              className="px-4 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition shadow"
             >
               <ClipboardCheck className="w-3.5 h-3.5" />
               <span>Request a Pilot Audit With This Diagnostic</span>
@@ -251,7 +251,7 @@ export const SelfAssessmentWidget: React.FC<SelfAssessmentWidgetProps> = ({
               onClick={onViewSampleReport}
               className="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition border border-slate-700"
             >
-              <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-400" />
+              <FileSpreadsheet className="w-3.5 h-3.5 text-amber-400" />
               <span>View an Illustrative Audit</span>
             </button>
           </div>

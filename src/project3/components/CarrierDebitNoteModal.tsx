@@ -106,7 +106,7 @@ This amount (${formatINR(totalDeductionRupees)}) is withheld from your upcoming 
           <div className="flex items-center gap-2">
             <button
               onClick={handleCopyWhatsApp}
-              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold font-mono flex items-center gap-1.5 cursor-pointer shadow-sm transition"
+              className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold font-mono flex items-center gap-1.5 cursor-pointer shadow-sm transition"
             >
               {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? 'Claim Copied!' : 'Copy WhatsApp Claim'}</span>
@@ -184,7 +184,7 @@ This amount (${formatINR(totalDeductionRupees)}) is withheld from your upcoming 
                     <td className="py-2 px-2.5 font-sans font-medium text-slate-900">{t.lane}</td>
                     <td className="py-2 px-2.5 text-right">{t.weightKg.toLocaleString()}</td>
                     <td className="py-2 px-2.5 text-right">{formatINR(t.bill)}</td>
-                    <td className="py-2 px-2.5 text-right text-emerald-700 font-semibold">
+                    <td className="py-2 px-2.5 text-right text-amber-700 font-semibold">
                       {formatINR(Math.round(t.bestRate * (t.weightKg / 1000)))}
                     </td>
                     <td className="py-2 px-2.5 text-right text-amber-700 font-bold">{formatINR(t.rateLeak)}</td>

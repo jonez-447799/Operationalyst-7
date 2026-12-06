@@ -61,7 +61,6 @@ interface FounderLeadInboxProps {
   onOpenUploadPortal?: (leadId: string, uploadToken?: string) => void;
 }
 
-const DEFAULT_DEMO_KEY = 'operationalyst-local-dev-key';
 const SESSION_STORAGE_ADMIN_KEY = 'operationalyst_founder_admin_key_v1';
 
 const STATUS_LABELS: Record<PilotLeadStatus, string> = {
@@ -76,7 +75,7 @@ const STATUS_BADGE_STYLES: Record<PilotLeadStatus, string> = {
   NEW: 'bg-sky-500/15 text-sky-300 border-sky-500/40',
   SUITABILITY_REVIEW: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
   NDA_SENT: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/40',
-  APPROVED_FOR_UPLOAD: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
+  APPROVED_FOR_UPLOAD: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
   CLOSED: 'bg-slate-800 text-slate-300 border-slate-700',
 };
 
@@ -112,9 +111,9 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
 }) => {
   const [adminKey, setAdminKey] = useState<string>(() => {
     try {
-      return sessionStorage.getItem(SESSION_STORAGE_ADMIN_KEY) || DEFAULT_DEMO_KEY;
+      return sessionStorage.getItem(SESSION_STORAGE_ADMIN_KEY) || '';
     } catch {
-      return DEFAULT_DEMO_KEY;
+      return '';
     }
   });
 
@@ -698,8 +697,8 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
             </button>
 
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
-                <Inbox className="w-4 h-4 text-emerald-400" />
+              <div className="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center">
+                <Inbox className="w-4 h-4 text-amber-400" />
               </div>
               <div>
                 <h1 className="text-base sm:text-lg font-bold text-white leading-tight">
@@ -731,9 +730,9 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
             <button
               type="button"
               onClick={() => downloadPilotDataKitXlsx()}
-              className="px-3 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-amber-500/40 text-amber-300 text-xs font-mono font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
-              <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-400" />
+              <FileSpreadsheet className="w-3.5 h-3.5 text-amber-400" />
               <span>Download 5-Column Data Guide (.XLSX)</span>
             </button>
             <button
@@ -757,7 +756,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                 <button
                   onClick={handleExportCsv}
                   disabled={leads.length === 0}
-                  className="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Export Leads (.CSV)</span>
@@ -783,7 +782,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                 htmlFor="founder-admin-key-input"
                 className="text-xs font-mono font-bold text-slate-300 flex items-center gap-1.5"
               >
-                <KeyRound className="w-3.5 h-3.5 text-emerald-400" />
+                <KeyRound className="w-3.5 h-3.5 text-amber-400" />
                 <span>Admin Access Key (`x-admin-key` Header)</span>
               </label>
               <input
@@ -792,13 +791,13 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                 value={adminKey}
                 onChange={(e) => setAdminKey(e.target.value)}
                 placeholder="Enter ADMIN_ACCESS_KEY..."
-                className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white font-mono text-xs focus:outline-none focus:border-emerald-500"
+                className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white font-mono text-xs focus:outline-none focus:border-amber-500"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer"
             >
               {loading ? 'Verifying...' : 'Authenticate & Load Leads'}
             </button>
@@ -808,11 +807,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
             <div className="p-3 rounded-lg bg-amber-950/40 border border-amber-500/30 flex items-start gap-2.5 text-xs text-amber-200">
               <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
               <div>
-                <strong className="text-amber-300">Local Demonstration Key Active:</strong> Using default key{' '}
-                <code className="px-1.5 py-0.5 rounded bg-slate-950 text-amber-300 font-mono">
-                  operationalyst-local-dev-key
-                </code>
-                . Set <code className="font-mono">ADMIN_ACCESS_KEY</code> in production environment variables before live deployment.
+                <strong className="text-amber-300">Server Key Required:</strong> Fail-closed authentication is active. Set <code className="font-mono">ADMIN_ACCESS_KEY</code> on the server before accessing founder endpoints.
               </div>
             </div>
           )}
@@ -832,12 +827,12 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
             {/* Phase 8: Pre-Publish Production Readiness Scorecard & 14-Day Retention Sweep */}
             <section
               data-testid="founder-readiness-scorecard"
-              className="bg-slate-900 border border-emerald-500/30 rounded-xl p-4 sm:p-5 space-y-3"
+              className="bg-slate-900 border border-amber-500/30 rounded-xl p-4 sm:p-5 space-y-3"
             >
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold uppercase text-[11px]">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold uppercase text-[11px]">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>
                         {readinessScorecard?.readyForPublish !== false
@@ -875,7 +870,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
               {purgeNotice && (
                 <div
                   data-testid="founder-purge-notice"
-                  className="p-3 rounded-lg bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 font-mono text-xs"
+                  className="p-3 rounded-lg bg-amber-950/60 border border-amber-500/40 text-amber-200 font-mono text-xs"
                 >
                   {purgeNotice}
                 </div>
@@ -928,10 +923,10 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                       </div>
                       <div className="text-xl font-black text-white">{stg.count}</div>
                       {idx === 0 ? (
-                        <div className="text-[10px] text-emerald-400">100% Top-of-Funnel</div>
+                        <div className="text-[10px] text-amber-400">100% Top-of-Funnel</div>
                       ) : (
                         <div className="text-[10px] flex items-center justify-between gap-1">
-                          <span className="text-emerald-300">Keep: {stg.retentionFromPreviousPct}%</span>
+                          <span className="text-amber-300">Keep: {stg.retentionFromPreviousPct}%</span>
                           <span className="text-rose-400">Drop: {stg.dropOffFromPreviousPct}%</span>
                         </div>
                       )}
@@ -963,16 +958,16 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                     <span className="text-slate-400 block">Modal-to-Submission %</span>
                     <span
                       data-testid="funnel-rate-modal-conversion"
-                      className="text-sm font-bold text-emerald-300"
+                      className="text-sm font-bold text-amber-300"
                     >
                       {funnelReport.rates.modalToSubmissionConversionPct}%
                     </span>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-slate-950 border border-emerald-500/30">
+                  <div className="p-2.5 rounded-lg bg-slate-950 border border-amber-500/30">
                     <span className="text-slate-400 block">Visitor-to-Lead Conversion %</span>
                     <span
                       data-testid="funnel-rate-overall-conversion"
-                      className="text-sm font-bold text-emerald-400"
+                      className="text-sm font-bold text-amber-400"
                     >
                       {funnelReport.rates.overallVisitorToLeadConversionPct}%
                     </span>
@@ -1086,7 +1081,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                     </div>
                   </div>
 
-                  <div className="text-[11px] text-emerald-300 font-sans">
+                  <div className="text-[11px] text-amber-300 font-sans">
                     <strong>Diagnostic Insight:</strong>{' '}
                     {funnelReport.fieldHesitationBreakdown?.diagnosticRecommendation}
                   </div>
@@ -1144,10 +1139,10 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
               </div>
 
               <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 col-span-2 sm:col-span-1">
-                <div className="text-xs text-emerald-300 font-mono">Approved for Upload</div>
+                <div className="text-xs text-amber-300 font-mono">Approved for Upload</div>
                 <div
                   data-testid="kpi-approved-leads"
-                  className="text-2xl font-mono font-bold text-emerald-300 mt-1"
+                  className="text-2xl font-mono font-bold text-amber-300 mt-1"
                 >
                   {approvedUploadCount}
                 </div>
@@ -1156,10 +1151,10 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
             </section>
 
             {/* Server-Backed Pilot Audit Workspace Publisher */}
-            <section className="bg-slate-900 border border-emerald-500/30 rounded-xl p-5 space-y-4">
+            <section className="bg-slate-900 border border-amber-500/30 rounded-xl p-5 space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 pb-3">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-emerald-400 uppercase">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-amber-400 uppercase">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Step 3: Server-Backed Pilot Audit Snapshot Publisher</span>
                   </div>
@@ -1177,7 +1172,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                   <div className="space-y-1">
                     <label
                       htmlFor="snapshot-plant-select"
-                      className="font-mono font-bold text-emerald-300 block"
+                      className="font-mono font-bold text-amber-300 block"
                     >
                       Source Plant Workspace *
                     </label>
@@ -1186,7 +1181,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                       data-testid="snapshot-plant-select"
                       value={selectedPlantIdForSnapshot}
                       onChange={(e) => handleSelectPlantForSnapshot(e.target.value as PlantId)}
-                      className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-emerald-500/40 text-white font-mono text-xs"
+                      className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-amber-500/40 text-white font-mono text-xs"
                     >
                       <option value="ambattur">Ambattur (20 SKUs · Castings &amp; Valves)</option>
                       <option value="sriperumbudur">
@@ -1278,7 +1273,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                   <span className="text-[11px] font-mono text-slate-400">
                     Prepared By: <strong className="text-white">C. Jones Snowin</strong> · Source:{' '}
-                    <strong className="text-emerald-300 uppercase">
+                    <strong className="text-amber-300 uppercase">
                       {selectedPlantIdForSnapshot}
                     </strong>{' '}
                     P1–P4 Multi-Module Dataset
@@ -1287,7 +1282,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                     type="submit"
                     disabled={publishingSnapshot}
                     data-testid="publish-pilot-snapshot-btn"
-                    className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                    className="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     <Share2 className="w-3.5 h-3.5" />
                     <span>
@@ -1302,10 +1297,10 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
               {publishedSnapshot && (
                 <div
                   data-testid="published-snapshot-banner"
-                  className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/40 space-y-2.5 text-xs"
+                  className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/40 space-y-2.5 text-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="font-bold text-emerald-300 flex items-center gap-1.5">
+                    <div className="font-bold text-amber-300 flex items-center gap-1.5">
                       <CheckCircle2 className="w-4 h-4" />
                       <span>
                         Server Pilot Snapshot Created: {publishedSnapshot.workspaceId} (
@@ -1326,7 +1321,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                         publishedSnapshot.workspaceId,
                         publishedSnapshot.shareToken
                       )}
-                      className="flex-1 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-emerald-300 font-mono text-[11px]"
+                      className="flex-1 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-amber-300 font-mono text-[11px]"
                     />
                     <button
                       type="button"
@@ -1336,7 +1331,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                           publishedSnapshot.shareToken
                         )
                       }
-                      className="px-3 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-emerald-500/40 text-emerald-300 font-mono font-bold text-[11px] inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-amber-500/40 text-amber-300 font-mono font-bold text-[11px] inline-flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <Copy className="w-3.5 h-3.5" />
                       <span>
@@ -1358,7 +1353,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                           );
                         }
                       }}
-                      className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px] inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px] inline-flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <span>Open Walkthrough View</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -1381,7 +1376,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
-                            <div className="font-mono font-bold text-emerald-300 truncate">
+                            <div className="font-mono font-bold text-amber-300 truncate">
                               {ws.workspaceId} · {ws.companyName}
                             </div>
                             <div className="text-[11px] text-slate-400 truncate">
@@ -1393,7 +1388,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                             className={`px-2 py-0.5 rounded border font-mono text-[10px] font-bold shrink-0 ${
                               ws.retentionStatus === 'PURGED'
                                 ? 'bg-rose-500/20 border-rose-500/40 text-rose-200'
-                                : 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
+                                : 'bg-amber-500/15 border-amber-500/30 text-amber-300'
                             }`}
                           >
                             {ws.retentionStatus === 'PURGED'
@@ -1442,7 +1437,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                                 onOpenWalkthrough(ws.workspaceId, ws.shareToken);
                               }
                             }}
-                            className="px-2.5 py-1 rounded bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-mono font-bold text-[11px] cursor-pointer"
+                            className="px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-mono font-bold text-[11px] cursor-pointer"
                           >
                             Open
                           </a>
@@ -1469,9 +1464,9 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                     Publish Anonymized Outcome to Verified Proof Registry
                   </h2>
                   <p className="text-xs text-slate-300">
-                    Pulls <code className="font-mono text-emerald-300">verifiedFindings</code>,{' '}
-                    <code className="font-mono text-emerald-300">datasetScope</code>,{' '}
-                    <code className="font-mono text-emerald-300">documentedLimitations</code>, and the 16-char SHA-256 digest directly from the selected server <code className="font-mono">AUDIT-...</code> snapshot so zero numbers can be fabricated.
+                    Pulls <code className="font-mono text-amber-300">verifiedFindings</code>,{' '}
+                    <code className="font-mono text-amber-300">datasetScope</code>,{' '}
+                    <code className="font-mono text-amber-300">documentedLimitations</code>, and the 16-char SHA-256 digest directly from the selected server <code className="font-mono">AUDIT-...</code> snapshot so zero numbers can be fabricated.
                   </p>
                 </div>
               </div>
@@ -1646,7 +1641,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                       data-testid="proof-signoff-checkbox"
                       checked={proofClientSignOff}
                       onChange={(e) => setProofClientSignOff(e.target.checked)}
-                      className="rounded border-slate-700 bg-slate-950 text-emerald-500"
+                      className="rounded border-slate-700 bg-slate-950 text-amber-500"
                     />
                     <span>
                       I confirm written client sign-off has been obtained to publish this anonymized 8-field outcome (`clientSignOffConfirmed: true`).
@@ -1681,7 +1676,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                 {proofPublishSuccess && (
                   <div
                     data-testid="proof-publish-success"
-                    className="p-3 rounded-lg bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 font-mono"
+                    className="p-3 rounded-lg bg-amber-950/60 border border-amber-500/40 text-amber-200 font-mono"
                   >
                     {proofPublishSuccess}
                   </div>
@@ -1701,7 +1696,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                         className="p-3 rounded-lg bg-slate-950 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs"
                       >
                         <div className="space-y-0.5">
-                          <div className="font-mono font-bold text-emerald-300">
+                          <div className="font-mono font-bold text-amber-300">
                             {vp.proofId} · Bound to {vp.linkedWorkspaceId}{' '}
                             {vp.datasetSha256Prefix ? `(SHA-256: ${vp.datasetSha256Prefix}...)` : ''}
                           </div>
@@ -1813,7 +1808,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                           >
                             {/* Reference & Date */}
                             <td className="py-4 px-4 space-y-1.5 font-mono">
-                              <div className="font-bold text-emerald-300">{lead.leadId}</div>
+                              <div className="font-bold text-amber-300">{lead.leadId}</div>
                               <div className="text-[11px] text-slate-400 flex items-center gap-1">
                                 <Clock className="w-3 h-3 shrink-0" />
                                 <span>{new Date(lead.createdAt).toLocaleString()}</span>
@@ -1837,7 +1832,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                                   data-testid={`lead-linked-snapshot-${lead.leadId}`}
                                   className="pt-1 space-y-1"
                                 >
-                                  <div className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold">
+                                  <div className="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[10px] font-bold">
                                     Linked: {lead.linkedWorkspaceId}
                                     {lead.linkedPlantId ? ` (${lead.linkedPlantId})` : ''}
                                   </div>
@@ -1846,7 +1841,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                                       <a
                                         href={lead.linkedWalkthroughUrl}
                                         data-testid={`lead-open-walkthrough-${lead.leadId}`}
-                                        className="px-2 py-1 rounded bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[10px] inline-flex items-center justify-center gap-1 cursor-pointer"
+                                        className="px-2 py-1 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[10px] inline-flex items-center justify-center gap-1 cursor-pointer"
                                       >
                                         <span>Open 4-Pillar Walkthrough</span>
                                         <ExternalLink className="w-2.5 h-2.5" />
@@ -1866,7 +1861,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                                             }, 2500);
                                           } catch {}
                                         }}
-                                        className="px-2 py-1 rounded bg-slate-950 hover:bg-slate-800 border border-emerald-500/40 text-emerald-300 font-bold text-[10px] inline-flex items-center justify-center gap-1 cursor-pointer"
+                                        className="px-2 py-1 rounded bg-slate-950 hover:bg-slate-800 border border-amber-500/40 text-amber-300 font-bold text-[10px] inline-flex items-center justify-center gap-1 cursor-pointer"
                                       >
                                         <Copy className="w-2.5 h-2.5" />
                                         <span>
@@ -1946,7 +1941,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                                 <span>{lead.companyName}</span>
                               </div>
                               <div className="text-slate-300 flex items-center gap-1.5">
-                                <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                                <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                                 <span>{lead.plantLocation}</span>
                               </div>
                             </td>
@@ -1970,7 +1965,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                                     href={`tel:${cleanPhone}`}
                                     className="text-slate-300 hover:text-white flex items-center gap-1"
                                   >
-                                    <Phone className="w-3 h-3 text-emerald-400 shrink-0" />
+                                    <Phone className="w-3 h-3 text-amber-400 shrink-0" />
                                     <span>{lead.phoneOrWhatsapp}</span>
                                   </a>
                                   {cleanPhone.length >= 7 && (
@@ -1978,7 +1973,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                                       href={`https://wa.me/${cleanPhone.replace(/^\+/, '')}`}
                                       target="_blank"
                                       rel="noreferrer"
-                                      className="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px]"
+                                      className="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px]"
                                     >
                                       WhatsApp
                                     </a>
@@ -1989,7 +1984,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => handleCopyStep2Reply(lead)}
-                                  className="px-2.5 py-1 rounded bg-slate-950 hover:bg-slate-800 border border-slate-700 text-emerald-300 font-mono text-[10px] inline-flex items-center gap-1 cursor-pointer"
+                                  className="px-2.5 py-1 rounded bg-slate-950 hover:bg-slate-800 border border-slate-700 text-amber-300 font-mono text-[10px] inline-flex items-center gap-1 cursor-pointer"
                                 >
                                   <Copy className="w-3 h-3" />
                                   <span>
@@ -2006,7 +2001,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                                       prev === lead.leadId ? null : lead.leadId
                                     )
                                   }
-                                  className="px-2.5 py-1 rounded bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-mono font-bold text-[10px] inline-flex items-center gap-1 cursor-pointer"
+                                  className="px-2.5 py-1 rounded bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-mono font-bold text-[10px] inline-flex items-center gap-1 cursor-pointer"
                                 >
                                   <Sparkles className="w-3 h-3" />
                                   <span>
@@ -2030,9 +2025,9 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                                   return (
                                     <div
                                       data-testid={`founder-followup-scripts-drawer-${lead.leadId}`}
-                                      className="mt-2 p-3 rounded-xl bg-slate-950 border border-emerald-500/40 space-y-2.5 text-[11px]"
+                                      className="mt-2 p-3 rounded-xl bg-slate-950 border border-amber-500/40 space-y-2.5 text-[11px]"
                                     >
-                                      <div className="font-mono font-bold text-emerald-300 uppercase text-[10px]">
+                                      <div className="font-mono font-bold text-amber-300 uppercase text-[10px]">
                                         1-Click Pre-Filled Follow-Up Scripts ({lead.fullName} ·{' '}
                                         {lead.companyName} · {lead.erpSystem || 'Tally / SAP / Excel'})
                                       </div>
@@ -2046,7 +2041,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                                               scripts.whatsapp15MinScript
                                             )
                                           }
-                                          className="px-2.5 py-1 rounded bg-emerald-500 text-slate-950 font-bold text-[10px] inline-flex items-center gap-1 cursor-pointer"
+                                          className="px-2.5 py-1 rounded bg-amber-500 text-slate-950 font-bold text-[10px] inline-flex items-center gap-1 cursor-pointer"
                                         >
                                           <Copy className="w-2.5 h-2.5" />
                                           <span>
@@ -2158,7 +2153,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                                       },
                                     }))
                                   }
-                                  className="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono text-xs focus:outline-none focus:border-emerald-500"
+                                  className="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono text-xs focus:outline-none focus:border-amber-500"
                                 >
                                   {ALLOWED_PILOT_LEAD_STATUSES.map((st) => (
                                     <option key={st} value={st}>
@@ -2189,7 +2184,7 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                                     }))
                                   }
                                   placeholder="Add suitability notes, NDA date, or follow-up action..."
-                                  className="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-emerald-500 resize-none"
+                                  className="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-amber-500 resize-none"
                                 />
                               </div>
 
@@ -2198,14 +2193,14 @@ export const FounderLeadInbox: React.FC<FounderLeadInboxProps> = ({
                                   type="button"
                                   onClick={() => handleSaveLead(lead.leadId)}
                                   disabled={isSaving}
-                                  className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                                  className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                                 >
                                   <Save className="w-3.5 h-3.5" />
                                   <span>{isSaving ? 'Saving...' : 'Save Changes'}</span>
                                 </button>
 
                                 {isSaved && (
-                                  <span className="text-[11px] font-mono text-emerald-400 flex items-center gap-1">
+                                  <span className="text-[11px] font-mono text-amber-400 flex items-center gap-1">
                                     <CheckCircle2 className="w-3.5 h-3.5" />
                                     <span>Saved</span>
                                   </span>

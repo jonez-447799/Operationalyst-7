@@ -695,7 +695,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
         {/* Modal Header */}
         <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/90">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
               <FileSpreadsheet className="w-5 h-5" />
             </div>
             <div>
@@ -735,7 +735,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
                   onClick={handleCopyCSV}
                   className="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 rounded-md font-mono text-[11px] flex items-center gap-1.5 transition cursor-pointer"
                 >
-                  {copiedCsv ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-slate-400" />}
+                  {copiedCsv ? <Check className="w-3.5 h-3.5 text-amber-400" /> : <Copy className="w-3.5 h-3.5 text-slate-400" />}
                   <span>{copiedCsv ? 'Copied CSV!' : 'Copy Raw CSV'}</span>
                 </button>
                 <button
@@ -789,13 +789,13 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
               <button
                 type="button"
                 onClick={() => handleLoadSampleDataset(SAMPLE_ZERO_DEFECT_DATASET)}
-                className="p-3 bg-slate-900 hover:bg-slate-850 hover:border-emerald-500/50 border border-slate-800 rounded-xl text-left transition cursor-pointer group"
+                className="p-3 bg-slate-900 hover:bg-slate-850 hover:border-amber-500/50 border border-slate-800 rounded-xl text-left transition cursor-pointer group"
               >
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-xs font-bold text-emerald-300 group-hover:text-emerald-200">
+                  <span className="text-xs font-bold text-amber-300 group-hover:text-amber-200">
                     3. 100% Zero-Defect Benchmark
                   </span>
-                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">
+                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400">
                     6 Dispatches
                   </span>
                 </div>
@@ -808,7 +808,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
 
           {/* Top Actions: Template Download & Drag-drop */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="md:col-span-2 border-2 border-dashed border-slate-700 hover:border-emerald-500/60 rounded-xl p-5 text-center bg-slate-950/60 transition group relative cursor-pointer">
+            <div className="md:col-span-2 border-2 border-dashed border-slate-700 hover:border-amber-500/60 rounded-xl p-5 text-center bg-slate-950/60 transition group relative cursor-pointer">
               <input
                 type="file"
                 accept=".xlsx,.xls,.csv"
@@ -816,7 +816,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
                 className="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10"
               />
               <div className="flex flex-col items-center justify-center space-y-2 pointer-events-none">
-                <div className="w-10 h-10 rounded-full bg-slate-800 group-hover:bg-emerald-500/20 text-slate-300 group-hover:text-emerald-400 flex items-center justify-center transition">
+                <div className="w-10 h-10 rounded-full bg-slate-800 group-hover:bg-amber-500/20 text-slate-300 group-hover:text-amber-400 flex items-center justify-center transition">
                   <Upload className="w-5 h-5" />
                 </div>
                 <div className="text-sm font-semibold text-white">
@@ -1000,7 +1000,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
                 <span className="text-slate-300 font-bold">
                   Parsed Data Preview ({previewRows.length} dispatch rows detected):
                 </span>
-                <span className="text-emerald-400 font-semibold flex items-center gap-1">
+                <span className="text-amber-400 font-semibold flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   {validRows.length} of {previewRows.length} lines verified
                 </span>
@@ -1030,7 +1030,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
                           <div className="text-[10px] text-slate-500">{r.part}</div>
                         </td>
                         <td className="py-2 px-3">
-                          <span className={r.shippedQty >= r.orderedQty ? 'text-emerald-400' : 'text-amber-400'}>
+                          <span className={r.shippedQty >= r.orderedQty ? 'text-amber-400' : 'text-amber-400'}>
                             {r.shippedQty}
                           </span>
                           <span className="text-slate-500"> / {r.orderedQty}</span>
@@ -1040,7 +1040,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
                         <td className="py-2 px-3 text-slate-300 font-semibold">{r.vehicle}</td>
                         <td className="py-2 px-3">
                           {r.isValid ? (
-                            <span className="text-emerald-400 text-[11px] font-bold">✓ Valid</span>
+                            <span className="text-amber-400 text-[11px] font-bold">✓ Valid</span>
                           ) : (
                             <span className="text-rose-400 text-[11px] font-bold">⚠️ Quarantined</span>
                           )}
@@ -1074,7 +1074,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
               type="button"
               onClick={handleConfirmImport}
               disabled={validRows.length === 0 || invalidRows.length > 0 || isProcessing}
-              className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-lg text-xs font-bold transition flex items-center gap-2 cursor-pointer shadow-md"
+              className="px-5 py-2.5 bg-amber-600 hover:bg-amber-500 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-lg text-xs font-bold transition flex items-center gap-2 cursor-pointer shadow-md"
             >
               <Check className="w-4 h-4" />
               <span>

@@ -142,7 +142,7 @@ export const TrialDataLoaderModal: React.FC<TrialDataLoaderModalProps> = ({
                       {dataset.skuCount} SKUs Tracked
                     </span>
                     {isCurrentActive && (
-                      <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                      <span className="text-[11px] font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1">
                         <Check className="w-3.5 h-3.5" />
                         Currently Active
                       </span>
@@ -208,11 +208,11 @@ export const TrialDataLoaderModal: React.FC<TrialDataLoaderModalProps> = ({
               </div>
 
               <div className="p-3 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700">
-                <div className="text-[10px] font-bold text-emerald-500 uppercase">Moving Cash</div>
-                <div className="text-base font-black font-mono mt-0.5 text-emerald-600 dark:text-emerald-400">
+                <div className="text-[10px] font-bold text-amber-500 uppercase">Moving Cash</div>
+                <div className="text-base font-black font-mono mt-0.5 text-amber-600 dark:text-amber-400">
                   {formatCurrency(summary.movingCash, currency)}
                 </div>
-                <div className="text-[10px] text-emerald-500 font-mono">
+                <div className="text-[10px] text-amber-500 font-mono">
                   {summary.movingCashPercent}% ({summary.movingItemCount} SKUs)
                 </div>
               </div>
@@ -258,7 +258,7 @@ export const TrialDataLoaderModal: React.FC<TrialDataLoaderModalProps> = ({
                           <td className="p-2 text-right">{item.qtyOnHand}</td>
                           <td className="p-2 text-right">₹{item.costRate.toLocaleString('en-IN')}</td>
                           <td className="p-2 text-right font-bold">{formatCurrency(item.qtyOnHand * item.costRate, currency)}</td>
-                          <td className="p-2 text-right text-emerald-500 font-bold">Moving</td>
+                          <td className="p-2 text-right text-amber-500 font-bold">Moving</td>
                         </tr>
                       ))
                     )}

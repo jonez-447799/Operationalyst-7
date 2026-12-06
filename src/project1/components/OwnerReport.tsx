@@ -154,9 +154,9 @@ _Generated via Project 1 Engine | Verified Tally Summary_`;
           {onOpenAuditDossier && (
             <button
               onClick={onOpenAuditDossier}
-              className="px-3 py-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 rounded-md transition-colors flex items-center gap-1.5"
+              className="px-3 py-1.5 text-xs font-bold text-amber-800 dark:text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 rounded-md transition-colors flex items-center gap-1.5"
             >
-              <Award className="w-3.5 h-3.5 text-emerald-500" />
+              <Award className="w-3.5 h-3.5 text-amber-500" />
               <span>Audit Dossier</span>
             </button>
           )}
@@ -181,7 +181,7 @@ _Generated via Project 1 Engine | Verified Tally Summary_`;
             href={`https://wa.me/?text=${encodeURIComponent(whatsappMessage)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3 py-1.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-md transition-colors flex items-center gap-1.5 shadow-sm"
+            className="px-3 py-1.5 text-xs font-semibold text-white bg-amber-600 hover:bg-amber-700 rounded-md transition-colors flex items-center gap-1.5 shadow-sm"
           >
             <Send className="w-3.5 h-3.5" />
             Send via WhatsApp
@@ -315,8 +315,8 @@ _Generated via Project 1 Engine | Verified Tally Summary_`;
               onClick={handleDrillSeptember}
               className={`px-3 py-1.5 text-xs font-semibold rounded transition-all flex items-center gap-1 ${
                 drillStep === 'sep'
-                  ? 'bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-400'
-                  : 'bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 hover:border-emerald-500'
+                  ? 'bg-amber-600 text-white shadow-sm ring-2 ring-amber-400'
+                  : 'bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 hover:border-amber-500'
               }`}
             >
               <span>1. Set to 01-Sep-2026</span>
@@ -348,7 +348,7 @@ _Generated via Project 1 Engine | Verified Tally Summary_`;
         {/* Live drill results feedback */}
         {drillExplanation && (
           <div className="mt-3 p-3 rounded bg-white dark:bg-neutral-900 border border-amber-200 dark:border-amber-900/60 text-xs text-neutral-700 dark:text-neutral-300 flex items-start gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
             <div className="flex-1">
               <span className="font-semibold text-neutral-900 dark:text-neutral-100">Live Drill Result: </span>
               {drillExplanation}
@@ -463,7 +463,7 @@ _Generated via Project 1 Engine | Verified Tally Summary_`;
             <div className="h-6 w-full rounded overflow-hidden flex shadow-inner bg-neutral-100 dark:bg-neutral-800">
               <div 
                 style={{ width: `${summary.ageingBreakdown.range0_30_pct}%` }} 
-                className="bg-emerald-500 h-full transition-all duration-300 relative group"
+                className="bg-amber-500 h-full transition-all duration-300 relative group"
                 title={`0-30 Days: ${formatCurrency(summary.ageingBreakdown.range0_30, currency)} (${summary.ageingBreakdown.range0_30_pct}%)`}
               />
               <div 
@@ -486,15 +486,15 @@ _Generated via Project 1 Engine | Verified Tally Summary_`;
 
           {/* Table Breakdown */}
           <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-3 rounded bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/40">
-              <div className="flex items-center gap-1.5 text-emerald-800 dark:text-emerald-400 text-xs font-semibold">
-                <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500" />
+            <div className="p-3 rounded bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40">
+              <div className="flex items-center gap-1.5 text-amber-800 dark:text-amber-400 text-xs font-semibold">
+                <span className="w-2.5 h-2.5 rounded-sm bg-amber-500" />
                 <span>0–30 Days</span>
               </div>
               <div className="mt-1 font-mono font-bold text-neutral-900 dark:text-neutral-100 text-sm tabular-nums">
                 {formatCurrency(summary.ageingBreakdown.range0_30, currency)}
               </div>
-              <div className="text-[11px] text-emerald-700 dark:text-emerald-400 font-mono mt-0.5">
+              <div className="text-[11px] text-amber-700 dark:text-amber-400 font-mono mt-0.5">
                 {summary.ageingBreakdown.range0_30_pct}% · Healthy
               </div>
             </div>
@@ -599,7 +599,7 @@ _Generated via Project 1 Engine | Verified Tally Summary_`;
               href={`https://wa.me/?text=${encodeURIComponent(whatsappMessage)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-2.5 py-1 text-xs font-semibold rounded bg-emerald-600 text-white hover:bg-emerald-700 transition-colors flex items-center gap-1"
+              className="px-2.5 py-1 text-xs font-semibold rounded bg-amber-600 text-white hover:bg-amber-700 transition-colors flex items-center gap-1"
             >
               <ExternalLink className="w-3 h-3" />
               <span>Open in WhatsApp Web</span>

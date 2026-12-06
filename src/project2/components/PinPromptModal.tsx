@@ -52,7 +52,7 @@ export const PinPromptModal: React.FC<PinPromptModalProps> = ({
         {/* Header */}
         <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/90">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center">
               <Lock className="w-4 h-4" />
             </div>
             <div>
@@ -84,7 +84,7 @@ export const PinPromptModal: React.FC<PinPromptModalProps> = ({
                 onChange={e => setPin(e.target.value)}
                 autoFocus
                 placeholder="••••"
-                className="w-36 text-center tracking-[0.5em] text-2xl font-mono bg-slate-950 border border-slate-700 rounded-xl py-2 text-white focus:outline-none focus:border-emerald-500 font-bold"
+                className="w-36 text-center tracking-[0.5em] text-2xl font-mono bg-slate-950 border border-slate-700 rounded-xl py-2 text-white focus:outline-none focus:border-amber-500 font-bold"
               />
             </div>
 
@@ -123,7 +123,7 @@ export const PinPromptModal: React.FC<PinPromptModalProps> = ({
               </button>
               <button
                 type="submit"
-                className="w-1/2 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs transition cursor-pointer flex items-center justify-center gap-1.5 shadow"
+                className="w-1/2 py-2 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-xl text-xs transition cursor-pointer flex items-center justify-center gap-1.5 shadow"
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Unlock View</span>

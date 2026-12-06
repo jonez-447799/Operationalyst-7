@@ -48,13 +48,13 @@ export const ROICalculatorModal: React.FC<ROICalculatorModalProps> = ({
         {/* Header */}
         <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/90">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center">
               <Calculator className="w-5 h-5" />
             </div>
             <div>
               <h2 className="text-base font-bold text-white flex items-center gap-2">
                 <span>CFO &amp; Owner Financial ROI Calculator</span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
                   {roiMultiplier}x Net ROI
                 </span>
               </h2>
@@ -90,7 +90,7 @@ export const ROICalculatorModal: React.FC<ROICalculatorModalProps> = ({
 
               <div className="bg-slate-900/90 border border-slate-800 p-3.5 rounded-xl text-right font-mono shrink-0">
                 <span className="text-[11px] text-slate-400 block">Software Payback Speed:</span>
-                <span className="text-xl font-black text-emerald-400 block mt-0.5">{paybackDays} Days</span>
+                <span className="text-xl font-black text-amber-400 block mt-0.5">{paybackDays} Days</span>
                 <span className="text-[10px] text-slate-500">Pays for itself in the first week</span>
               </div>
             </div>
@@ -146,18 +146,18 @@ export const ROICalculatorModal: React.FC<ROICalculatorModalProps> = ({
               </div>
 
               <div>
-                <label className="text-emerald-400 font-semibold block mb-1">Software Price / Month:</label>
-                <div className="flex items-center gap-1 bg-slate-900 border border-emerald-500/50 rounded-lg px-2.5 py-1.5 font-mono">
-                  <span className="text-emerald-400 font-bold">{currency}</span>
+                <label className="text-amber-400 font-semibold block mb-1">Software Price / Month:</label>
+                <div className="flex items-center gap-1 bg-slate-900 border border-amber-500/50 rounded-lg px-2.5 py-1.5 font-mono">
+                  <span className="text-amber-400 font-bold">{currency}</span>
                   <input
                     type="number"
                     step="500"
                     value={softwareSubscriptionCost}
                     onChange={e => setSoftwareSubscriptionCost(Number(e.target.value) || 0)}
-                    className="w-full bg-transparent text-emerald-300 font-bold focus:outline-none"
+                    className="w-full bg-transparent text-amber-300 font-bold focus:outline-none"
                   />
                 </div>
-                <span className="text-[10px] text-emerald-400/80 mt-0.5 block">Your monthly fee</span>
+                <span className="text-[10px] text-amber-400/80 mt-0.5 block">Your monthly fee</span>
               </div>
             </div>
           </div>
@@ -204,20 +204,20 @@ export const ROICalculatorModal: React.FC<ROICalculatorModalProps> = ({
           </div>
 
           {/* Software Investment vs Return Proposition */}
-          <div className="bg-emerald-950/30 border border-emerald-500/40 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-amber-950/30 border border-amber-500/40 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <span className="text-xs font-bold text-emerald-400 uppercase tracking-wide flex items-center gap-1.5">
+              <span className="text-xs font-bold text-amber-400 uppercase tracking-wide flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4" />
                 The Business Case for Purchasing This Software:
               </span>
               <p className="text-xs text-slate-300 leading-relaxed">
-                By lifting gate OTIF from <strong className="text-white">50% to 85%</strong> (eliminating 70% of gate failures), you save <strong className="text-emerald-400 font-mono font-bold">{currency}{projectedSavings.toLocaleString('en-IN')} every month</strong> against an investment of only <strong className="text-white font-mono">{currency}{softwareSubscriptionCost.toLocaleString('en-IN')}/mo</strong>.
+                By lifting gate OTIF from <strong className="text-white">50% to 85%</strong> (eliminating 70% of gate failures), you save <strong className="text-amber-400 font-mono font-bold">{currency}{projectedSavings.toLocaleString('en-IN')} every month</strong> against an investment of only <strong className="text-white font-mono">{currency}{softwareSubscriptionCost.toLocaleString('en-IN')}/mo</strong>.
               </p>
             </div>
 
-            <div className="bg-slate-900 border border-emerald-500/50 px-4 py-2.5 rounded-xl text-center shrink-0">
+            <div className="bg-slate-900 border border-amber-500/50 px-4 py-2.5 rounded-xl text-center shrink-0">
               <span className="text-[10px] text-slate-400 font-mono uppercase block">Net Annual Profit Gain:</span>
-              <span className="text-lg font-black text-emerald-400 font-mono">
+              <span className="text-lg font-black text-amber-400 font-mono">
                 {currency}{(netMonthlyGain * 12).toLocaleString('en-IN')}
               </span>
             </div>
@@ -231,7 +231,7 @@ export const ROICalculatorModal: React.FC<ROICalculatorModalProps> = ({
           </span>
           <button
             onClick={onClose}
-            className="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold transition cursor-pointer shadow-md"
+            className="px-5 py-2 bg-amber-600 hover:bg-amber-500 text-white rounded-lg text-xs font-bold transition cursor-pointer shadow-md"
           >
             Done
           </button>

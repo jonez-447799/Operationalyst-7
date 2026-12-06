@@ -115,7 +115,7 @@ export const SmartIngestionView: React.FC<SmartIngestionViewProps> = ({
       {/* Top Banner: Solving the Data Entry Trap */}
       <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
         <div className="max-w-3xl space-y-2">
-          <span className="text-xs font-mono font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded">
+          <span className="text-xs font-mono font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded">
             Solving Hardest Truth #2: The Data Entry Trap
           </span>
           <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
@@ -137,7 +137,7 @@ export const SmartIngestionView: React.FC<SmartIngestionViewProps> = ({
                 : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
             }`}
           >
-            <Smartphone className="w-3.5 h-3.5 text-emerald-400" />
+            <Smartphone className="w-3.5 h-3.5 text-amber-400" />
             <span>WhatsApp Lorry Receipt OCR Simulator</span>
           </button>
 
@@ -156,14 +156,14 @@ export const SmartIngestionView: React.FC<SmartIngestionViewProps> = ({
       </div>
 
       {importedSuccessMsg && (
-        <div className="bg-emerald-50 border border-emerald-300 text-emerald-900 px-4 py-3 rounded-lg text-xs flex items-center justify-between animate-in fade-in">
+        <div className="bg-amber-50 border border-amber-300 text-amber-900 px-4 py-3 rounded-lg text-xs flex items-center justify-between animate-in fade-in">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-amber-700 shrink-0" />
             <span className="font-semibold">{importedSuccessMsg}</span>
           </div>
           <button 
             onClick={onNavigateToTrips}
-            className="text-emerald-950 font-bold underline hover:text-emerald-800"
+            className="text-amber-950 font-bold underline hover:text-amber-800"
           >
             Open Trips Sheet &rarr;
           </button>
@@ -177,13 +177,13 @@ export const SmartIngestionView: React.FC<SmartIngestionViewProps> = ({
           <div className="lg:col-span-5 bg-slate-900 text-white rounded-xl p-6 border border-slate-800 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center font-bold text-xs text-white">
+                <div className="w-8 h-8 rounded-full bg-amber-600 flex items-center justify-center font-bold text-xs text-white">
                   WA
                 </div>
                 <div>
                   <h3 className="text-xs font-bold text-white">Ambattur Gate Audit Bot</h3>
-                  <span className="text-[10px] text-emerald-400 flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Online
+                  <span className="text-[10px] text-amber-400 flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Online
                   </span>
                 </div>
               </div>
@@ -206,16 +206,16 @@ export const SmartIngestionView: React.FC<SmartIngestionViewProps> = ({
                   onClick={() => handleSimulateOCR(doc)}
                   className={`p-3 rounded-lg border text-xs cursor-pointer transition-all ${
                     selectedTemplate?.id === doc.id
-                      ? 'bg-emerald-950/70 border-emerald-500 text-white shadow-xs'
+                      ? 'bg-amber-950/70 border-amber-500 text-white shadow-xs'
                       : 'bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-800'
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <strong className="font-semibold text-white flex items-center gap-1.5">
-                      <Camera className="w-3.5 h-3.5 text-emerald-400" />
+                      <Camera className="w-3.5 h-3.5 text-amber-400" />
                       {doc.name}
                     </strong>
-                    <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950 px-1.5 py-0.5 rounded border border-emerald-800">
+                    <span className="text-[10px] font-mono text-amber-400 bg-amber-950 px-1.5 py-0.5 rounded border border-amber-800">
                       Confidence {doc.confidence}
                     </span>
                   </div>
@@ -235,7 +235,7 @@ export const SmartIngestionView: React.FC<SmartIngestionViewProps> = ({
                   Extracted Bill & Gate Data
                 </h3>
                 {selectedTemplate && (
-                  <span className="text-xs font-mono text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded font-semibold border border-emerald-200">
+                  <span className="text-xs font-mono text-amber-800 bg-amber-50 px-2 py-0.5 rounded font-semibold border border-amber-200">
                     Ready for Ingestion
                   </span>
                 )}
@@ -289,7 +289,7 @@ export const SmartIngestionView: React.FC<SmartIngestionViewProps> = ({
                     onClick={handleCommitScannedTrip}
                     className="px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors flex items-center gap-1.5 shadow-xs"
                   >
-                    <Check className="w-4 h-4 text-emerald-400" />
+                    <Check className="w-4 h-4 text-amber-400" />
                     <span>Commit Bill to Audit Ledger</span>
                   </button>
                 </div>

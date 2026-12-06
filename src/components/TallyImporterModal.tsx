@@ -324,13 +324,13 @@ export const TallyImporterModal: React.FC<TallyImporterModalProps> = ({
         {/* Modal Header */}
         <div className="p-5 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between bg-neutral-50 dark:bg-neutral-950/60">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+            <div className="p-2.5 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
               <FileSpreadsheet className="w-5 h-5" />
             </div>
             <div>
               <h2 className="text-base font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
                 <span>Universal Tally ERP &amp; Excel Importer</span>
-                <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
+                <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
                   TallyPrime / ERP 9 / CSV
                 </span>
               </h2>
@@ -381,7 +381,7 @@ export const TallyImporterModal: React.FC<TallyImporterModalProps> = ({
             <button
               type="button"
               onClick={downloadSampleXml}
-              className="text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center gap-1.5 px-3 py-1.5 rounded border border-emerald-500/30 bg-emerald-500/5 transition-colors"
+              className="text-xs font-medium text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 flex items-center gap-1.5 px-3 py-1.5 rounded border border-amber-500/30 bg-amber-500/5 transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               Download Sample Tally XML
@@ -398,8 +398,8 @@ export const TallyImporterModal: React.FC<TallyImporterModalProps> = ({
               onClick={() => fileInputRef.current?.click()}
               className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all ${
                 dragActive
-                  ? 'border-emerald-500 bg-emerald-500/10'
-                  : 'border-neutral-300 dark:border-neutral-700 hover:border-emerald-500/60 bg-neutral-50/50 dark:bg-neutral-800/30'
+                  ? 'border-amber-500 bg-amber-500/10'
+                  : 'border-neutral-300 dark:border-neutral-700 hover:border-amber-500/60 bg-neutral-50/50 dark:bg-neutral-800/30'
               }`}
             >
               <input
@@ -410,7 +410,7 @@ export const TallyImporterModal: React.FC<TallyImporterModalProps> = ({
                 className="hidden"
               />
               <div className="flex flex-col items-center justify-center space-y-3">
-                <div className="w-12 h-12 rounded-full bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center">
                   <Upload className="w-6 h-6" />
                 </div>
                 <div>
@@ -422,7 +422,7 @@ export const TallyImporterModal: React.FC<TallyImporterModalProps> = ({
                   </p>
                 </div>
                 {fileName && (
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 text-xs font-mono font-medium">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 text-xs font-mono font-medium">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     Loaded: {fileName}
                   </div>
@@ -447,7 +447,7 @@ export const TallyImporterModal: React.FC<TallyImporterModalProps> = ({
                 }}
                 rows={6}
                 placeholder="Paste XML or lines like:&#10;SS flange 150NB, Finished Goods, 25, 1850, 2026-02-11&#10;Copper pipe 15mm, Raw Material, 60, 410, 2026-04-02"
-                className="w-full text-xs font-mono p-3 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full text-xs font-mono p-3 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
           )}
@@ -465,7 +465,7 @@ export const TallyImporterModal: React.FC<TallyImporterModalProps> = ({
             <div className="space-y-3 pt-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  <CheckCircle2 className="w-4 h-4 text-amber-600" />
                   <span className="text-xs font-bold text-neutral-900 dark:text-neutral-100">
                     Preview: {parsedPreview.length} Items Successfully Parsed
                   </span>
@@ -508,7 +508,7 @@ export const TallyImporterModal: React.FC<TallyImporterModalProps> = ({
         {/* Modal Footer */}
         <div className="p-4 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950/60 flex flex-wrap items-center justify-between gap-3">
           <div className="text-xs text-neutral-500 dark:text-neutral-400 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span className="w-2 h-2 rounded-full bg-amber-500"></span>
             As-of Audit Baseline: <strong className="text-neutral-800 dark:text-neutral-200">{rules.asOfDate}</strong>
           </div>
 
@@ -526,7 +526,7 @@ export const TallyImporterModal: React.FC<TallyImporterModalProps> = ({
               onClick={handleConfirmImport}
               className={`px-4 py-2 text-xs font-bold rounded-lg flex items-center gap-2 transition-all ${
                 parsedPreview.length > 0
-                  ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20'
+                  ? 'bg-amber-600 hover:bg-amber-500 text-white shadow-lg shadow-amber-600/20'
                   : 'bg-neutral-300 dark:bg-neutral-800 text-neutral-500 cursor-not-allowed'
               }`}
             >

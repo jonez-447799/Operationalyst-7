@@ -2,9 +2,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 import hashlib
 import json
+import re
 from typing import Any
 from zoneinfo import ZoneInfo
 
@@ -21,7 +22,119 @@ REQUIRED_COLUMNS = [
     "last_movement_date",
 ]
 
-DEFAULT_PROTECTED_SPARE_SKUS = frozenset({"SP-2210"})
+VENDOR_PII_COLUMNS = frozenset(
+    {
+        "vendor_name",
+        "supplier_name",
+        "party_gstin",
+        "vendor_phone",
+        "supplier_gstin",
+        "vendor_gstin",
+    }
+)
+
+CRITICAL_18_CNC_VMC_SPARES = frozenset(
+    {
+        "MRO-SIEM-PLC-840D",
+        "MRO-FANUC-SRV-09",
+        "MRO-INDUCT-SCR-12",
+        "MRO-NSK-7018-CTY",
+        "MRO-REX-PV7-HYD",
+        "MRO-MAZAK-SPN-01",
+        "MRO-HAAS-ENC-02",
+        "MRO-DMG-ATC-03",
+        "MRO-MITS-DRV-04",
+        "MRO-HEID-SCL-05",
+        "MRO-THK-BLS-06",
+        "MRO-BOSCH-PROP-07",
+        "MRO-FAG-7214-08",
+        "MRO-OMRON-SAF-10",
+        "MRO-ABB-VFD-11",
+        "MRO-SMC-PNEU-13",
+        "MRO-REN-PRB-14",
+        "MRO-SCHUNK-CHK-15",
+    }
+)
+
+DEFAULT_PROTECTED_SPARE_SKUS = frozenset({"SP-2210"}) | CRITICAL_18_CNC_VMC_SPARES
+
+WORKBOOK_8_TABS = (
+    "01_Exec_Health",
+    "02_Idle_180d_Hitlist",
+    "03_CARO_Bank_DP",
+    "04_AS2_NRV_Ageing",
+    "05_Freight_Audit",
+    "06_Spares_Guard",
+    "07_Reorder_Cap",
+    "08_Audit_Trail",
+)
+
+PUBLIC_SHOWCASE_BENCHMARK = {
+    "sku_count": 1420,
+    "book_stock_inr": Decimal("68500000.00"),
+    "net_cash_trap_inr": Decimal("11800000.00"),
+    "annual_burn_inr": Decimal("2596000.00"),
+    "dp_risk_inr": Decimal("8850000.00"),
+    "freight_leak_inr": Decimal("940000.00"),
+    "shielded_spares_inr": Decimal("2450000.00"),
+    "shielded_spares_count": 18,
+}
+
+INTERNAL_QA_BATCH_OP_2026_001 = {
+    "batch_id": "OP-2026-001",
+    "sku_count": 420,
+    "book_stock_inr": Decimal("98700000.00"),
+    "dead_stock_inr": Decimal("20300000.00"),
+    "annual_burn_inr": Decimal("4462000.00"),
+    "bin_shortage_inr": Decimal("2740000.00"),
+}
+
+_OWASP_LEADING_TRIGGER_RE = re.compile(r"^[\s\x00-\x1f]*[=+\-@\t\r|]+")
+_TRAILING_PAISE_SLASH_RE = re.compile(r"/-\s*$")
+_CURRENCY_RE = re.compile(r"(?:₹|\bINR\b|\bRS\.?\b)", re.IGNORECASE)
+
+
+def quantize_paise(val: Decimal) -> Decimal:
+    """Round a finite Decimal to exact 2-decimal paise using ROUND_HALF_UP."""
+    return val.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+def strip_owasp_formula_prefix(val: object) -> str:
+    """OP-13: Recursively strip dangerous OWASP CSV/Excel formula prefixes (=, +, -, @, \\t, \\r, |)."""
+    if val is None:
+        return ""
+    cleaned = str(val)
+    while True:
+        updated = _OWASP_LEADING_TRIGGER_RE.sub("", cleaned)
+        if updated == cleaned:
+            break
+        cleaned = updated
+    return cleaned.strip()
+
+
+def parse_indian_erp_date(val: object) -> date | None:
+    """Parse ISO YYYY-MM-DD and Indian ERP formats (DD/MM/YYYY, DD-MM-YYYY, DD/MM/YY, DD-MMM-YYYY)."""
+    if val is None:
+        return None
+    if isinstance(val, datetime):
+        return val.date()
+    if isinstance(val, date):
+        return val
+    raw = str(val).strip()
+    if not raw:
+        return None
+    date_part = raw.split("T")[0].split(" ")[0].strip()
+    for fmt in ("%Y-%m-%d", "%Y/%m/%d", "%d/%m/%Y", "%d-%m-%Y", "%d.%m.%Y", "%d/%m/%y", "%d-%m-%y"):
+        try:
+            return datetime.strptime(date_part, fmt).date()
+        except ValueError:
+            continue
+    for fmt in ("%d-%b-%Y", "%d/%b/%Y", "%d %b %Y", "%d-%b-%y"):
+        try:
+            return datetime.strptime(raw, fmt).date()
+        except ValueError:
+            continue
+    return None
 
 
 def parse_strict_decimal(val: object) -> Decimal:
@@ -37,8 +150,13 @@ def parse_strict_decimal(val: object) -> Decimal:
     if isinstance(val, int):
         return Decimal(val)
     if isinstance(val, str):
-        cleaned = val.strip().replace(",", "")
-        if not cleaned or cleaned.lower() in {"nan", "inf", "-inf", "null", "none"}:
+        cleaned = val.strip()
+        cleaned = _CURRENCY_RE.sub("", cleaned)
+        cleaned = _TRAILING_PAISE_SLASH_RE.sub("", cleaned)
+        cleaned = cleaned.replace(",", "").strip()
+        if cleaned.startswith("(") and cleaned.endswith(")"):
+            cleaned = "-" + cleaned[1:-1].strip()
+        if not cleaned or cleaned.lower() in {"nan", "inf", "-inf", "+inf", "null", "none", "tbd"}:
             raise ValueError(f"Invalid numeric string: {val!r}")
         try:
             dec = Decimal(cleaned)
@@ -67,6 +185,59 @@ def strip_vendor_identifier(vendor_name: str, client_salt: str = "") -> str:
     return "VND_" + hashlib.sha256(normalized).hexdigest()[:16].upper()
 
 
+def strip_vendor_columns_from_records(
+    records: list[dict[str, Any]], client_salt: str = ""
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Strip supplier PII columns from raw record dictionaries, replacing with SHA-256 hashes."""
+    stripped_cols: set[str] = set()
+    cleaned_records: list[dict[str, Any]] = []
+    for row in records:
+        next_row: dict[str, Any] = {}
+        vendor_tokens: list[str] = []
+        for k, v in row.items():
+            norm_k = str(k).strip().lower().replace(" ", "_")
+            if norm_k in VENDOR_PII_COLUMNS:
+                stripped_cols.add(str(k))
+                if v is not None and str(v).strip():
+                    vendor_tokens.append(f"{norm_k}={str(v).strip()}")
+            else:
+                next_row[k] = v
+        if vendor_tokens and "vendor_hash" not in next_row:
+            next_row["vendor_hash"] = strip_vendor_identifier("|".join(vendor_tokens), client_salt)
+        cleaned_records.append(next_row)
+    return cleaned_records, sorted(stripped_cols)
+
+
+def normalize_5_col_dataframe(df: pl.DataFrame) -> pl.DataFrame:
+    """Map canonical 5-column ERP headers (Part_ID, Part_Description, etc.) into engine column names."""
+    alias_map = {
+        "part_id": "sku_code",
+        "part_description": "item_name",
+        "closing_stock_qty": "qty_on_hand",
+        "unit_cost_inr": "unit_cost_inr",
+        "last_movement_date": "last_movement_date",
+        "sku": "sku_code",
+        "item_code": "sku_code",
+        "stock_item_code": "sku_code",
+        "particulars": "item_name",
+        "description": "item_name",
+        "closing_balance": "qty_on_hand",
+        "stock_qty": "qty_on_hand",
+        "std_rate": "unit_cost_inr",
+        "unit_cost": "unit_cost_inr",
+        "rate": "unit_cost_inr",
+        "last_voucher_date": "last_movement_date",
+    }
+    rename_dict: dict[str, str] = {}
+    existing_targets = set(df.columns)
+    for col in df.columns:
+        norm = col.strip().lower().replace(" ", "_")
+        target = alias_map.get(norm)
+        if target and target not in existing_targets and target not in rename_dict.values():
+            rename_dict[col] = target
+    return df.rename(rename_dict) if rename_dict else df
+
+
 class SanitizedErpRow(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid")
 
@@ -90,6 +261,21 @@ class SanitizerReport:
     rules_applied: tuple[str, ...]
 
 
+def _safe_parse_decimal_cell(val: object) -> str | None:
+    if val is None or isinstance(val, (bool, float)):
+        return None
+    try:
+        dec = parse_strict_decimal(val)
+        return str(dec)
+    except ValueError:
+        return None
+
+
+def _safe_parse_date_iso(val: object) -> str | None:
+    d = parse_indian_erp_date(val)
+    return d.isoformat() if d is not None else None
+
+
 def run_7_rule_erp_sanitizer(
     df: pl.DataFrame,
     audit_as_of: date,
@@ -106,32 +292,51 @@ def run_7_rule_erp_sanitizer(
         if df.schema[num_col] in (pl.Float32, pl.Float64):
             raise ValueError(f"Float column {num_col!r} rejected; ingest as Utf8/String or Decimal")
 
-    protected_upper = [s.strip().upper() for s in protected_spare_skus]
+    # Strip/hash any supplier PII columns immediately (R6)
+    pii_cols_to_drop = [
+        c for c in df.columns if c.strip().lower().replace(" ", "_") in VENDOR_PII_COLUMNS
+    ]
+    if pii_cols_to_drop:
+        df = df.drop(pii_cols_to_drop)
 
-    base = df.with_columns(
-        pl.col("sku_code").cast(pl.Utf8).str.strip_chars().str.to_uppercase().alias("sku_code"),
-        pl.col("item_name").cast(pl.Utf8).str.strip_chars().alias("item_name"),
-    ).filter(
-        pl.col("sku_code").is_not_null()
-        & (pl.col("sku_code").str.len_chars() > 0)
-        & pl.col("item_name").is_not_null()
-        & (pl.col("item_name").str.len_chars() > 0)
+    protected_upper = [str(s).strip().upper() for s in protected_spare_skus]
+
+    base = (
+        df.with_columns(
+            pl.col("sku_code")
+            .cast(pl.Utf8)
+            .map_elements(strip_owasp_formula_prefix, return_dtype=pl.Utf8)
+            .str.to_uppercase()
+            .alias("sku_code"),
+            pl.col("item_name")
+            .cast(pl.Utf8)
+            .map_elements(strip_owasp_formula_prefix, return_dtype=pl.Utf8)
+            .alias("item_name"),
+        )
+        .filter(
+            pl.col("sku_code").is_not_null()
+            & (pl.col("sku_code").str.len_chars() > 0)
+            & pl.col("item_name").is_not_null()
+            & (pl.col("item_name").str.len_chars() > 0)
+        )
     )
 
     typed = base.with_columns(
         pl.col("qty_on_hand")
         .cast(pl.Utf8)
-        .str.strip_chars()
-        .str.replace_all(",", "")
+        .map_elements(_safe_parse_decimal_cell, return_dtype=pl.Utf8)
         .cast(pl.Decimal(38, 6), strict=False)
         .alias("qty_on_hand"),
         pl.col("unit_cost_inr")
         .cast(pl.Utf8)
-        .str.strip_chars()
-        .str.replace_all(",", "")
+        .map_elements(_safe_parse_decimal_cell, return_dtype=pl.Utf8)
         .cast(pl.Decimal(38, 6), strict=False)
         .alias("unit_cost_inr"),
-        pl.col("last_movement_date").str.to_date(strict=False).alias("last_movement_date"),
+        pl.col("last_movement_date")
+        .cast(pl.Utf8)
+        .map_elements(_safe_parse_date_iso, return_dtype=pl.Utf8)
+        .str.to_date("%Y-%m-%d", strict=False)
+        .alias("last_movement_date"),
         pl.col("sku_code").is_in(protected_upper).alias("is_protected_spare"),
     )
 
@@ -151,12 +356,12 @@ def run_7_rule_erp_sanitizer(
 
     quarantine_df = typed.filter(~is_valid_shape)
     valid_df = typed.filter(is_valid_shape).with_columns(
-    pl.when(pl.col("is_protected_spare") & (pl.col("qty_on_hand") < Decimal("0")))
-    .then(pl.col("qty_on_hand").abs())
-    .otherwise(pl.col("qty_on_hand"))
-    .cast(pl.Decimal(38, 6))
-    .alias("qty_on_hand")
-)
+        pl.when(pl.col("is_protected_spare") & (pl.col("qty_on_hand") < Decimal("0")))
+        .then(pl.col("qty_on_hand").abs())
+        .otherwise(pl.col("qty_on_hand"))
+        .cast(pl.Decimal(38, 6))
+        .alias("qty_on_hand")
+    )
 
     dedup_df = valid_df.unique(
         subset=[
@@ -230,6 +435,132 @@ def run_7_rule_erp_sanitizer(
         shielded_spares_value_inr=shielded_sum,
         rules_applied=rules_applied,
     )
+
+
+def compute_p1_metrics_decimal(clean_df: pl.DataFrame, audit_as_of: date) -> dict[str, Decimal]:
+    """Deterministic Python Decimal P1 & P4 CARO/AS-2 calculations (0 paise drift)."""
+    total_book = Decimal("0.00")
+    idle_non_spare = Decimal("0.00")
+    shielded_spares = Decimal("0.00")
+    as2_0_90 = Decimal("0.00")
+    as2_91_180 = Decimal("0.00")
+    as2_181_365 = Decimal("0.00")
+    as2_over_365 = Decimal("0.00")
+
+    for row in clean_df.to_dicts():
+        val = Decimal(str(row["stock_value_inr"]))
+        total_book += val
+        age_days = (audit_as_of - row["last_movement_date"]).days
+        if age_days <= 90:
+            as2_0_90 += val
+        elif age_days <= 180:
+            as2_91_180 += val
+        elif age_days <= 365:
+            as2_181_365 += val
+        else:
+            as2_over_365 += val
+
+        if row["is_protected_spare"]:
+            shielded_spares += val
+        elif age_days > 180:
+            idle_non_spare += val
+
+    od_interest = idle_non_spare * Decimal("0.115")
+    warehouse_space = idle_non_spare * Decimal("0.045")
+    insurance = idle_non_spare * Decimal("0.025")
+    scrap_damage = idle_non_spare * Decimal("0.035")
+    carrying_burn_22_0 = od_interest + warehouse_space + insurance + scrap_damage
+    bank_dp_haircut_75 = idle_non_spare * Decimal("0.75")
+
+    return {
+        "total_book_value_inr": total_book,
+        "idle_180d_non_spare_inr": idle_non_spare,
+        "shielded_spares_inr": shielded_spares,
+        "as2_0_90_inr": as2_0_90,
+        "as2_91_180_inr": as2_91_180,
+        "as2_181_365_inr": as2_181_365,
+        "as2_over_365_inr": as2_over_365,
+        "od_interest_11_5_inr": od_interest,
+        "warehouse_space_4_5_inr": warehouse_space,
+        "insurance_2_5_inr": insurance,
+        "scrap_damage_3_5_inr": scrap_damage,
+        "carrying_burn_22_0_inr": carrying_burn_22_0,
+        "bank_dp_haircut_75_inr": bank_dp_haircut_75,
+    }
+
+
+class MsmePayableInvoice(BaseModel):
+    """P5: Section 43B(h) MSME Payables Ageing invoice model."""
+
+    model_config = ConfigDict(strict=True, extra="forbid")
+
+    invoice_id: StrictStr = Field(min_length=1, max_length=64)
+    vendor_hash: StrictStr = Field(min_length=4, max_length=64)
+    is_micro_or_small: StrictBool = True
+    written_agreement: StrictBool = False
+    acceptance_date: date
+    payment_date: date | None = None
+    amount_inr: Decimal
+
+    @model_validator(mode="before")
+    @classmethod
+    def coerce_fields(cls, data: object) -> object:
+        if not isinstance(data, dict):
+            return data
+        out = dict(data)
+        if "amount_inr" in out:
+            out["amount_inr"] = parse_strict_decimal(out["amount_inr"])
+        for dk in ("acceptance_date", "payment_date"):
+            if dk in out and isinstance(out[dk], str):
+                parsed = parse_indian_erp_date(out[dk])
+                if parsed is None:
+                    raise ValueError(f"Invalid date string for {dk}: {out[dk]!r}")
+                out[dk] = parsed
+        return out
+
+    @model_validator(mode="after")
+    def validate_non_negative(self) -> MsmePayableInvoice:
+        if self.amount_inr < Decimal("0"):
+            raise ValueError("Section 43B(h) invoice amount_inr cannot be negative")
+        return self
+
+
+def compute_p5_section_43b_h_decimal(
+    invoices: list[MsmePayableInvoice],
+    fiscal_year_end: date,
+) -> dict[str, Decimal | int]:
+    """Compute P5 Section 43B(h) statutory MSME disallowance (15d default, 45d written agreement)."""
+    total_msme_payables = Decimal("0")
+    disallowed_43b_h = Decimal("0")
+    compliant_payables = Decimal("0")
+    overdue_count = 0
+
+    for inv in invoices:
+        if not inv.is_micro_or_small:
+            continue
+        total_msme_payables += inv.amount_inr
+        credit_limit_days = 45 if inv.written_agreement else 15
+        effective_settle_date = inv.payment_date or fiscal_year_end
+        days_outstanding = (effective_settle_date - inv.acceptance_date).days
+        is_overdue_at_fy_end = (
+            inv.payment_date is None and (fiscal_year_end - inv.acceptance_date).days > credit_limit_days
+        ) or (
+            inv.payment_date is not None
+            and inv.payment_date > fiscal_year_end
+            and days_outstanding > credit_limit_days
+        )
+        if is_overdue_at_fy_end:
+            disallowed_43b_h += inv.amount_inr
+            overdue_count += 1
+        else:
+            compliant_payables += inv.amount_inr
+
+    return {
+        "total_msme_payables_inr": total_msme_payables,
+        "disallowed_43b_h_inr": disallowed_43b_h,
+        "compliant_msme_payables_inr": compliant_payables,
+        "overdue_43b_h_invoice_count": overdue_count,
+    }
 
 
 class PokaYokeReleaseGateInput(BaseModel):
@@ -365,10 +696,15 @@ class ValidationGate:
 
         for idx, item in enumerate(records):
             try:
-                rec = InventoryRecord.model_validate(item)
-                if self.sp2210_shield and rec.sku == "SP-2210":
+                sanitized_item = dict(item)
+                if "sku" in sanitized_item:
+                    sanitized_item["sku"] = strip_owasp_formula_prefix(sanitized_item["sku"])
+                if "location_id" in sanitized_item:
+                    sanitized_item["location_id"] = strip_owasp_formula_prefix(sanitized_item["location_id"])
+                rec = InventoryRecord.model_validate(sanitized_item)
+                if self.sp2210_shield and rec.sku.upper() in DEFAULT_PROTECTED_SPARE_SKUS:
                     if rec.quantity < Decimal("0"):
-                        raise ValueError("SP-2210 shield active: negative quantity rejected")
+                        raise ValueError(f"{rec.sku} shield active: negative quantity rejected")
                 validated_records.append(
                     {
                         "sku": rec.sku,
@@ -402,9 +738,7 @@ class ValidationGate:
             )
 
         df = pl.DataFrame(validated_records)
-        df = df.with_columns(
-            pl.col("last_movement_date").str.to_date()
-        )
+        df = df.with_columns(pl.col("last_movement_date").str.to_date())
 
         canonical_bytes = json.dumps(validated_records, sort_keys=True).encode("utf-8")
         checksum = hashlib.sha256(canonical_bytes).hexdigest()

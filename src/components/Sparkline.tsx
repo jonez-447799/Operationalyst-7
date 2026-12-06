@@ -107,7 +107,7 @@ export const Sparkline: React.FC<SparklineProps> = ({
     }));
 
     // Color by status
-    let strokeColor = '#10b981'; // Emerald (Moving)
+    let strokeColor = '#f59e0b'; // Emerald (Moving)
     if (status === 'Dead') {
       strokeColor = '#f43f5e'; // Rose (Dead)
     } else if (status === 'Slow') {

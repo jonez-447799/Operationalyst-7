@@ -374,7 +374,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
   const activeChapter = DEMO_WALKTHROUGH_CHAPTERS[activeChapterIdx];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-emerald-500/20 selection:text-emerald-200">
+    <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-amber-500/20 selection:text-amber-200">
       {/* ===================================================================== */}
       {/* STICKY COMMERCIAL SAAS NAVBAR                                         */}
       {/* ===================================================================== */}
@@ -382,14 +382,14 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           {/* Brand Identity */}
           <a href="#top" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-slate-950 font-black text-lg shadow-lg shadow-emerald-500/20">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-teal-600 flex items-center justify-center text-slate-950 font-black text-lg shadow-lg shadow-amber-500/20">
               O
             </div>
             <div>
               <div className="text-base sm:text-lg font-black tracking-tight text-white leading-none">
                 Operationalyst
               </div>
-              <div className="text-[10px] font-mono text-emerald-400 tracking-wide">
+              <div className="text-[10px] font-mono text-amber-400 tracking-wide">
                 Factory Profit Recovery
               </div>
             </div>
@@ -430,7 +430,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
             </button>
             <button
               onClick={() => openInstantAuditModal('instant_upload')}
-              className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black cursor-pointer transition shadow-lg shadow-emerald-500/20 flex items-center gap-1.5"
+              className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black cursor-pointer transition shadow-lg shadow-amber-500/20 flex items-center gap-1.5"
             >
               <span>Get Free Factory Audit</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -476,7 +476,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                   setMobileNavOpen(false);
                   openInstantAuditModal('instant_upload');
                 }}
-                className="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs"
+                className="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs"
               >
                 Get Free Factory Audit →
               </button>
@@ -498,13 +498,13 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
       {/* SECTION 1: ABOVE-THE-FOLD HERO (One Clear Pain, Outcome, Proof & CTA) */}
       {/* ===================================================================== */}
       <section id="top" className="relative overflow-hidden border-b border-slate-900">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-950/30 via-slate-950 to-slate-950 pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-950/30 via-slate-950 to-slate-950 pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Column: Headline, Subheadline, CTAs, 3 Outcome Bullets */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+              <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold">
                 <Building2 className="w-3.5 h-3.5" />
                 <span>Built for Mid-Sized Manufacturing Owners &amp; Operations Heads</span>
               </div>
@@ -524,7 +524,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
                 <button
                   onClick={() => openInstantAuditModal('instant_upload')}
-                  className="px-6 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm sm:text-base cursor-pointer transition shadow-xl shadow-emerald-500/20 flex items-center justify-center gap-2"
+                  className="px-6 py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm sm:text-base cursor-pointer transition shadow-xl shadow-amber-500/20 flex items-center justify-center gap-2"
                 >
                   <span>Book a Free Factory Audit</span>
                   <ArrowRight className="w-4 h-4" />
@@ -571,7 +571,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
               <div className="rounded-2xl bg-slate-900/95 border border-slate-800 p-5 sm:p-6 shadow-2xl space-y-5">
                 <div className="flex items-center justify-between border-b border-slate-800 pb-3.5">
                   <div>
-                    <div className="text-[10px] font-mono uppercase text-emerald-400 font-bold">
+                    <div className="text-[10px] font-mono uppercase text-amber-400 font-bold">
                       Sample Factory Audit Snapshot
                     </div>
                     <div className="text-sm font-bold text-white mt-0.5">
@@ -590,7 +590,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                     <div className="text-2xl sm:text-3xl font-black font-mono text-white mt-0.5">
                       ₹18,50,000
                     </div>
-                    <div className="text-[11px] text-emerald-400 font-medium mt-1">
+                    <div className="text-[11px] text-amber-400 font-medium mt-1">
                       ✓ ₹15.0 Lakh releasable within 90 days
                     </div>
                   </div>
@@ -608,7 +608,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                         Orders delivered on time &amp; full quantity
                       </div>
                     </div>
-                    <span className="font-mono font-black text-emerald-400 text-sm">52% → 88%</span>
+                    <span className="font-mono font-black text-amber-400 text-sm">52% → 88%</span>
                   </div>
 
                   <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
@@ -635,7 +635,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                 <div className="pt-1 flex flex-col sm:flex-row gap-2">
                   <button
                     onClick={() => openInstantAuditModal('instant_upload')}
-                    className="flex-1 py-2.5 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-bold text-xs cursor-pointer transition flex items-center justify-center gap-1.5"
+                    className="flex-1 py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-bold text-xs cursor-pointer transition flex items-center justify-center gap-1.5"
                   >
                     <Upload className="w-3.5 h-3.5" />
                     <span>Upload Your Excel Sheet</span>
@@ -694,7 +694,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                 key={item.stat}
                 className="p-4 sm:p-5 rounded-2xl bg-slate-950 border border-slate-800 text-center space-y-1"
               >
-                <div className="text-2xl sm:text-3xl font-black font-mono text-emerald-400">
+                <div className="text-2xl sm:text-3xl font-black font-mono text-amber-400">
                   {item.stat}
                 </div>
                 <div className="text-xs sm:text-sm font-bold text-white">{item.label}</div>
@@ -786,7 +786,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
       <section id="solutions" className="py-16 sm:py-20 border-b border-slate-900 bg-slate-900/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-3xl space-y-3">
-            <div className="text-xs font-mono uppercase font-bold text-emerald-400">
+            <div className="text-xs font-mono uppercase font-bold text-amber-400">
               One Platform · Five Critical Business Outcomes
             </div>
             <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
@@ -811,8 +811,8 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
               },
               {
                 icon: Truck,
-                accent: 'text-emerald-400 border-emerald-500/30',
-                btnCls: 'text-emerald-300 hover:text-emerald-200',
+                accent: 'text-amber-400 border-amber-500/30',
+                btnCls: 'text-amber-300 hover:text-amber-200',
                 name: 'Dispatch Performance Control',
                 plainSubtitle: 'On-Time In-Full (OTIF) Customer Delivery',
                 desc: 'Plain English: OTIF measures whether customer orders arrived on time AND at full quantity. Flags delay severity and root causes before customers complain.',
@@ -879,7 +879,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                   </div>
 
                   <div className="space-y-3 pt-3 border-t border-slate-800/80">
-                    <div className="p-2.5 rounded-xl bg-slate-900/90 text-xs font-semibold text-emerald-300">
+                    <div className="p-2.5 rounded-xl bg-slate-900/90 text-xs font-semibold text-amber-300">
                       💰 {mod.moneyImpact}
                     </div>
                     <button
@@ -908,12 +908,12 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
       {/* ===================================================================== */}
       <section id="roi-calculator" className="py-16 sm:py-20 border-b border-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/30 border border-emerald-500/30 p-6 sm:p-10 shadow-2xl">
+          <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/30 border border-amber-500/30 p-6 sm:p-10 shadow-2xl">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Left: Inputs */}
               <div className="lg:col-span-6 space-y-6">
                 <div className="space-y-2">
-                  <div className="text-xs font-mono uppercase font-bold text-emerald-400">
+                  <div className="text-xs font-mono uppercase font-bold text-amber-400">
                     Interactive Working Capital Calculator
                   </div>
                   <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
@@ -938,7 +938,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                       onClick={() => setInventoryValueRupees(preset.val)}
                       className={`px-3 py-1 rounded-lg text-xs font-mono font-bold cursor-pointer transition ${
                         inventoryValueRupees === preset.val
-                          ? 'bg-emerald-500 text-slate-950'
+                          ? 'bg-amber-500 text-slate-950'
                           : 'bg-slate-950 border border-slate-800 text-slate-300 hover:text-white'
                       }`}
                     >
@@ -952,7 +952,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                   <div className="space-y-2">
                     <div className="flex items-center justify-between text-xs sm:text-sm">
                       <label className="font-bold text-slate-200">Total Inventory Value (₹)</label>
-                      <span className="font-mono font-black text-emerald-400 text-base">
+                      <span className="font-mono font-black text-amber-400 text-base">
                         {formatINR(inventoryValueRupees)} ({formatLakhsOrCrores(inventoryValueRupees)})
                       </span>
                     </div>
@@ -963,7 +963,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                       step={1000000}
                       value={inventoryValueRupees}
                       onChange={(e) => setInventoryValueRupees(Number(e.target.value))}
-                      className="w-full accent-emerald-500 cursor-pointer"
+                      className="w-full accent-amber-500 cursor-pointer"
                     />
                   </div>
 
@@ -1021,11 +1021,11 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/40">
-                    <div className="text-[11px] text-emerald-300 font-semibold">
+                  <div className="p-4 rounded-xl bg-amber-950/30 border border-amber-500/40">
+                    <div className="text-[11px] text-amber-300 font-semibold">
                       Potential Working Capital Recovery
                     </div>
-                    <div className="text-xl sm:text-2xl font-black font-mono text-emerald-400 mt-1">
+                    <div className="text-xl sm:text-2xl font-black font-mono text-amber-400 mt-1">
                       {formatINR(roiMetrics.recoverableWorkingCapital)}
                     </div>
                   </div>
@@ -1051,26 +1051,26 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                   </div>
                   <div className="grid grid-cols-2 gap-1.5 text-xs text-slate-300">
                     <div className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                       <span>Dead Stock Analysis</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                       <span>Working Capital Opportunity</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                       <span>Delivery Risk Assessment</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                       <span>1-Page Executive PDF</span>
                     </div>
                   </div>
 
                   <button
                     onClick={() => openInstantAuditModal('instant_upload')}
-                    className="w-full py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm cursor-pointer transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20"
+                    className="w-full py-3.5 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm cursor-pointer transition flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20"
                   >
                     <IndianRupee className="w-4 h-4" />
                     <span>Discover Hidden Cash — Get Free Factory Audit →</span>
@@ -1121,14 +1121,14 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                   }}
                   className={`w-full text-left p-3.5 rounded-xl border transition cursor-pointer ${
                     idx === activeChapterIdx
-                      ? 'bg-slate-900 border-emerald-500/60 shadow-md'
+                      ? 'bg-slate-900 border-amber-500/60 shadow-md'
                       : 'bg-slate-950 border-slate-800 hover:border-slate-700'
                   }`}
                 >
                   <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
                     <span>{chap.timestamp}</span>
                     {idx === activeChapterIdx && (
-                      <span className="text-emerald-400 font-bold">ACTIVE SCENE</span>
+                      <span className="text-amber-400 font-bold">ACTIVE SCENE</span>
                     )}
                   </div>
                   <div className="text-xs sm:text-sm font-bold text-white mt-0.5">{chap.title}</div>
@@ -1149,7 +1149,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                     </h3>
                   </div>
                   <div className="text-right">
-                    <div className="text-xl sm:text-2xl font-black font-mono text-emerald-400">
+                    <div className="text-xl sm:text-2xl font-black font-mono text-amber-400">
                       {activeChapter.highlightStat}
                     </div>
                     <div className="text-[10px] text-slate-400">{activeChapter.highlightLabel}</div>
@@ -1157,7 +1157,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                 </div>
 
                 {/* Spoken Walkthrough Transcript */}
-                <blockquote className="p-4 rounded-xl bg-slate-900 border-l-4 border-emerald-500 text-sm sm:text-base text-slate-200 italic leading-relaxed">
+                <blockquote className="p-4 rounded-xl bg-slate-900 border-l-4 border-amber-500 text-sm sm:text-base text-slate-200 italic leading-relaxed">
                   &ldquo;{activeChapter.narration}&rdquo;
                 </blockquote>
 
@@ -1167,7 +1167,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                       key={b}
                       className="p-3 rounded-xl bg-slate-900/70 border border-slate-800 text-xs text-slate-300 flex items-start gap-2"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                       <span>{b}</span>
                     </div>
                   ))}
@@ -1196,7 +1196,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
 
                 <button
                   onClick={() => onLaunchModule(activeChapter.moduleTarget)}
-                  className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs cursor-pointer transition flex items-center gap-1.5"
+                  className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs cursor-pointer transition flex items-center gap-1.5"
                 >
                   <span>Try This Screen Live</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -1213,7 +1213,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
       <section id="case-study" className="py-16 sm:py-20 border-b border-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="max-w-3xl space-y-2">
-            <div className="text-xs font-mono uppercase font-bold text-emerald-400">
+            <div className="text-xs font-mono uppercase font-bold text-amber-400">
               Verified Manufacturing Benchmark Case Study
             </div>
             <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
@@ -1257,7 +1257,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                 </div>
 
                 <div className="space-y-2">
-                  <div className="font-bold text-emerald-300 uppercase font-mono text-xs">
+                  <div className="font-bold text-amber-300 uppercase font-mono text-xs">
                     Within 90 Days
                   </div>
                   <ul className="space-y-1.5 text-slate-200 font-medium">
@@ -1271,14 +1271,14 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
 
               <blockquote className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-slate-200 italic">
                 &ldquo;For the first time, we had one place to understand inventory risk, warehouse performance, and delivery execution — before losses hit our quarterly numbers.&rdquo;
-                <footer className="not-italic font-bold text-emerald-400 mt-2">
+                <footer className="not-italic font-bold text-amber-400 mt-2">
                   — Operations Head, 250-Employee Automotive Components Plant
                 </footer>
               </blockquote>
             </div>
 
             {/* Right Key Audit Findings Card */}
-            <div className="lg:col-span-5 rounded-2xl bg-slate-950 border border-emerald-500/30 p-6 flex flex-col justify-between space-y-5">
+            <div className="lg:col-span-5 rounded-2xl bg-slate-950 border border-amber-500/30 p-6 flex flex-col justify-between space-y-5">
               <div className="space-y-3">
                 <div className="text-xs font-mono uppercase font-bold text-amber-400">
                   Initial Factory Audit Findings
@@ -1300,16 +1300,16 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                     <span className="text-slate-400">Warehouse Accuracy Risk</span>
                     <span className="font-mono font-bold text-amber-300">Medium (Bin B07 / A11)</span>
                   </div>
-                  <div className="flex justify-between py-2.5 px-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30">
-                    <span className="font-bold text-emerald-200">Working Capital Recovered</span>
-                    <span className="font-mono font-black text-emerald-300">₹ 15,00,000</span>
+                  <div className="flex justify-between py-2.5 px-3 rounded-xl bg-amber-500/15 border border-amber-500/30">
+                    <span className="font-bold text-amber-200">Working Capital Recovered</span>
+                    <span className="font-mono font-black text-amber-300">₹ 15,00,000</span>
                   </div>
                 </div>
               </div>
 
               <button
                 onClick={() => openInstantAuditModal('instant_upload')}
-                className="w-full py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm cursor-pointer transition flex items-center justify-center gap-2"
+                className="w-full py-3.5 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm cursor-pointer transition flex items-center justify-center gap-2"
               >
                 <span>Want Similar Results? Get My Factory Audit</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1343,7 +1343,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                 <thead className="bg-slate-900 border-b border-slate-800 font-mono text-[11px] uppercase">
                   <tr>
                     <th className="py-3.5 px-4 text-slate-400">Manual Excel Workflow</th>
-                    <th className="py-3.5 px-4 text-emerald-400">With Operationalyst</th>
+                    <th className="py-3.5 px-4 text-amber-400">With Operationalyst</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/80">
@@ -1363,7 +1363,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                       </td>
                       <td className="py-3 px-4 font-semibold text-white">
                         <span className="inline-flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                          <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
                           <span>{opTxt}</span>
                         </span>
                       </td>
@@ -1409,7 +1409,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                 },
               ].map((s) => (
                 <div key={s.step} className="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-mono text-[11px] font-bold">
+                  <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-mono text-[11px] font-bold">
                     {s.step}
                   </span>
                   <div className="text-base font-black text-white pt-1">{s.title}</div>
@@ -1427,7 +1427,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
       <section id="faq" className="py-16 sm:py-20 border-b border-slate-900">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="text-center space-y-2">
-            <div className="text-xs font-mono uppercase font-bold text-emerald-400">
+            <div className="text-xs font-mono uppercase font-bold text-amber-400">
               Frequently Asked Questions
             </div>
             <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
@@ -1450,7 +1450,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                     <span className="text-sm sm:text-base font-bold text-white">{item.q}</span>
                     <ChevronDown
                       className={`w-4 h-4 text-slate-400 shrink-0 transition-transform ${
-                        isOpen ? 'rotate-180 text-emerald-400' : ''
+                        isOpen ? 'rotate-180 text-amber-400' : ''
                       }`}
                     />
                   </button>
@@ -1474,12 +1474,12 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
           {/* Founder Trust Card */}
           <div className="rounded-3xl bg-slate-950 border border-slate-800 p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-4 flex flex-col items-center text-center space-y-3">
-              <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600 flex items-center justify-center text-slate-950 font-black text-3xl shadow-xl">
+              <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-amber-400 via-teal-500 to-cyan-600 flex items-center justify-center text-slate-950 font-black text-3xl shadow-xl">
                 CJ
               </div>
               <div>
                 <div className="text-lg font-black text-white">C. Jones Snowin</div>
-                <div className="text-xs font-medium text-emerald-400">
+                <div className="text-xs font-medium text-amber-400">
                   Operations &amp; Manufacturing Analytics Builder
                 </div>
                 <div className="text-[11px] text-slate-400 mt-0.5">
@@ -1502,7 +1502,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                   href="mailto:joneszz2004@gmail.com?subject=Free%20Factory%20Audit%20Request"
                   className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5"
                 >
-                  <Mail className="w-3.5 h-3.5 text-emerald-400" />
+                  <Mail className="w-3.5 h-3.5 text-amber-400" />
                   <span>Email</span>
                 </a>
               </div>
@@ -1525,7 +1525,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
           </div>
 
           {/* Final High-Converting CTA Banner */}
-          <div className="rounded-3xl bg-gradient-to-r from-emerald-600 to-teal-600 p-8 sm:p-12 text-center space-y-5 shadow-2xl">
+          <div className="rounded-3xl bg-gradient-to-r from-amber-600 to-teal-600 p-8 sm:p-12 text-center space-y-5 shadow-2xl">
             <h2 className="text-2xl sm:text-4xl font-black text-slate-950 tracking-tight">
               Don&apos;t Wait Until Month-End To Discover Problems
             </h2>
@@ -1538,7 +1538,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                 className="w-full sm:w-auto px-7 py-4 rounded-xl bg-slate-950 hover:bg-slate-900 text-white font-black text-sm cursor-pointer transition shadow-xl flex items-center justify-center gap-2"
               >
                 <span>Book Your Free Factory Audit</span>
-                <ArrowRight className="w-4 h-4 text-emerald-400" />
+                <ArrowRight className="w-4 h-4 text-amber-400" />
               </button>
               <button
                 onClick={() => onLaunchModule('ceo_master')}
@@ -1586,10 +1586,10 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
       {/* ===================================================================== */}
       {isAuditModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-slate-900 border border-emerald-500/40 rounded-2xl max-w-3xl w-full p-5 sm:p-7 space-y-5 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
+          <div className="bg-slate-900 border border-amber-500/40 rounded-2xl max-w-3xl w-full p-5 sm:p-7 space-y-5 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
             <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-4 no-print">
               <div>
-                <div className="text-[10px] font-mono uppercase font-bold text-emerald-400">
+                <div className="text-[10px] font-mono uppercase font-bold text-amber-400">
                   Free Factory Operational Audit
                 </div>
                 <h3 className="text-lg sm:text-xl font-black text-white mt-0.5">
@@ -1610,7 +1610,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                 onClick={() => setAuditTab('instant_upload')}
                 className={`flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs font-bold cursor-pointer transition ${
                   auditTab === 'instant_upload'
-                    ? 'bg-emerald-500 text-slate-950'
+                    ? 'bg-amber-500 text-slate-950'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -1631,8 +1631,8 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
             {auditTab === 'instant_upload' ? (
               <div className="space-y-5">
                 {/* Upload Dropzone */}
-                <div className="p-5 rounded-2xl bg-slate-950 border-2 border-dashed border-slate-700 hover:border-emerald-500/60 transition text-center space-y-3 no-print">
-                  <Upload className="w-8 h-8 text-emerald-400 mx-auto" />
+                <div className="p-5 rounded-2xl bg-slate-950 border-2 border-dashed border-slate-700 hover:border-amber-500/60 transition text-center space-y-3 no-print">
+                  <Upload className="w-8 h-8 text-amber-400 mx-auto" />
                   <div className="space-y-1">
                     <div className="text-sm font-bold text-white">
                       Upload Inventory.xlsx, Stock_Report.xlsx, or Tally CSV
@@ -1651,7 +1651,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                   <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
                     <button
                       onClick={() => fileInputRef.current?.click()}
-                      className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs cursor-pointer transition"
+                      className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs cursor-pointer transition"
                     >
                       Select Excel / CSV File
                     </button>
@@ -1670,10 +1670,10 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
 
                 {/* Generated Executive Audit Summary Report */}
                 {auditReport && (
-                  <div className="rounded-2xl bg-slate-950 border border-emerald-500/40 p-5 space-y-4">
+                  <div className="rounded-2xl bg-slate-950 border border-amber-500/40 p-5 space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
                       <div>
-                        <div className="text-[10px] font-mono uppercase text-emerald-400 font-bold">
+                        <div className="text-[10px] font-mono uppercase text-amber-400 font-bold">
                           Operationalyst Executive Audit Summary
                         </div>
                         <div className="text-sm font-black text-white">
@@ -1698,9 +1698,9 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                           {formatLakhsOrCrores(auditReport.deadStockValue)}
                         </div>
                       </div>
-                      <div className="p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-500/30">
-                        <div className="text-[10px] text-emerald-300">90-Day Recoverable Cash</div>
-                        <div className="text-xl font-black font-mono text-emerald-400 mt-0.5">
+                      <div className="p-3.5 rounded-xl bg-amber-950/30 border border-amber-500/30">
+                        <div className="text-[10px] text-amber-300">90-Day Recoverable Cash</div>
+                        <div className="text-xl font-black font-mono text-amber-400 mt-0.5">
                           {formatLakhsOrCrores(auditReport.recoverableCash)}
                         </div>
                       </div>
@@ -1741,7 +1741,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                           setIsAuditModalOpen(false);
                           onLaunchModule('standalone_p1');
                         }}
-                        className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs flex items-center gap-1.5 cursor-pointer"
+                        className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center gap-1.5 cursor-pointer"
                       >
                         <span>Open Full Dead Stock Recovery Workspace</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -1754,8 +1754,8 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
               /* Guided Booking Form */
               <div className="space-y-4">
                 {leadSubmitted ? (
-                  <div className="p-6 rounded-2xl bg-emerald-950/30 border border-emerald-500/40 text-center space-y-3">
-                    <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto" />
+                  <div className="p-6 rounded-2xl bg-amber-950/30 border border-amber-500/40 text-center space-y-3">
+                    <CheckCircle2 className="w-10 h-10 text-amber-400 mx-auto" />
                     <h4 className="text-lg font-black text-white">
                       Audit Request Ready for {leadCompany}!
                     </h4>
@@ -1769,7 +1769,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                         )}&body=${encodeURIComponent(
                           `Name: ${leadName}\nCompany / Plant: ${leadCompany}\nContact: ${leadContact}\nInventory Scale: ${leadSkuScale}\n\nPlease share steps for our Free Factory Operational Audit.`
                         )}`}
-                        className="px-5 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs"
+                        className="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs"
                       >
                         Send Audit Request via Email →
                       </a>
@@ -1795,7 +1795,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                           value={leadName}
                           onChange={(e) => setLeadName(e.target.value)}
                           placeholder="e.g. Rajesh Kumar"
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-emerald-500"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-amber-500"
                         />
                       </div>
                       <div>
@@ -1808,7 +1808,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                           value={leadCompany}
                           onChange={(e) => setLeadCompany(e.target.value)}
                           placeholder="e.g. Apex Precision Auto Parts"
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-emerald-500"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-amber-500"
                         />
                       </div>
                     </div>
@@ -1824,7 +1824,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                           value={leadContact}
                           onChange={(e) => setLeadContact(e.target.value)}
                           placeholder="e.g. rajesh@company.in / +91 98..."
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-emerald-500"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-amber-500"
                         />
                       </div>
                       <div>
@@ -1834,7 +1834,7 @@ export const OperationalystLandingPage: React.FC<OperationalystLandingPageProps>
                         <select
                           value={leadSkuScale}
                           onChange={(e) => setLeadSkuScale(e.target.value)}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-emerald-500"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-amber-500"
                         >
                           <option>1,000 – 5,000 SKUs (₹25L – ₹1 Cr)</option>
                           <option>5,000 – 15,000 SKUs (₹1 – ₹5 Cr)</option>

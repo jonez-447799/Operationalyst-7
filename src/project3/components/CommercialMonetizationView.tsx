@@ -165,7 +165,7 @@ export const CommercialMonetizationView: React.FC<CommercialMonetizationViewProp
               Client Spend & Leak Scale Multiplier
             </h2>
           </div>
-          <span className="text-xs font-mono text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded">
+          <span className="text-xs font-mono text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded">
             Active: {currentScale.name} ({currentScale.monthlySpendLabel})
           </span>
         </div>
@@ -254,13 +254,13 @@ export const CommercialMonetizationView: React.FC<CommercialMonetizationViewProp
               onClick={() => setSelectedModel('monthly_retainer')}
               className={`w-full p-3.5 rounded-xl border text-left transition-all ${
                 selectedModel === 'monthly_retainer'
-                  ? 'border-emerald-500 bg-emerald-50/70 text-slate-950 font-medium ring-1 ring-emerald-500'
+                  ? 'border-amber-500 bg-amber-50/70 text-slate-950 font-medium ring-1 ring-amber-500'
                   : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
               }`}
             >
               <div className="flex items-center justify-between">
                 <strong className="text-xs font-bold">Model C: Monthly Leak Guard Retainer</strong>
-                <span className="text-[10px] font-mono font-bold text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded">
+                <span className="text-[10px] font-mono font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">
                   Recurring
                 </span>
               </div>
@@ -373,33 +373,33 @@ export const CommercialMonetizationView: React.FC<CommercialMonetizationViewProp
 
             <div className="pt-4 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
               <span>Delivery Time: 20 mins/mo</span>
-              <span className="text-emerald-400 font-bold">High Gross Margin</span>
+              <span className="text-amber-400 font-bold">High Gross Margin</span>
             </div>
           </div>
 
           {/* Client Retained Savings */}
-          <div className="bg-emerald-50 border border-emerald-300 rounded-xl p-6 flex flex-col justify-between shadow-sm">
+          <div className="bg-amber-50 border border-amber-300 rounded-xl p-6 flex flex-col justify-between shadow-sm">
             <div>
-              <div className="flex items-center justify-between text-xs text-emerald-900 font-bold">
+              <div className="flex items-center justify-between text-xs text-amber-900 font-bold">
                 <span>Client Net Retained Cash</span>
-                <span className="font-mono bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded border border-emerald-300">
+                <span className="font-mono bg-amber-100 text-amber-900 px-2 py-0.5 rounded border border-amber-300">
                   Net Profit
                 </span>
               </div>
-              <div className="text-3xl font-black font-mono text-emerald-950 mt-3">
+              <div className="text-3xl font-black font-mono text-amber-950 mt-3">
                 {formatINR(clientNetAnnualSavings)}
-                <span className="text-xs font-sans text-emerald-800 font-normal"> / year</span>
+                <span className="text-xs font-sans text-amber-800 font-normal"> / year</span>
               </div>
-              <span className="text-xs font-mono text-emerald-900 block mt-1">
+              <span className="text-xs font-mono text-amber-900 block mt-1">
                 {formatINR(Math.round(clientNetAnnualSavings / 12))} / month added to owner cashflow
               </span>
-              <p className="text-xs text-emerald-900/90 mt-4 leading-relaxed">
+              <p className="text-xs text-amber-900/90 mt-4 leading-relaxed">
                 Clean bottom-line profit retained by the factory promoter after paying your fee. 
                 The owner cannot argue with this math because it is derived from his own cheapest bills.
               </p>
             </div>
 
-            <div className="pt-4 border-t border-emerald-200 text-[11px] text-emerald-900 flex items-center justify-between font-mono">
+            <div className="pt-4 border-t border-amber-200 text-[11px] text-amber-900 flex items-center justify-between font-mono">
               <span>Gross Leak Found:</span>
               <span className="font-bold">{formatINR(scaledAnnualLeak)} / yr</span>
             </div>

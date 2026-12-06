@@ -300,7 +300,7 @@ Reply with *P1, P2, P3, P4, or P5* to open that drill-down today.`;
       <div className="bg-slate-900/95 border-b border-slate-800 sticky top-10 z-30 backdrop-blur-md no-print">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500/20 via-emerald-500/20 to-amber-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500/20 via-amber-500/20 to-amber-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
               <Layers className="w-4 h-4" />
             </div>
               <div>
@@ -308,7 +308,7 @@ Reply with *P1, P2, P3, P4, or P5* to open that drill-down today.`;
                   <span className="text-xs font-bold text-white tracking-tight">
                     Manufacturing Intelligence &amp; Decision Suite
                   </span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
                     Cash + Revenue + Profit + Inventory + Executive Decisions
                   </span>
                 </div>
@@ -346,7 +346,7 @@ Reply with *P1, P2, P3, P4, or P5* to open that drill-down today.`;
               onClick={() => setActiveModule('p2_engine')}
               className={`px-2.5 py-1.5 rounded-lg font-semibold transition cursor-pointer flex items-center gap-1 ${
                 activeModule === 'p2_engine'
-                  ? 'bg-emerald-500 text-slate-950 shadow-sm font-bold'
+                  ? 'bg-amber-500 text-slate-950 shadow-sm font-bold'
                   : 'text-slate-400 hover:text-white hover:bg-slate-900'
               }`}
             >
@@ -456,9 +456,9 @@ Reply with *P1, P2, P3, P4, or P5* to open that drill-down today.`;
               </button>
               <button
                 onClick={() => setActiveModule('p2_engine')}
-                className="p-3 rounded-xl bg-slate-950 border border-emerald-500/30 hover:border-emerald-400 text-left transition cursor-pointer"
+                className="p-3 rounded-xl bg-slate-950 border border-amber-500/30 hover:border-amber-400 text-left transition cursor-pointer"
               >
-                <div className="text-[10px] font-mono uppercase text-emerald-400 font-bold">P2 • Supply Chain Mgr (Protects Revenue)</div>
+                <div className="text-[10px] font-mono uppercase text-amber-400 font-bold">P2 • Supply Chain Mgr (Protects Revenue)</div>
                 <div className="font-black text-white mt-0.5">Customer Promise Engine</div>
                 <div className="text-[11px] text-slate-400 mt-1">Strict On-Time In-Full delivery accuracy ({p2Metrics.otifPercent}% OTIF)</div>
               </button>
@@ -481,14 +481,14 @@ Reply with *P1, P2, P3, P4, or P5* to open that drill-down today.`;
             </div>
           </div>
           {syncSuccessToast && (
-            <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-bold flex items-center justify-between">
+            <div className="p-3.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-mono font-bold flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <CheckCircle2 className="w-4 h-4 text-amber-400" />
                 <span>{syncSuccessToast}</span>
               </div>
               <button
                 onClick={() => setActiveModule('p5_engine')}
-                className="px-2.5 py-1 rounded bg-emerald-500 text-slate-950 font-bold cursor-pointer"
+                className="px-2.5 py-1 rounded bg-amber-500 text-slate-950 font-bold cursor-pointer"
               >
                 Open P5 Monday Tower →
               </button>
@@ -522,7 +522,7 @@ Reply with *P1, P2, P3, P4, or P5* to open that drill-down today.`;
             <div className="flex items-center gap-2 shrink-0">
               <button
                 onClick={handleSyncAllEnginesToMondayTower}
-                className="px-3 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-mono font-bold cursor-pointer flex items-center gap-1.5 transition"
+                className="px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-mono font-bold cursor-pointer flex items-center gap-1.5 transition"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>Sync P1–P4 → P5</span>
@@ -547,7 +547,7 @@ Reply with *P1, P2, P3, P4, or P5* to open that drill-down today.`;
                   </span>
                   <button
                     onClick={handleSyncAllEnginesToMondayTower}
-                    className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 cursor-pointer flex items-center gap-1 transition"
+                    className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 cursor-pointer flex items-center gap-1 transition"
                   >
                     <RefreshCw className="w-3 h-3" />
                     <span>Sync P1–P4 Live Data → P5 Monday Tower</span>
@@ -558,7 +558,7 @@ Reply with *P1, P2, P3, P4, or P5* to open that drill-down today.`;
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   • <strong className="text-amber-300">P1 (Dead Stock)</strong> &amp; <strong className="text-fuchsia-300">P4 (Bin &amp; Slotting Audit)</strong> secure the storehouse: unlocking <strong className="text-white font-mono">{formatCurrency(p1Summary.deadCash, 'INR')}</strong> in dead stock, stopping <strong className="text-rose-400 font-mono">{formatCurrency(p4Summary.shelfShortRupees, 'INR')}</strong> in shelf shrinkage, and moving <strong className="text-white font-mono">{p4Summary.fastMoversHidden} hidden fast movers</strong> to the counter.<br />
-                  • <strong className="text-emerald-300">P2 (Dispatch OTIF)</strong> &amp; <strong className="text-cyan-300">P3 (Freight Leak Audit)</strong> secure the gate &amp; highway: eliminating raw stockout delays (<strong className="text-amber-300 font-mono">{p2Metrics.otifPercent}% → {projectedOtifAfterMaterialFix}% OTIF</strong>) and cutting <strong className="text-rose-400 font-mono">{formatCurrency(p3Audit.totals.totalLeak, 'INR')}</strong> in lorry rate gouging &amp; gate wait detention.<br />
+                  • <strong className="text-amber-300">P2 (Dispatch OTIF)</strong> &amp; <strong className="text-cyan-300">P3 (Freight Leak Audit)</strong> secure the gate &amp; highway: eliminating raw stockout delays (<strong className="text-amber-300 font-mono">{p2Metrics.otifPercent}% → {projectedOtifAfterMaterialFix}% OTIF</strong>) and cutting <strong className="text-rose-400 font-mono">{formatCurrency(p3Audit.totals.totalLeak, 'INR')}</strong> in lorry rate gouging &amp; gate wait detention.<br />
                   • <strong className="text-rose-300">P5 (Monday Control Tower)</strong> distills all 5 engines + <strong className="text-white font-mono">{formatCurrency(overdueReceivables, 'INR')}</strong> overdue Tally bills into the 6-number Monday 9 AM WhatsApp executive ritual.
                 </p>
               </div>
@@ -610,7 +610,7 @@ Reply with *P1, P2, P3, P4, or P5* to open that drill-down today.`;
                 </span>
               </div>
               <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono">
-                <span className="text-emerald-400">7d Unlock: {formatIndianLakhsCrores(cashUnlockedAt25PctHaircut)}</span>
+                <span className="text-amber-400">7d Unlock: {formatIndianLakhsCrores(cashUnlockedAt25PctHaircut)}</span>
                 <button
                   onClick={() => setActiveModule('p1_engine')}
                   className="text-amber-300 hover:underline cursor-pointer font-bold"
@@ -621,17 +621,17 @@ Reply with *P1, P2, P3, P4, or P5* to open that drill-down today.`;
             </div>
 
             {/* P2 Card */}
-            <div className="industrial-card rounded-2xl p-4 border border-emerald-500/30 flex flex-col justify-between space-y-3">
+            <div className="industrial-card rounded-2xl p-4 border border-amber-500/30 flex flex-col justify-between space-y-3">
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300">
                     P2 • GATE OTIF
                   </span>
-                  <Truck className="w-4 h-4 text-emerald-400" />
+                  <Truck className="w-4 h-4 text-amber-400" />
                 </div>
                 <div className="text-xl font-black font-mono text-white flex items-baseline gap-1.5">
                   <span>{p2Metrics.otifPercent}%</span>
-                  <span className="text-xs text-emerald-400 font-bold">→ {projectedOtifAfterMaterialFix}%</span>
+                  <span className="text-xs text-amber-400 font-bold">→ {projectedOtifAfterMaterialFix}%</span>
                 </div>
                 <span className="text-[11px] text-slate-400 block">
                   {p2Metrics.passes}/{p2Metrics.totalDispatches} Pass • {p2Metrics.fails} Fail
@@ -641,7 +641,7 @@ Reply with *P1, P2, P3, P4, or P5* to open that drill-down today.`;
                 <span className="text-rose-400">Bleed: {formatIndianLakhsCrores(monthlyOemPenaltyBleed)}/mo</span>
                 <button
                   onClick={() => setActiveModule('p2_engine')}
-                  className="text-emerald-300 hover:underline cursor-pointer font-bold"
+                  className="text-amber-300 hover:underline cursor-pointer font-bold"
                 >
                   Open →
                 </button>
@@ -733,11 +733,11 @@ Reply with *P1, P2, P3, P4, or P5* to open that drill-down today.`;
           {/* Unified Monday 9 AM Executive WhatsApp Brief + P4/P5 Action Matrix */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Left 5 Cols: Live 5-Engine WhatsApp Executive Note */}
-            <div className="lg:col-span-5 industrial-card rounded-2xl p-5 border border-emerald-500/30 flex flex-col justify-between space-y-4">
+            <div className="lg:col-span-5 industrial-card rounded-2xl p-5 border border-amber-500/30 flex flex-col justify-between space-y-4">
               <div className="space-y-3">
                 <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                   <div className="flex items-center gap-2">
-                    <Radio className="w-4 h-4 text-emerald-400" />
+                    <Radio className="w-4 h-4 text-amber-400" />
                     <div>
                       <h2 className="text-sm font-bold text-white">
                         Unified P1–P5 Monday 9 AM WhatsApp Brief
@@ -749,7 +749,7 @@ Reply with *P1, P2, P3, P4, or P5* to open that drill-down today.`;
                   </div>
                   <button
                     onClick={handleCopyBrief}
-                    className="px-2.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition"
+                    className="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition"
                   >
                     {copiedWhatsApp ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copiedWhatsApp ? 'Copied!' : 'Copy Brief'}</span>
@@ -764,7 +764,7 @@ Reply with *P1, P2, P3, P4, or P5* to open that drill-down today.`;
               <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800 text-[11px] font-mono">
                 <button
                   onClick={handleSyncAllEnginesToMondayTower}
-                  className="text-emerald-400 hover:underline cursor-pointer flex items-center gap-1"
+                  className="text-amber-400 hover:underline cursor-pointer flex items-center gap-1"
                 >
                   <RefreshCw className="w-3 h-3" />
                   <span>Push Live P1–P4 Numbers to P5</span>
@@ -823,7 +823,7 @@ Reply with *P1, P2, P3, P4, or P5* to open that drill-down today.`;
                 <div className="p-3 rounded-xl bg-slate-950/90 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold">P2</span>
+                      <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[10px] font-bold">P2</span>
                       <span className="font-bold text-white">Dispatch OTIF &amp; Factory Gate SLA Engine</span>
                     </div>
                     <p className="text-[11px] text-slate-400 mt-0.5">
@@ -833,7 +833,7 @@ Reply with *P1, P2, P3, P4, or P5* to open that drill-down today.`;
                   <div className="flex items-center gap-2 shrink-0">
                     <button
                       onClick={() => setActiveModule('p2_engine')}
-                      className="px-2.5 py-1 rounded bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 font-semibold cursor-pointer"
+                      className="px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 font-semibold cursor-pointer"
                     >
                       Open in Suite
                     </button>
@@ -881,7 +881,7 @@ Reply with *P1, P2, P3, P4, or P5* to open that drill-down today.`;
                       <span className="font-bold text-white">BinAudit EV — Spares Cycle Count &amp; Slotting Audit</span>
                     </div>
                     <p className="text-[11px] text-slate-400 mt-0.5">
-                      {p4Summary.skusCounted} SKUs Counted • <strong className="text-rose-400">{formatCurrency(p4Summary.shelfShortRupees, 'INR')} Short</strong> • <strong className="text-emerald-400">{formatCurrency(p4Summary.foundStockRupees, 'INR')} Found</strong> • {p4Summary.fastMoversHidden} Hidden Fast Movers
+                      {p4Summary.skusCounted} SKUs Counted • <strong className="text-rose-400">{formatCurrency(p4Summary.shelfShortRupees, 'INR')} Short</strong> • <strong className="text-amber-400">{formatCurrency(p4Summary.foundStockRupees, 'INR')} Found</strong> • {p4Summary.fastMoversHidden} Hidden Fast Movers
                     </p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
@@ -956,22 +956,22 @@ Reply with *P1, P2, P3, P4, or P5* to open that drill-down today.`;
                 <div className="space-y-1.5 text-slate-300">
                   <p><strong className="text-white">Ask Owner:</strong> &ldquo;If we walk to the back rack of your raw-material godown right now, how many lakhs of non-moving steel or cancelled OEM parts are sitting there for over 6 months—and are you paying 11% OD bank interest to hold them?&rdquo;</p>
                   <p><strong className="text-white">Ask Tally Clerk:</strong> &ldquo;Export the Tally Stock Summary with <em>Closing Qty, Value, and Last Voucher Date</em>—or give me the last 6 months Material Issue Register.&rdquo;</p>
-                  <p className="text-emerald-400 font-mono text-[11px] pt-1 border-t border-slate-800">
+                  <p className="text-amber-400 font-mono text-[11px] pt-1 border-t border-slate-800">
                     <strong>Money Hook:</strong> Charge a fixed diagnostic fee OR 10% recovery commission on dead scrap liquidated in 14 days.
                   </p>
                 </div>
               </div>
 
               {/* P2 Playbook */}
-              <div className="p-4 rounded-xl bg-slate-950/90 border border-emerald-500/30 space-y-2.5">
+              <div className="p-4 rounded-xl bg-slate-950/90 border border-amber-500/30 space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono font-bold text-emerald-300">P2 • DISPATCH OTIF &amp; SLA</span>
+                  <span className="font-mono font-bold text-amber-300">P2 • DISPATCH OTIF &amp; SLA</span>
                   <span className="text-[10px] font-mono text-slate-400">Retainer: ₹15k/mo</span>
                 </div>
                 <div className="space-y-1.5 text-slate-300">
                   <p><strong className="text-white">Ask Owner:</strong> &ldquo;Last month, how many times did your biggest OEM customer call you complaining a truck was late or short—and do you know whether Material Short, QC Hold, or Transporter Delay caused most of them?&rdquo;</p>
                   <p><strong className="text-white">Ask Security Guard:</strong> &ldquo;Show me the physical Gate Out-Register book from the last 14 days and compare the truck out-time against the PO promised slot.&rdquo;</p>
-                  <p className="text-emerald-400 font-mono text-[11px] pt-1 border-t border-slate-800">
+                  <p className="text-amber-400 font-mono text-[11px] pt-1 border-t border-slate-800">
                     <strong>Money Hook:</strong> Protect Tier-1 vendor rating &amp; eliminate OEM debit notes using the 1-page IATF 8D CAPA proof report.
                   </p>
                 </div>
@@ -986,7 +986,7 @@ Reply with *P1, P2, P3, P4, or P5* to open that drill-down today.`;
                 <div className="space-y-1.5 text-slate-300">
                   <p><strong className="text-white">Ask Owner:</strong> &ldquo;When two different transport brokers run the exact same Ambattur–Oragadam lane in the same week, why does one bill you ₹4,200 and the other ₹6,300—and how many hours did that lorry sit waiting at your gate?&rdquo;</p>
                   <p><strong className="text-white">Ask Accounts Clerk:</strong> &ldquo;Give me 1 month of yellow Lorry Receipts (LR bills) and the security gate vehicle in/out log.&rdquo;</p>
-                  <p className="text-emerald-400 font-mono text-[11px] pt-1 border-t border-slate-800">
+                  <p className="text-amber-400 font-mono text-[11px] pt-1 border-t border-slate-800">
                     <strong>Money Hook:</strong> Zero upfront risk—charge 25% of verified freight &amp; detention savings recovered over 6 months.
                   </p>
                 </div>
@@ -1001,7 +1001,7 @@ Reply with *P1, P2, P3, P4, or P5* to open that drill-down today.`;
                 <div className="space-y-1.5 text-slate-300">
                   <p><strong className="text-white">Ask Owner:</strong> &ldquo;How many times this week did your counter boy tell a customer a fast-moving spare part was out of stock, when it was actually sitting uncounted on the mezzanine—or missing from pilferage?&rdquo;</p>
                   <p><strong className="text-white">Ask Storekeeper:</strong> &ldquo;Give me your top 25 highest-value/fastest-selling SKUs before the shutter opens at 8:30 AM for a 45-minute blind physical hand count.&rdquo;</p>
-                  <p className="text-emerald-400 font-mono text-[11px] pt-1 border-t border-slate-800">
+                  <p className="text-amber-400 font-mono text-[11px] pt-1 border-t border-slate-800">
                     <strong>Money Hook:</strong> Immediate pilferage detection + moving hidden fast movers to the front counter.
                   </p>
                 </div>
@@ -1016,7 +1016,7 @@ Reply with *P1, P2, P3, P4, or P5* to open that drill-down today.`;
                 <div className="space-y-1.5 text-slate-300">
                   <p><strong className="text-white">Ask Owner:</strong> &ldquo;Every Monday at 9:00 AM, before you walk into your factory, do you know on one WhatsApp screen: (1) Dead Cash, (2) Stockout Risk SKUs, (3) Late Loads, (4) Cost/Trip, (5) OTIF %, and (6) Overdue Bills &gt;30d?&rdquo;</p>
                   <p><strong className="text-white">Ask Accounts Head:</strong> &ldquo;Every Saturday at 4 PM, send me the 8 yellow numbers from Tally Outstandings and the Gate Register.&rdquo;</p>
-                  <p className="text-emerald-400 font-mono text-[11px] pt-1 border-t border-slate-800">
+                  <p className="text-amber-400 font-mono text-[11px] pt-1 border-t border-slate-800">
                     <strong>Money Hook:</strong> You are not selling software; you are selling the Owner&apos;s Monday 9 AM peace of mind.
                   </p>
                 </div>
@@ -1026,7 +1026,7 @@ Reply with *P1, P2, P3, P4, or P5* to open that drill-down today.`;
               <div className="p-4 rounded-xl bg-indigo-950/30 border border-indigo-500/40 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <span className="font-mono font-bold text-indigo-300">P1–P5 • FULL SUITE UPSELL</span>
-                  <span className="text-[10px] font-mono text-emerald-300">LTV: ₹2.5L–₹4.5L/yr</span>
+                  <span className="text-[10px] font-mono text-amber-300">LTV: ₹2.5L–₹4.5L/yr</span>
                 </div>
                 <div className="space-y-1.5 text-slate-300">
                   <p><strong className="text-white">The Sequencing Rule:</strong> Never pitch all 5 modules on Day 1. Land with <strong>ONE bleeding wound</strong> (usually P3 Freight Leak or P1 Dead Stock) as a 48-hour proof audit using their own CSV/bills.</p>

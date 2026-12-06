@@ -57,7 +57,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           {/* Brand & Store Details */}
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold text-lg shadow-inner">
+            <div className="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 font-bold text-lg shadow-inner">
               ⚡
             </div>
             <div>
@@ -74,8 +74,8 @@ export const Header: React.FC<HeaderProps> = ({
                 </span>
               </div>
               <div className="flex items-center gap-3 text-xs text-slate-400">
-                <span className="flex items-center gap-1 text-emerald-400/90 font-medium">
-                  <Calendar className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="flex items-center gap-1 text-amber-400/90 font-medium">
+                  <Calendar className="w-3.5 h-3.5 text-amber-400" />
                   Count Date: <strong className="text-white font-mono">{rules.countDate} (Pre-Shutter Morning)</strong>
                 </span>
                 <span className="hidden md:inline text-slate-600">|</span>
@@ -90,12 +90,12 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="flex flex-wrap items-center gap-2">
             {/* RBAC Role Selector */}
             <div className="flex items-center gap-1.5 bg-slate-800/90 px-2.5 py-1 rounded-lg border border-slate-700 text-xs">
-              <UserCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <UserCheck className="w-3.5 h-3.5 text-amber-400" />
               <span className="text-slate-400 font-medium">Role:</span>
               <select
                 value={activeRole}
                 onChange={(e) => onRoleChange(e.target.value as UserRole)}
-                className="bg-transparent text-emerald-300 font-semibold focus:outline-none cursor-pointer"
+                className="bg-transparent text-amber-300 font-semibold focus:outline-none cursor-pointer"
               >
                 <option value="owner" className="bg-slate-800 text-white">Owner View (₹ Focus)</option>
                 <option value="auditor" className="bg-slate-800 text-white">Lead Auditor (Full)</option>
@@ -111,7 +111,7 @@ export const Header: React.FC<HeaderProps> = ({
               className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
                 isOffline
                   ? 'bg-amber-950/60 text-amber-300 border-amber-800/80 hover:bg-amber-900/60'
-                  : 'bg-slate-800 text-emerald-400 border-slate-700 hover:bg-slate-750'
+                  : 'bg-slate-800 text-amber-400 border-slate-700 hover:bg-slate-750'
               }`}
             >
               {isOffline ? (
@@ -121,7 +121,7 @@ export const Header: React.FC<HeaderProps> = ({
                 </>
               ) : (
                 <>
-                  <Wifi className="w-3.5 h-3.5 text-emerald-400" />
+                  <Wifi className="w-3.5 h-3.5 text-amber-400" />
                   <span>Tally ERP Synced</span>
                 </>
               )}
@@ -130,7 +130,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Barcode Scanner Button */}
             <button
               onClick={onOpenScanner}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-lg shadow-sm transition-all active:scale-95"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold rounded-lg shadow-sm transition-all active:scale-95"
             >
               <QrCode className="w-4 h-4" />
               <span className="hidden sm:inline">Scan SKU</span>

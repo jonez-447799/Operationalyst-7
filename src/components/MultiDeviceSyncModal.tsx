@@ -162,7 +162,7 @@ export const MultiDeviceSyncModal: React.FC<MultiDeviceSyncModalProps> = ({
             <div
               className={`p-3.5 rounded-xl border text-xs font-bold flex items-center gap-2 ${
                 statusMessage.type === 'ok'
-                  ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                  ? 'bg-amber-500/15 border-amber-500/40 text-amber-300'
                   : 'bg-rose-500/15 border-rose-500/40 text-rose-300'
               }`}
             >

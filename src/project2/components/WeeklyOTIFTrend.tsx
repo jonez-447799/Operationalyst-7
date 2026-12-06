@@ -140,10 +140,10 @@ export const WeeklyOTIFTrend: React.FC<WeeklyOTIFTrendProps> = ({ dispatches, ru
         <div className="flex items-center gap-2 shrink-0">
           <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono font-bold border ${
             isImproving 
-              ? 'bg-emerald-950/40 text-emerald-300 border-emerald-500/30' 
+              ? 'bg-amber-950/40 text-amber-300 border-amber-500/30' 
               : 'bg-rose-950/40 text-rose-300 border-rose-500/30'
           }`}>
-            <ArrowUpRight className={`w-3.5 h-3.5 ${isImproving ? 'text-emerald-400' : 'text-rose-400 rotate-90'}`} />
+            <ArrowUpRight className={`w-3.5 h-3.5 ${isImproving ? 'text-amber-400' : 'text-rose-400 rotate-90'}`} />
             <span>
               {isImproving ? `+${delta}% Trend` : `${delta}% Drop`} (W36 $\rightarrow$ W39)
             </span>
@@ -233,7 +233,7 @@ export const WeeklyOTIFTrend: React.FC<WeeklyOTIFTrendProps> = ({ dispatches, ru
                     <div className="grid grid-cols-2 gap-2 font-mono pt-1 text-[11px]">
                       <div className="bg-slate-900 p-1.5 rounded border border-slate-800">
                         <span className="text-slate-400 block text-[10px]">Passes:</span>
-                        <span className="text-emerald-400 font-bold">{d.passes} loads</span>
+                        <span className="text-amber-400 font-bold">{d.passes} loads</span>
                       </div>
                       <div className="bg-slate-900 p-1.5 rounded border border-slate-800">
                         <span className="text-slate-400 block text-[10px]">Fails:</span>
@@ -244,7 +244,7 @@ export const WeeklyOTIFTrend: React.FC<WeeklyOTIFTrendProps> = ({ dispatches, ru
                     <div className="flex items-center justify-between pt-1">
                       <span className="text-slate-300 font-medium">OTIF Score:</span>
                       <span className={`font-mono font-black text-sm ${
-                        d.otifPercent >= 70 ? 'text-emerald-400' : d.otifPercent >= 50 ? 'text-amber-400' : 'text-rose-400'
+                        d.otifPercent >= 70 ? 'text-amber-400' : d.otifPercent >= 50 ? 'text-amber-400' : 'text-rose-400'
                       }`}>
                         {d.otifPercent}% ({d.passes} of {d.total})
                       </span>
@@ -273,7 +273,7 @@ export const WeeklyOTIFTrend: React.FC<WeeklyOTIFTrendProps> = ({ dispatches, ru
               dataKey="passes"
               name="Passes"
               stackId="loads"
-              fill="#10b981"
+              fill="#f59e0b"
               radius={[0, 0, 0, 0]}
             />
             <Bar
@@ -317,7 +317,7 @@ export const WeeklyOTIFTrend: React.FC<WeeklyOTIFTrendProps> = ({ dispatches, ru
             </div>
             <div className="flex items-baseline justify-between">
               <span className={`text-base font-extrabold ${
-                w.otifPercent >= 60 ? 'text-emerald-400' : w.otifPercent >= 45 ? 'text-amber-400' : 'text-rose-400'
+                w.otifPercent >= 60 ? 'text-amber-400' : w.otifPercent >= 45 ? 'text-amber-400' : 'text-rose-400'
               }`}>
                 {w.otifPercent}%
               </span>
@@ -328,7 +328,7 @@ export const WeeklyOTIFTrend: React.FC<WeeklyOTIFTrendProps> = ({ dispatches, ru
             <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mt-1.5">
               <div 
                 className={`h-full rounded-full ${
-                  w.otifPercent >= 60 ? 'bg-emerald-500' : w.otifPercent >= 45 ? 'bg-amber-500' : 'bg-rose-500'
+                  w.otifPercent >= 60 ? 'bg-amber-500' : w.otifPercent >= 45 ? 'bg-amber-500' : 'bg-rose-500'
                 }`}
                 style={{ width: `${w.otifPercent}%` }}
               />
@@ -344,7 +344,7 @@ export const WeeklyOTIFTrend: React.FC<WeeklyOTIFTrendProps> = ({ dispatches, ru
           <span className="font-semibold text-white">Plant Performance Trajectory:</span>{' '}
           In Week 36, only 5 of 16 loads passed (31% OTIF) due to unchecked supplier gating. Once real-time gate pass verification was enacted, 
           performance rebounded to <span className="text-amber-300 font-bold">{chartData[2].otifPercent}%</span> in W38 and{' '}
-          <span className="text-emerald-400 font-bold">{chartData[3].otifPercent}%</span> in W39. 
+          <span className="text-amber-400 font-bold">{chartData[3].otifPercent}%</span> in W39. 
           Presenting this verified upward SLA trajectory during quarterly OEM vendor audits protects your Tier-1 supplier rating and eliminates arbitrary debit penalties.
         </div>
       </div>

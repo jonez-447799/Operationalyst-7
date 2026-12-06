@@ -49,7 +49,7 @@ export const CapacityRiskMatrix: React.FC<CapacityRiskMatrixProps> = ({ onNaviga
               key={carrier.transporter}
               className={`rounded-xl border p-5 space-y-4 flex flex-col justify-between ${
                 carrier.transporter === 'Murugan' 
-                  ? 'border-emerald-200 bg-emerald-50/20' 
+                  ? 'border-amber-200 bg-amber-50/20' 
                   : carrier.transporter.includes('Siva')
                     ? 'border-amber-200 bg-amber-50/20'
                     : 'border-slate-200 bg-slate-50/40'
@@ -66,7 +66,7 @@ export const CapacityRiskMatrix: React.FC<CapacityRiskMatrixProps> = ({ onNaviga
                   <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold ${
                     carrier.transporter === 'Murugan'
                       ? 'bg-amber-100 text-amber-900 border border-amber-300'
-                      : 'bg-emerald-100 text-emerald-900 border border-emerald-300'
+                      : 'bg-amber-100 text-amber-900 border border-amber-300'
                   }`}>
                     {carrier.dailyAvailabilityConfidence}% Fleet Availability
                   </span>
@@ -79,7 +79,7 @@ export const CapacityRiskMatrix: React.FC<CapacityRiskMatrixProps> = ({ onNaviga
                   </div>
                   <div className="flex justify-between py-1 border-b border-slate-200/60">
                     <span className="text-slate-600">Recommended Allocation:</span>
-                    <strong className="font-mono font-bold text-emerald-700 text-sm">
+                    <strong className="font-mono font-bold text-amber-700 text-sm">
                       {carrier.recommendedAllocationPct}% Target
                     </strong>
                   </div>
@@ -105,7 +105,7 @@ export const CapacityRiskMatrix: React.FC<CapacityRiskMatrixProps> = ({ onNaviga
       {/* The 70 / 25 / 5 Dual Sourcing Recommendation */}
       <div className="bg-slate-900 text-white rounded-xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-1 max-w-2xl">
-          <span className="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">
+          <span className="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider">
             Optimized Dual-Sourcing Solution
           </span>
           <h3 className="text-lg font-bold text-white">
@@ -120,7 +120,7 @@ export const CapacityRiskMatrix: React.FC<CapacityRiskMatrixProps> = ({ onNaviga
 
         <div className="shrink-0 bg-slate-800 border border-slate-700 p-4 rounded-lg text-center font-mono">
           <span className="text-xs text-slate-400 block">Line Stoppage Risk</span>
-          <span className="text-2xl font-bold text-emerald-400 block mt-0.5">NEAR ZERO</span>
+          <span className="text-2xl font-bold text-amber-400 block mt-0.5">NEAR ZERO</span>
           <span className="text-[10px] text-slate-400 block mt-1">94.8% Leak Captured</span>
         </div>
       </div>

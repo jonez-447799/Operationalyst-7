@@ -88,7 +88,7 @@ export const AdToDemoFunnelModal: React.FC<AdToDemoFunnelModalProps> = ({
               onClick={() => setActiveStage(stg.num)}
               className={`py-2 px-1 rounded-lg cursor-pointer transition text-center truncate ${
                 activeStage === stg.num
-                  ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow-md font-black'
+                  ? 'bg-gradient-to-r from-amber-500 to-teal-500 text-slate-950 shadow-md font-black'
                   : 'text-slate-400 hover:text-white hover:bg-slate-850'
               }`}
             >
@@ -112,7 +112,7 @@ export const AdToDemoFunnelModal: React.FC<AdToDemoFunnelModalProps> = ({
               {/* Social Ad Mockup */}
               <div className="max-w-xl mx-auto rounded-xl bg-slate-900 border border-slate-750 p-4 space-y-3 shadow-lg">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-xs">
+                  <div className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-xs">
                     OP
                   </div>
                   <div>
@@ -137,12 +137,12 @@ export const AdToDemoFunnelModal: React.FC<AdToDemoFunnelModalProps> = ({
                 </div>
 
                 <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-between gap-3">
-                  <div className="text-xs font-bold text-emerald-300">
+                  <div className="text-xs font-bold text-amber-300">
                     Get Free Factory Audit · 100% Confidential
                   </div>
                   <button
                     onClick={() => setActiveStage(2)}
-                    className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black cursor-pointer"
                   >
                     Click Ad ➔
                   </button>
@@ -159,7 +159,7 @@ export const AdToDemoFunnelModal: React.FC<AdToDemoFunnelModalProps> = ({
           {activeStage === 2 && (
             <div className="space-y-4 animate-in fade-in duration-200">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">
+                <span className="text-xs font-mono font-bold text-amber-400 uppercase tracking-widest">
                   Stage 2: Factory Audit Landing Page (Ad Destination)
                 </span>
                 <span className="text-[11px] font-mono text-slate-400">Conversion Rate Benchmark: 18–26%</span>
@@ -190,7 +190,7 @@ export const AdToDemoFunnelModal: React.FC<AdToDemoFunnelModalProps> = ({
                       onClose();
                       onOpenAuditPage();
                     }}
-                    className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>Open Live Factory Audit Page</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -264,7 +264,7 @@ export const AdToDemoFunnelModal: React.FC<AdToDemoFunnelModalProps> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-xs">
                   <div className="p-3 rounded-lg bg-slate-950 border border-slate-800">
-                    <span className="text-emerald-400 font-bold">Question 1:</span>
+                    <span className="text-amber-400 font-bold">Question 1:</span>
                     <p className="text-white mt-1">&ldquo;What is your total active inventory value right now?&rdquo;</p>
                   </div>
                   <div className="p-3 rounded-lg bg-slate-950 border border-slate-800">
@@ -297,13 +297,13 @@ export const AdToDemoFunnelModal: React.FC<AdToDemoFunnelModalProps> = ({
           {activeStage === 5 && (
             <div className="space-y-4 animate-in fade-in duration-200">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">
+                <span className="text-xs font-mono font-bold text-amber-400 uppercase tracking-widest">
                   Stage 5: Present Their Personalized Factory Audit
                 </span>
-                <span className="text-[11px] font-mono text-emerald-300 font-bold">Rupee Impact First</span>
+                <span className="text-[11px] font-mono text-amber-300 font-bold">Rupee Impact First</span>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-900 border border-emerald-500/40 space-y-3 font-mono">
+              <div className="p-4 rounded-xl bg-slate-900 border border-amber-500/40 space-y-3 font-mono">
                 <div className="text-xs text-slate-300">
                   Share the 1-page executive diagnostic on their factory data:
                 </div>
@@ -321,9 +321,9 @@ export const AdToDemoFunnelModal: React.FC<AdToDemoFunnelModalProps> = ({
                     <div className="text-[10px] text-slate-400">Slow Moving</div>
                     <div className="text-lg font-black text-amber-300">₹42.0 Lakhs</div>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-slate-950 border border-emerald-500/40">
-                    <div className="text-[10px] text-emerald-300 font-bold">Capital Recovery</div>
-                    <div className="text-lg font-black text-emerald-400">₹14.5 Lakhs</div>
+                  <div className="p-2.5 rounded-lg bg-slate-950 border border-amber-500/40">
+                    <div className="text-[10px] text-amber-300 font-bold">Capital Recovery</div>
+                    <div className="text-lg font-black text-amber-400">₹14.5 Lakhs</div>
                   </div>
                 </div>
 
@@ -334,7 +334,7 @@ export const AdToDemoFunnelModal: React.FC<AdToDemoFunnelModalProps> = ({
                 <div className="pt-2">
                   <button
                     onClick={() => setActiveStage(6)}
-                    className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs cursor-pointer"
                   >
                     Next: Transition to Software Command Center ➔
                   </button>
@@ -350,7 +350,7 @@ export const AdToDemoFunnelModal: React.FC<AdToDemoFunnelModalProps> = ({
                 <span className="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest">
                   Stage 6: The Software Reveal (Context Earned)
                 </span>
-                <span className="text-[11px] font-mono text-emerald-300 font-bold">High Buyer Readiness</span>
+                <span className="text-[11px] font-mono text-amber-300 font-bold">High Buyer Readiness</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-900 border border-indigo-500/40 space-y-3 font-sans">
@@ -370,7 +370,7 @@ export const AdToDemoFunnelModal: React.FC<AdToDemoFunnelModalProps> = ({
                       onClose();
                       onLaunchLiveDemo('ceo_master');
                     }}
-                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black text-xs flex items-center gap-1.5 cursor-pointer shadow-md"
+                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-teal-400 hover:from-amber-400 hover:to-teal-300 text-slate-950 font-black text-xs flex items-center gap-1.5 cursor-pointer shadow-md"
                   >
                     <span>Launch CEO Master Command Center ➔</span>
                   </button>
@@ -405,7 +405,7 @@ export const AdToDemoFunnelModal: React.FC<AdToDemoFunnelModalProps> = ({
             <button
               onClick={() => setActiveStage((p) => Math.min(6, p + 1))}
               disabled={activeStage === 6}
-              className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-850 text-emerald-400 hover:text-emerald-300 disabled:opacity-40 text-xs font-mono font-bold cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-850 text-amber-400 hover:text-amber-300 disabled:opacity-40 text-xs font-mono font-bold cursor-pointer"
             >
               Next Stage →
             </button>

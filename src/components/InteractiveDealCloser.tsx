@@ -230,7 +230,7 @@ Reply "APPROVE OPTION A" or "APPROVE OPTION B" and have Accounts share:
           </button>
           <button
             onClick={handleCopyProposal}
-            className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-2 shadow-lg cursor-pointer transition"
+            className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold flex items-center gap-2 shadow-lg cursor-pointer transition"
           >
             {copiedProposal ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
             <span>{copiedProposal ? 'Copied WhatsApp Proposal!' : 'Copy Dual Proposal (WhatsApp)'}</span>
@@ -315,7 +315,7 @@ Reply "APPROVE OPTION A" or "APPROVE OPTION B" and have Accounts share:
                 type="number"
                 value={monthlyDispatchesCount}
                 onChange={(e) => setMonthlyDispatchesCount(Math.max(5, Number(e.target.value)))}
-                className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs font-mono text-emerald-300 font-bold"
+                className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs font-mono text-amber-300 font-bold"
               />
             </div>
 
@@ -333,7 +333,7 @@ Reply "APPROVE OPTION A" or "APPROVE OPTION B" and have Accounts share:
           </div>
 
           {/* Part B: 4 Strategic Diagnostic Questions */}
-          <div className="text-xs font-bold uppercase tracking-wider font-mono text-emerald-400 flex items-center gap-1.5 pt-2">
+          <div className="text-xs font-bold uppercase tracking-wider font-mono text-amber-400 flex items-center gap-1.5 pt-2">
             <HelpCircle className="w-4 h-4" />
             <span>Part B: 4 Diagnostic Questions That Dictate Sequence &amp; Business Model (DFY vs SaaS)</span>
           </div>
@@ -378,7 +378,7 @@ Reply "APPROVE OPTION A" or "APPROVE OPTION B" and have Accounts share:
                 <select
                   value={q3ExecutionPreference}
                   onChange={(e) => setQ3ExecutionPreference(e.target.value as any)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-emerald-300 font-semibold"
+                  className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-amber-300 font-semibold"
                 >
                   <option value="done_for_you">Owner wants Done-For-You Monday Report (Model A)</option>
                   <option value="hybrid">We set it up for 30 days, then hand over (Hybrid)</option>
@@ -409,7 +409,7 @@ Reply "APPROVE OPTION A" or "APPROVE OPTION B" and have Accounts share:
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div>
-                <span className="text-[10px] font-mono uppercase text-emerald-400 font-bold">
+                <span className="text-[10px] font-mono uppercase text-amber-400 font-bold">
                   AI Deal Diagnosis for {prospectName}
                 </span>
                 <h3 className="text-base font-black text-white mt-0.5">
@@ -449,9 +449,9 @@ Reply "APPROVE OPTION A" or "APPROVE OPTION B" and have Accounts share:
                     Dead Stock ({formatCurrency(recommendation.estDeadCashUnlock, 'INR')}) + Debtors
                   </div>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-900 border border-emerald-500/30">
-                  <div className="text-[10px] text-emerald-300 font-mono uppercase">Annual P&amp;L Bleed Saved</div>
-                  <div className="text-lg font-black font-mono text-emerald-400">
+                <div className="p-3 rounded-xl bg-slate-900 border border-amber-500/30">
+                  <div className="text-[10px] text-amber-300 font-mono uppercase">Annual P&amp;L Bleed Saved</div>
+                  <div className="text-lg font-black font-mono text-amber-400">
                     {formatCurrency(recommendation.totalAnnualPnLSaved, 'INR')}/yr
                   </div>
                   <div className="text-[10px] text-slate-400">
@@ -467,14 +467,14 @@ Reply "APPROVE OPTION A" or "APPROVE OPTION B" and have Accounts share:
                 Present Both Options Side-by-Side (The &ldquo;Choice Close&rdquo;):
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                <div className="p-3 rounded-xl bg-emerald-950/20 border border-emerald-500/40 space-y-1">
-                  <div className="font-mono text-[10px] uppercase text-emerald-400 font-bold">
+                <div className="p-3 rounded-xl bg-amber-950/20 border border-amber-500/40 space-y-1">
+                  <div className="font-mono text-[10px] uppercase text-amber-400 font-bold">
                     Option A: Done-For-You Agency
                   </div>
                   <div className="font-black text-white text-sm">
                     ₹{recommendation.diagnosticFee.toLocaleString('en-IN')} Diagnostic
                   </div>
-                  <div className="text-emerald-300 font-mono font-bold text-xs">
+                  <div className="text-amber-300 font-mono font-bold text-xs">
                     + ₹{recommendation.monthlyFee.toLocaleString('en-IN')}/mo Retainer
                   </div>
                   <p className="text-[11px] text-slate-400 pt-1">

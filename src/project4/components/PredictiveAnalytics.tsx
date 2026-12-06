@@ -67,7 +67,7 @@ export const PredictiveAnalytics: React.FC<PredictiveAnalyticsProps> = ({
             <span className="font-semibold uppercase tracking-wider text-[10px]">
               Selling Face Slotting Efficiency
             </span>
-            <Sparkles className="w-4 h-4 text-emerald-400" />
+            <Sparkles className="w-4 h-4 text-amber-400" />
           </div>
           <div className="my-2">
             <div className="text-3xl font-black text-white font-mono">{slottingScore}%</div>
@@ -79,7 +79,7 @@ export const PredictiveAnalytics: React.FC<PredictiveAnalyticsProps> = ({
             <div
               className={`h-full transition-all ${
                 slottingScore >= 80
-                  ? 'bg-emerald-500'
+                  ? 'bg-amber-500'
                   : slottingScore >= 50
                   ? 'bg-amber-500'
                   : 'bg-rose-500'
@@ -131,7 +131,7 @@ export const PredictiveAnalytics: React.FC<PredictiveAnalyticsProps> = ({
               High-velocity parts about to cause service bay / counter turn-aways
             </div>
           </div>
-          <div className="text-[11px] text-emerald-400 font-medium">
+          <div className="text-[11px] text-amber-400 font-medium">
             Est. Spot-Buy / Turn-Away Risk: {formatINR(annualEmergencyPurchaseAndLostJobBleed)}/yr
           </div>
         </div>
@@ -171,7 +171,7 @@ export const PredictiveAnalytics: React.FC<PredictiveAnalyticsProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
           <div>
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-emerald-400" />
+              <TrendingUp className="w-4 h-4 text-amber-400" />
               <span>Predictive Stock Shortage &amp; Days of Inventory</span>
             </h3>
             <p className="text-xs text-slate-400">
@@ -196,7 +196,7 @@ export const PredictiveAnalytics: React.FC<PredictiveAnalyticsProps> = ({
             <tbody className="divide-y divide-slate-800">
               {shortages.slice(0, 8).map((shortage) => (
                 <tr key={shortage.code} className="hover:bg-slate-800/40">
-                  <td className="py-2.5 px-3 font-mono font-bold text-emerald-400">
+                  <td className="py-2.5 px-3 font-mono font-bold text-amber-400">
                     {shortage.code}
                   </td>
                   <td className="py-2.5 px-3 font-medium text-white">
@@ -215,7 +215,7 @@ export const PredictiveAnalytics: React.FC<PredictiveAnalyticsProps> = ({
                           ? 'text-rose-400'
                           : shortage.daysRemaining <= 30
                           ? 'text-amber-400'
-                          : 'text-emerald-400'
+                          : 'text-amber-400'
                       }
                     >
                       {shortage.daysRemaining} days
@@ -228,13 +228,13 @@ export const PredictiveAnalytics: React.FC<PredictiveAnalyticsProps> = ({
                           ? 'bg-rose-950 text-rose-300 border border-rose-800'
                           : shortage.severity === 'warning'
                           ? 'bg-amber-950 text-amber-300 border border-amber-800'
-                          : 'bg-emerald-950 text-emerald-300 border border-emerald-800'
+                          : 'bg-amber-950 text-amber-300 border border-amber-800'
                       }`}
                     >
                       {shortage.severity}
                     </span>
                   </td>
-                  <td className="py-2.5 px-3 text-right font-mono font-semibold text-emerald-300">
+                  <td className="py-2.5 px-3 text-right font-mono font-semibold text-amber-300">
                     +{shortage.recommendedReorderQty} units
                   </td>
                 </tr>
