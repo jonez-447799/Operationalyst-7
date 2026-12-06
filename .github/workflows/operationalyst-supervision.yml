@@ -106,3 +106,91 @@ jobs:
             }') || { echo "Could not build payload; ignoring so CI never fails."; exit 0; }
           curl -sS -m 10 -X POST -H "Content-Type: application/json" -d "$PAYLOAD" "$FOUNDER_WEBHOOK_URL" >/dev/null 2>&1 || echo "Webhook POST returned non-2xx or timed out; ignoring so CI never fails."
           exit 0
+
+      - name: Notify Founder Gmail SMTP (Pass/Fail)
+        if: always()
+        continue-on-error: true
+        env:
+          GMAIL_USERNAME: ${{ secrets.GMAIL_USERNAME }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          FOUNDER_ALERT_EMAIL: ${{ secrets.FOUNDER_ALERT_EMAIL }}
+          REPO_NAME: ${{ github.repository }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+          EVENT_NAME: ${{ github.event_name }}
+          BRANCH_NAME: ${{ github.ref_name }}
+          COMMIT_SHA: ${{ github.sha }}
+          JOB_STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if ! command -v python3 >/dev/null 2>&1; then
+            echo "python3 unavailable; skipping Gmail SMTP alert cleanly."
+            exit 0
+          fi
+          python3 - <<'PY' || echo "Gmail SMTP helper exited non-zero; ignoring so CI never fails."
+          import os
+          import re
+          import smtplib
+          import ssl
+          import sys
+          from email.message import EmailMessage
+
+          def clean_header(val: str) -> str:
+              return " ".join((val or "").splitlines()).strip()
+
+          gmail_user = clean_header(os.environ.get("GMAIL_USERNAME", ""))
+          gmail_app_password = (os.environ.get("GMAIL_APP_PASSWORD") or "").strip()
+          if re.fullmatch(r"[A-Za-z0-9]{4}(?: [A-Za-z0-9]{4}){3}", gmail_app_password):
+              gmail_app_password = gmail_app_password.replace(" ", "")
+
+          if not gmail_user or not gmail_app_password:
+              print("GMAIL_USERNAME or GMAIL_APP_PASSWORD is unset; skipping Gmail SMTP alert cleanly.")
+              sys.exit(0)
+
+          raw_recipient = clean_header(os.environ.get("FOUNDER_ALERT_EMAIL", ""))
+          recipients = [addr.strip() for addr in raw_recipient.split(",") if addr.strip()]
+          if not recipients:
+              recipients = [gmail_user]
+
+          repo = clean_header(os.environ.get("REPO_NAME", "jonez-447799/Operationalyst-7"))
+          workflow = clean_header(os.environ.get("WORKFLOW_NAME", "CI"))
+          event = clean_header(os.environ.get("EVENT_NAME", "unknown"))
+          branch = clean_header(os.environ.get("BRANCH_NAME", "unknown"))
+          commit = clean_header(os.environ.get("COMMIT_SHA", ""))
+          short_sha = commit[:7] if commit else "unknown"
+          status = clean_header(os.environ.get("JOB_STATUS", "unknown")).upper()
+          run_url = clean_header(os.environ.get("RUN_URL", ""))
+
+          msg = EmailMessage()
+          msg["Subject"] = f"[OPERATIONALYST][{status}] {repo} • {workflow} ({branch} @ {short_sha})"
+          msg["From"] = gmail_user
+          msg["To"] = ", ".join(recipients)
+          msg.set_content(
+              "\n".join(
+                  [
+                      "Operationalyst Automated CI Run Alert",
+                      "Brand: OPERATIONALYST",
+                      "Owner: C.JONES SNOWIN",
+                      f"Repository: {repo}",
+                      f"Workflow: {workflow}",
+                      f"Status: {status}",
+                      f"Event: {event}",
+                      f"Branch: {branch}",
+                      f"Commit: {commit}",
+                      f"Run URL: {run_url}",
+                  ]
+              )
+              + "\n"
+          )
+
+          try:
+              ctx = ssl.create_default_context()
+              with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=15, context=ctx) as smtp:
+                  smtp.login(gmail_user, gmail_app_password)
+                  smtp.send_message(msg)
+              print("Founder Gmail SMTP alert dispatched successfully.")
+          except Exception as exc:
+              print(f"Gmail SMTP alert skipped due to {type(exc).__name__}; ignoring so CI never fails.")
+          sys.exit(0)
+          PY
+          exit 0
+
