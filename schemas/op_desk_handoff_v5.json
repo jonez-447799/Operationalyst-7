@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://operationalyst.com/schemas/op_desk_handoff_v5.json",
+  "title": "Operationalyst AI Desk Handoff v5.0.0",
+  "description": "Standard JSON handoff envelope exchanged between Operationalyst AI desks OP-00 through OP-09. All INR amounts are string-encoded fixed-point Decimal(38,6) values computed by the Python Decimal engine; no LLM arithmetic and no binary floats.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "handoff_id",
+    "from_desk",
+    "to_desk",
+    "brand_firewall",
+    "founder",
+    "math_mode",
+    "created_utc",
+    "audit",
+    "financials_inr",
+    "poka_yoke_gates",
+    "invoicing",
+    "purge"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "5.0.0"
+    },
+    "handoff_id": {
+      "type": "string",
+      "pattern": "^HO-[A-Z0-9-]{6,64}$"
+    },
+    "from_desk": { "$ref": "#/$defs/desk_id" },
+    "to_desk": { "$ref": "#/$defs/desk_id" },
+    "brand_firewall": {
+      "const": "OPERATIONALYST_ONLY"
+    },
+    "founder": {
+      "const": "C.JONES SNOWIN"
+    },
+    "math_mode": {
+      "const": "PYTHON_DECIMAL_EXACT"
+    },
+    "created_utc": { "$ref": "#/$defs/utc_timestamp" },
+    "notes": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "Free-text hand-off note. Must contain no vendor names, GSTIN, phone numbers or client PII."
+    },
+    "audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "audit_id",
+        "audit_completed_utc",
+        "raw_input_sha256",
+        "clean_output_sha256",
+        "workbook_tabs",
+        "sku_count"
+      ],
+      "properties": {
+        "audit_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9-]{3,63}$"
+        },
+        "audit_completed_utc": { "$ref": "#/$defs/utc_timestamp" },
+        "raw_input_sha256": { "$ref": "#/$defs/sha256_hex" },
+        "clean_output_sha256": { "$ref": "#/$defs/sha256_hex" },
+        "sku_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "workbook_tabs": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "prefixItems": [
+            { "const": "01_Exec_Health" },
+            { "const": "02_Idle_180d_Hitlist" },
+            { "const": "03_CARO_Bank_DP" },
+            { "const": "04_AS2_NRV_Ageing" },
+            { "const": "05_Freight_Audit" },
+            { "const": "06_Spares_Guard" },
+            { "const": "07_Reorder_Cap" },
+            { "const": "08_Audit_Trail" }
+          ],
+          "items": false
+        }
+      }
+    },
+    "financials_inr": {
+      "type": "object",
+      "description": "Every field is a string-encoded Decimal(38,6) INR amount (Indian comma notation and currency prefixes already normalised away).",
+      "additionalProperties": false,
+      "required": [
+        "reported_total_value_inr",
+        "reconciled_stock_value_inr",
+        "net_cash_trap_inr",
+        "carrying_burn_annual_inr",
+        "bank_dp_risk_inr",
+        "freight_leak_annual_inr",
+        "shielded_spares_value_inr"
+      ],
+      "properties": {
+        "reported_total_value_inr": { "$ref": "#/$defs/inr_decimal" },
+        "reconciled_stock_value_inr": { "$ref": "#/$defs/inr_decimal" },
+        "net_cash_trap_inr": { "$ref": "#/$defs/inr_decimal" },
+        "carrying_burn_annual_inr": { "$ref": "#/$defs/inr_decimal" },
+        "bank_dp_risk_inr": { "$ref": "#/$defs/inr_decimal" },
+        "freight_leak_annual_inr": { "$ref": "#/$defs/inr_decimal" },
+        "shielded_spares_value_inr": { "$ref": "#/$defs/inr_decimal" },
+        "msme_43bh_disallowance_risk_inr": { "$ref": "#/$defs/inr_decimal" }
+      }
+    },
+    "spares_shield": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["anchor_sku", "critical_spares_count", "status"],
+      "properties": {
+        "anchor_sku": { "const": "SP-2210" },
+        "critical_spares_count": { "const": 18 },
+        "status": { "const": "SHIELDED" }
+      }
+    },
+    "poka_yoke_gates": {
+      "type": "object",
+      "description": "8-point Poka-Yoke release gates. A handoff is shippable only when every gate is PASS.",
+      "additionalProperties": false,
+      "required": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8"],
+      "properties": {
+        "G1": { "$ref": "#/$defs/gate_result" },
+        "G2": { "$ref": "#/$defs/gate_result" },
+        "G3": { "$ref": "#/$defs/gate_result" },
+        "G4": { "$ref": "#/$defs/gate_result" },
+        "G5": { "$ref": "#/$defs/gate_result" },
+        "G6": { "$ref": "#/$defs/gate_result" },
+        "G7": { "$ref": "#/$defs/gate_result" },
+        "G8": { "$ref": "#/$defs/gate_result" }
+      }
+    },
+    "invoicing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "invoice_type",
+        "gst_rate_percent",
+        "gstin_present",
+        "udyam_registration",
+        "founder_signoff"
+      ],
+      "properties": {
+        "invoice_type": { "const": "BILL_OF_SUPPLY" },
+        "gst_rate_percent": { "const": "0" },
+        "gstin_present": { "const": false },
+        "udyam_registration": { "const": "UDYAM-TN-02-0444630" },
+        "founder_signoff": { "const": "C.JONES SNOWIN" },
+        "business": { "const": "Snowin Ventures" }
+      }
+    },
+    "purge": {
+      "type": "object",
+      "description": "Day-14 DELCERT purge contract (NIST SP 800-88 Rev. 2 media sanitization).",
+      "additionalProperties": false,
+      "required": [
+        "purge_standard",
+        "purge_window_days",
+        "audit_completed_utc",
+        "delcert_purge_scheduled_utc"
+      ],
+      "properties": {
+        "purge_standard": { "const": "NIST_SP_800_88_REV2" },
+        "purge_window_days": { "const": 14 },
+        "audit_completed_utc": { "$ref": "#/$defs/utc_timestamp" },
+        "delcert_purge_scheduled_utc": { "$ref": "#/$defs/utc_timestamp" },
+        "delcert_id": {
+          "type": "string",
+          "pattern": "^DELCERT-[A-Z0-9-]{6,64}$"
+        },
+        "delcert_sha256": { "$ref": "#/$defs/sha256_hex" },
+        "purge_method": {
+          "enum": ["CRYPTO_ERASE_KMS_KEY_DESTROY", "CLEAR", "PURGE", "DESTROY"]
+        },
+        "purge_executed_utc": { "$ref": "#/$defs/utc_timestamp" }
+      }
+    }
+  },
+  "$defs": {
+    "desk_id": {
+      "type": "string",
+      "enum": [
+        "OP-00",
+        "OP-01",
+        "OP-02",
+        "OP-03",
+        "OP-04",
+        "OP-05",
+        "OP-06",
+        "OP-07",
+        "OP-08",
+        "OP-09"
+      ]
+    },
+    "sha256_hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "utc_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$"
+    },
+    "inr_decimal": {
+      "type": "string",
+      "description": "String-encoded Decimal(38,6) INR amount: optional leading minus, no commas, no currency symbol, no exponent, at most 6 fractional digits.",
+      "pattern": "^-?\\d{1,32}(\\.\\d{1,6})?$"
+    },
+    "gate_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["PASS", "FAIL"] },
+        "detail": { "type": "string", "maxLength": 500 }
+      }
+    }
+  }
+}

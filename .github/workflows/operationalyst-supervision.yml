@@ -64,11 +64,12 @@ jobs:
           echo "- **Data Separation & Palette**: Verified (No QA leak in src/, Zero bright green)" >> $GITHUB_STEP_SUMMARY
           echo "- **Security Audit**: OP-11 / OP-13 / OP-14 Gates Passed" >> $GITHUB_STEP_SUMMARY
 
-      - name: Notify Founder Webhook (Every Run)
+      - name: Notify Founder Webhook (Pass/Fail)
         if: always()
         continue-on-error: true
         env:
           FOUNDER_WEBHOOK_URL: ${{ secrets.FOUNDER_WEBHOOK_URL }}
+          SNOWIN_WEBHOOK_SECRET: ${{ secrets.SNOWIN_WEBHOOK_SECRET }}
           REPO_NAME: ${{ github.repository }}
           WORKFLOW_NAME: ${{ github.workflow }}
           EVENT_NAME: ${{ github.event_name }}
@@ -86,17 +87,22 @@ jobs:
             --arg workflow "$WORKFLOW_NAME" \
             --arg event "$EVENT_NAME" \
             --arg branch "$BRANCH_NAME" \
-            --arg commitSha "$COMMIT_SHA" \
-            --arg jobStatus "$JOB_STATUS" \
-            --arg runUrl "$RUN_URL" \
+            --arg commit "$COMMIT_SHA" \
+            --arg status "$JOB_STATUS" \
+            --arg run_url "$RUN_URL" \
+            --arg brand "OPERATIONALYST" \
+            --arg secret "${SNOWIN_WEBHOOK_SECRET:-}" \
             '{
               repo: $repo,
               workflow: $workflow,
               event: $event,
               branch: $branch,
-              commitSha: $commitSha,
-              jobStatus: $jobStatus,
-              runUrl: $runUrl,
-              text: ("[" + ($jobStatus | ascii_upcase) + "] " + $repo + " • " + $workflow + " (" + $event + " on " + $branch + " @ " + ($commitSha[0:7]) + ") -> " + $runUrl)
-            }')
+              commit: $commit,
+              status: $status,
+              run_url: $run_url,
+              brand: $brand,
+              secret: $secret,
+              text: ("[" + ($status | ascii_upcase) + "] " + $repo + " • " + $workflow + " (" + $event + " on " + $branch + " @ " + ($commit[0:7]) + ") -> " + $run_url)
+            }') || { echo "Could not build payload; ignoring so CI never fails."; exit 0; }
           curl -sS -m 10 -X POST -H "Content-Type: application/json" -d "$PAYLOAD" "$FOUNDER_WEBHOOK_URL" >/dev/null 2>&1 || echo "Webhook POST returned non-2xx or timed out; ignoring so CI never fails."
+          exit 0
