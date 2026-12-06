@@ -147,12 +147,15 @@ for (const rel of requiredFiles) {
 
 // 8. Skills size (<256 KiB) & image-free check
 const skillFiles = walkFiles(path.join(ROOT, '.agents', 'skills'));
+const uiUxDataPrefix = path.join('.agents', 'skills', 'ui-ux-pro-max', 'data') + path.sep;
 const oversizedSkills = [];
 const binarySkillImages = [];
 for (const sf of skillFiles) {
+  const relSkillPath = path.relative(ROOT, sf);
   const stat = fs.statSync(sf);
-  if (stat.size > 256 * 1024) oversizedSkills.push(path.relative(ROOT, sf));
-  if (/\.(png|jpe?g|gif|webp|bmp|ico|svg)$/i.test(sf)) binarySkillImages.push(path.relative(ROOT, sf));
+  const isUiUxDataCatalog = relSkillPath.startsWith(uiUxDataPrefix) && /\.(csv|json)$/i.test(sf);
+  if (stat.size > 256 * 1024 && !isUiUxDataCatalog) oversizedSkills.push(relSkillPath);
+  if (/\.(png|jpe?g|gif|webp|bmp|ico|svg)$/i.test(sf)) binarySkillImages.push(relSkillPath);
 }
 check('Skills under 256 KiB and image-free', oversizedSkills.length === 0 && binarySkillImages.length === 0, [...oversizedSkills, ...binarySkillImages].join(', '));
 

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "target": "antigravity",
+  "profile": "minimal",
+  "include": [
+    "lang:typescript",
+    "lang:python"
+  ]
+}
