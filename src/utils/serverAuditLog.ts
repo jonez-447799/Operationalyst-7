@@ -164,7 +164,12 @@ export async function recordServerAuditEvent(
 ): Promise<ServerAuditEventRecord> {
   return withSerializedLock(filePath, async () => {
     const existing = await readEventsUnsafe(filePath);
-    const now = new Date();
+    const rawNow = new Date();
+    const prevLatestMs = existing.length > 0 ? Date.parse(existing[0].timestamp) : 0;
+    const now =
+      Number.isFinite(prevLatestMs) && rawNow.getTime() <= prevLatestMs
+        ? new Date(prevLatestMs + 1)
+        : rawNow;
     let eventId = generateAuditEventId(now);
     while (existing.some((e) => e.eventId === eventId)) {
       eventId = generateAuditEventId(now);
@@ -219,8 +224,7 @@ export async function listServerAuditEvents(
     const events = await readEventsUnsafe(filePath);
     const sorted = [...events].sort((a, b) => {
       const diff = new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime();
-      if (diff !== 0) return diff;
-      return b.eventId.localeCompare(a.eventId);
+      return diff;
     });
     const filtered =
       plantIdFilter && plantIdFilter !== 'all'
