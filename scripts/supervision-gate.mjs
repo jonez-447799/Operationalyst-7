@@ -38,6 +38,7 @@ const conflictTargets = [
   ...walkFiles(path.join(ROOT, 'src')),
   ...walkFiles(path.join(ROOT, 'engine')),
   ...walkFiles(path.join(ROOT, 'tests')),
+  ...walkFiles(path.join(ROOT, 'schemas')),
   ...walkFiles(path.join(ROOT, '.github')),
   path.join(ROOT, 'server.ts'),
   path.join(ROOT, 'AGENTS.md'),
@@ -134,6 +135,8 @@ const requiredFiles = [
   'engine/cli.py',
   'tests/test_validation_gate.py',
   'tests/test_hypothesis_250_ledgers.py',
+  'tests/test_desk_handoff_schema.py',
+  'schemas/op_desk_handoff_v5.json',
   'cloud/Dockerfile',
   'cloud/deploy_asia_south1.sh',
   '.agents/skills/audit-reconcile/SKILL.md',
@@ -169,6 +172,62 @@ for (const file of [...srcUiFiles, path.join(ROOT, 'server.ts'), ...walkFiles(pa
   }
 }
 check('Zero secret leak signatures in source', secretHits.length === 0, secretHits.join(', '));
+
+// 10. Desk Handoff Schema v5.0.0 integrity & constitutional contract gate
+const handoffSchemaPath = path.join(ROOT, 'schemas', 'op_desk_handoff_v5.json');
+const schemaIssues = [];
+if (!fs.existsSync(handoffSchemaPath)) {
+  schemaIssues.push('Missing schemas/op_desk_handoff_v5.json');
+} else {
+  try {
+    const schema = JSON.parse(fs.readFileSync(handoffSchemaPath, 'utf8'));
+    if (schema.$schema !== 'https://json-schema.org/draft/2020-12/schema') {
+      schemaIssues.push('$schema must be Draft 2020-12');
+    }
+    if (schema.type !== 'object' || schema.additionalProperties !== false) {
+      schemaIssues.push('root must be closed object (additionalProperties: false)');
+    }
+    const props = schema.properties ?? {};
+    const defs = schema.$defs ?? {};
+    if (props.schema_version?.const !== '5.0.0') schemaIssues.push('schema_version const != 5.0.0');
+    if (props.brand_firewall?.const !== 'OPERATIONALYST_ONLY') schemaIssues.push('brand_firewall const != OPERATIONALYST_ONLY');
+    if (props.founder?.const !== 'C.JONES SNOWIN') schemaIssues.push('founder const != C.JONES SNOWIN');
+    if (props.math_mode?.const !== 'PYTHON_DECIMAL_EXACT') schemaIssues.push('math_mode const != PYTHON_DECIMAL_EXACT');
+    const expectedDesks = ['OP-00', 'OP-01', 'OP-02', 'OP-03', 'OP-04', 'OP-05', 'OP-06', 'OP-07', 'OP-08', 'OP-09'];
+    if (JSON.stringify(defs.desk_id?.enum) !== JSON.stringify(expectedDesks)) {
+      schemaIssues.push('desk_id enum != OP-00..OP-09');
+    }
+    if (defs.inr_decimal?.type !== 'string' || typeof defs.inr_decimal?.pattern !== 'string') {
+      schemaIssues.push('inr_decimal must be pattern-constrained string');
+    }
+    const expectedGates = ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8'];
+    if (JSON.stringify(props.poka_yoke_gates?.required) !== JSON.stringify(expectedGates)) {
+      schemaIssues.push('poka_yoke_gates required != G1..G8');
+    }
+    const invProps = props.invoicing?.properties ?? {};
+    if (invProps.invoice_type?.const !== 'BILL_OF_SUPPLY') schemaIssues.push('invoicing.invoice_type != BILL_OF_SUPPLY');
+    if (invProps.gst_rate_percent?.const !== '0') schemaIssues.push('invoicing.gst_rate_percent != "0"');
+    if (invProps.gstin_present?.const !== false) schemaIssues.push('invoicing.gstin_present != false');
+    if (invProps.udyam_registration?.const !== 'UDYAM-TN-02-0444630') {
+      schemaIssues.push('invoicing.udyam_registration != UDYAM-TN-02-0444630');
+    }
+    if (invProps.founder_signoff?.const !== 'C.JONES SNOWIN') {
+      schemaIssues.push('invoicing.founder_signoff != C.JONES SNOWIN');
+    }
+    const purgeProps = props.purge?.properties ?? {};
+    if (purgeProps.purge_standard?.const !== 'NIST_SP_800_88_REV2') {
+      schemaIssues.push('purge.purge_standard != NIST_SP_800_88_REV2');
+    }
+    if (purgeProps.purge_window_days?.const !== 14) schemaIssues.push('purge.purge_window_days != 14');
+  } catch (err) {
+    schemaIssues.push(`Invalid JSON: ${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+check(
+  'schemas/op_desk_handoff_v5.json is valid JSON Schema Draft 2020-12 and satisfies v5.0.0 invariants',
+  schemaIssues.length === 0,
+  schemaIssues.join('; ')
+);
 
 for (const p of passes) console.log(p);
 if (failures.length > 0) {
