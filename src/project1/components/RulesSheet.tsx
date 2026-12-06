@@ -113,7 +113,7 @@ export const RulesSheet: React.FC<RulesSheetProps> = ({
             className="p-3 text-left rounded border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/40 hover:border-neutral-400 transition-colors"
           >
             <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-900 dark:text-neutral-100">
-              <Warehouse className="w-3.5 h-3.5 text-emerald-600" />
+              <Warehouse className="w-3.5 h-3.5 text-amber-600" />
               <span>Steel Yard / Heavy Stock</span>
             </div>
             <div className="text-[11px] text-neutral-500 mt-1">

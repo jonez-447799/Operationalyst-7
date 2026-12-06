@@ -251,7 +251,7 @@ export const InventoryDomainView: React.FC<SharedDomainProps> = ({
             onClick={handleExportCSV}
             className="px-3 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-200 font-semibold inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5 text-emerald-400" />
+            <Download className="w-3.5 h-3.5 text-amber-400" />
             <span>Export Filtered SKUs (.csv)</span>
           </button>
           <button
@@ -484,10 +484,10 @@ export const InventoryDomainView: React.FC<SharedDomainProps> = ({
       {/* Top Conversion CTA Bar Directly Above the 20-SKU Ledger Table */}
       <div
         data-testid="p1-ledger-conversion-bar-top"
-        className="bg-gradient-to-r from-emerald-950/80 via-slate-900 to-slate-900 border border-emerald-500/40 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+        className="bg-gradient-to-r from-amber-950/80 via-slate-900 to-slate-900 border border-amber-500/40 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
       >
         <div>
-          <div className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+          <div className="text-xs font-bold uppercase tracking-wider text-amber-400">
             Run This Exact 5-Column Audit on Your Plant Stock
           </div>
           <p className="text-xs text-slate-200 mt-0.5">
@@ -499,7 +499,7 @@ export const InventoryDomainView: React.FC<SharedDomainProps> = ({
             type="button"
             data-testid="p1-ledger-request-pilot-btn"
             onClick={handleOpenAuditModalFromP1}
-            className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black shadow-md transition cursor-pointer"
+            className="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black shadow-md transition cursor-pointer"
           >
             Request 48-Hour Pilot Audit on Your Stock →
           </button>
@@ -509,7 +509,7 @@ export const InventoryDomainView: React.FC<SharedDomainProps> = ({
             onClick={() => downloadAuditTemplate('p1_inventory_ledger')}
             className="px-3.5 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5 text-emerald-400" />
+            <Download className="w-3.5 h-3.5 text-amber-400" />
             <span>Download 5-Column CSV Template</span>
           </button>
         </div>
@@ -608,7 +608,7 @@ export const InventoryDomainView: React.FC<SharedDomainProps> = ({
       {/* Bottom Conversion CTA Bar Directly Below the 20-SKU Ledger Table */}
       <div
         data-testid="p1-ledger-conversion-bar-bottom"
-        className="bg-gradient-to-r from-emerald-950/80 via-slate-900 to-slate-900 border border-emerald-500/40 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+        className="bg-gradient-to-r from-amber-950/80 via-slate-900 to-slate-900 border border-amber-500/40 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
       >
         <div>
           <div className="text-xs font-bold text-white">
@@ -623,7 +623,7 @@ export const InventoryDomainView: React.FC<SharedDomainProps> = ({
             type="button"
             data-testid="p1-ledger-request-pilot-bottom-btn"
             onClick={handleOpenAuditModalFromP1}
-            className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black shadow-md transition cursor-pointer"
+            className="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black shadow-md transition cursor-pointer"
           >
             Request 48-Hour Pilot Audit on Your Stock →
           </button>
@@ -632,7 +632,7 @@ export const InventoryDomainView: React.FC<SharedDomainProps> = ({
             onClick={() => downloadAuditTemplate('p1_inventory_ledger_bottom')}
             className="px-3.5 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5 text-emerald-400" />
+            <Download className="w-3.5 h-3.5 text-amber-400" />
             <span>Download 5-Column CSV Template</span>
           </button>
         </div>
@@ -787,11 +787,11 @@ export const DeliveryDomainView: React.FC<SharedDomainProps> = ({
             onClick={() => handleSelectGateCategory('PASSED_BOTH')}
             className={`text-left p-3.5 rounded-xl border transition cursor-pointer ${
               gateFilter === 'PASSED_BOTH'
-                ? 'bg-emerald-950/70 border-emerald-400'
+                ? 'bg-amber-950/70 border-amber-400'
                 : 'bg-slate-950/80 border-slate-800 hover:border-slate-700'
             }`}
           >
-            <div className="text-xs font-semibold text-emerald-300">Passed Both Rules</div>
+            <div className="text-xs font-semibold text-amber-300">Passed Both Rules</div>
             <div className="text-2xl font-mono font-bold text-white mt-1">
               {dg.passedBoth}{' '}
               <span className="text-xs font-normal text-slate-400">/ {dg.totalDispatches}</span>
@@ -923,7 +923,7 @@ export const DeliveryDomainView: React.FC<SharedDomainProps> = ({
                       <div className="text-slate-300">
                         Promised: {row.promisedDate.replace('T', ' ')}
                       </div>
-                      <div className={isOnTime ? 'text-emerald-300' : 'text-amber-300'}>
+                      <div className={isOnTime ? 'text-amber-300' : 'text-amber-300'}>
                         Actual: {row.actualOut ? row.actualOut.replace('T', ' ') : 'Pending'}
                       </div>
                     </td>
@@ -1422,7 +1422,7 @@ export const WarehouseDomainView: React.FC<SharedDomainProps> = ({
                         ? 'text-rose-300'
                         : bin.qtyVariance > 0
                         ? 'text-amber-300'
-                        : 'text-emerald-300'
+                        : 'text-amber-300'
                     }`}
                   >
                     {bin.qtyVariance > 0 ? `+${bin.qtyVariance}` : bin.qtyVariance}

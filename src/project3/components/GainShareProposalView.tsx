@@ -191,30 +191,30 @@ export const GainShareProposalView: React.FC<GainShareProposalViewProps> = ({
 
             <div className="pt-4 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
               <span>Risk: 100% Contingent</span>
-              <span className="text-emerald-400 font-bold">Zero Upfront Sales Barrier</span>
+              <span className="text-amber-400 font-bold">Zero Upfront Sales Barrier</span>
             </div>
           </div>
 
           {/* Client Retained Savings Box */}
-          <div className="bg-emerald-50/80 border border-emerald-300 rounded-xl p-6 flex flex-col justify-between">
+          <div className="bg-amber-50/80 border border-amber-300 rounded-xl p-6 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between text-xs text-emerald-900 font-bold">
+              <div className="flex items-center justify-between text-xs text-amber-900 font-bold">
                 <span>Client Net Retained Cash</span>
-                <span className="font-mono bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded border border-emerald-300">{100 - contingencyPct}% Net</span>
+                <span className="font-mono bg-amber-100 text-amber-900 px-2 py-0.5 rounded border border-amber-300">{100 - contingencyPct}% Net</span>
               </div>
-              <div className="text-3xl font-black font-mono text-emerald-950 mt-3">
+              <div className="text-3xl font-black font-mono text-amber-950 mt-3">
                 {formatINR(clientAnnualNetSavings)}
-                <span className="text-xs font-sans text-emerald-800 font-normal"> / year</span>
+                <span className="text-xs font-sans text-amber-800 font-normal"> / year</span>
               </div>
-              <span className="text-xs font-mono text-emerald-900 block mt-1">
+              <span className="text-xs font-mono text-amber-900 block mt-1">
                 {formatINR(clientMonthlyNetSavings)} / month added straight to net profit
               </span>
-              <p className="text-xs text-emerald-900/90 mt-4 leading-relaxed">
+              <p className="text-xs text-amber-900/90 mt-4 leading-relaxed">
                 Pure bottom-line profit recovered by the client after deducting your audit fee. The owner cannot lose money on this deal.
               </p>
             </div>
 
-            <div className="pt-4 border-t border-emerald-200 text-[11px] text-emerald-900 flex items-center justify-between font-mono">
+            <div className="pt-4 border-t border-amber-200 text-[11px] text-amber-900 flex items-center justify-between font-mono">
               <span>Client Total Waste Identified:</span>
               <span className="font-bold">{formatINR(scaledAnnualLeak)} / yr</span>
             </div>

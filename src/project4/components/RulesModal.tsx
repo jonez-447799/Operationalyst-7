@@ -45,7 +45,7 @@ export const RulesModal: React.FC<RulesModalProps> = ({
           <div className="bg-slate-950 p-3 rounded-lg border border-slate-800 space-y-1.5">
             <div className="flex items-center justify-between">
               <label className="font-bold text-slate-200 flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-emerald-400" />
+                <Calendar className="w-3.5 h-3.5 text-amber-400" />
                 <span>Count Date (Morning before shutter opens)</span>
               </label>
               <span className="text-[11px] font-mono text-amber-300">Yellow Cell</span>
@@ -136,7 +136,7 @@ export const RulesModal: React.FC<RulesModalProps> = ({
                   setFormData({ ...formData, storeName: e.target.value });
                   setHasChanged(true);
                 }}
-                className="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white focus:outline-none focus:border-amber-500"
               />
             </div>
             <div>
@@ -148,7 +148,7 @@ export const RulesModal: React.FC<RulesModalProps> = ({
                   setFormData({ ...formData, auditorName: e.target.value });
                   setHasChanged(true);
                 }}
-                className="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white focus:outline-none focus:border-amber-500"
               />
             </div>
           </div>

@@ -55,7 +55,6 @@ interface AgentWorkforceDashboardProps {
   onOpenWalkthrough?: (workspaceId: string, shareToken: string) => void;
 }
 
-const DEFAULT_DEMO_KEY = 'operationalyst-local-dev-key';
 const SESSION_STORAGE_ADMIN_KEY = 'operationalyst_founder_admin_key_v1';
 
 export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = ({
@@ -66,9 +65,9 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
 }) => {
   const [adminKey, setAdminKey] = useState<string>(() => {
     try {
-      return sessionStorage.getItem(SESSION_STORAGE_ADMIN_KEY) || DEFAULT_DEMO_KEY;
+      return sessionStorage.getItem(SESSION_STORAGE_ADMIN_KEY) || '';
     } catch {
-      return DEFAULT_DEMO_KEY;
+      return '';
     }
   });
 
@@ -526,8 +525,8 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
             </button>
 
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
-                <Bot className="w-5 h-5 text-emerald-400" />
+              <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center">
+                <Bot className="w-5 h-5 text-amber-400" />
               </div>
               <div>
                 <h1 className="text-base sm:text-lg font-bold text-white leading-tight">
@@ -546,7 +545,7 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
               onClick={onOpenLeadInbox}
               className="px-3 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-mono font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
-              <Inbox className="w-3.5 h-3.5 text-emerald-400" />
+              <Inbox className="w-3.5 h-3.5 text-amber-400" />
               <span>Founder Lead Inbox</span>
             </button>
             {onOpenWalkthrough && (
@@ -586,13 +585,13 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
         {noticeMsg && (
           <div
             data-testid="agent-workforce-notice"
-            className="p-4 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 font-mono text-xs flex items-center justify-between gap-3"
+            className="p-4 rounded-xl bg-amber-950/60 border border-amber-500/40 text-amber-200 font-mono text-xs flex items-center justify-between gap-3"
           >
             <span>{noticeMsg}</span>
             <button
               type="button"
               onClick={() => setNoticeMsg(null)}
-              className="text-emerald-300 hover:text-white underline cursor-pointer"
+              className="text-amber-300 hover:text-white underline cursor-pointer"
             >
               Dismiss
             </button>
@@ -610,11 +609,11 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
         {/* Section 1: Paperclip CEO Goal Bar & ₹0.00 Token Budget Guardrail */}
         <section
           data-testid="paperclip-ceo-goal-bar"
-          className="bg-slate-900 border border-emerald-500/40 rounded-2xl p-5 sm:p-6 space-y-4"
+          className="bg-slate-900 border border-amber-500/40 rounded-2xl p-5 sm:p-6 space-y-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-mono font-bold uppercase">
+              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-mono font-bold uppercase">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>PAPERCLIP CEO GOAL ORCHESTRATOR • AGENT 01</span>
               </div>
@@ -626,7 +625,7 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
               <span
                 data-testid="zero-token-budget-badge"
-                className="px-3 py-1.5 rounded-lg bg-slate-950 border border-emerald-500/40 text-emerald-300 font-bold"
+                className="px-3 py-1.5 rounded-lg bg-slate-950 border border-amber-500/40 text-amber-300 font-bold"
               >
                 API Token Spend: ₹0.00 / ₹0.00 Cap (100% Free Deterministic Math)
               </span>
@@ -646,13 +645,13 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
               value={goalInput}
               onChange={(e) => setGoalInput(e.target.value)}
               placeholder="Enter monthly revenue goal (e.g., Close 5 Paid Plant Audits in Chennai This Month — ₹74,995 Target)"
-              className="flex-1 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-xs focus:outline-none focus:border-emerald-500"
+              className="flex-1 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-xs focus:outline-none focus:border-amber-500"
             />
             <button
               type="submit"
               data-testid="decompose-goal-btn"
               disabled={decomposingGoal}
-              className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono font-bold text-xs inline-flex items-center justify-center gap-2 cursor-pointer shrink-0 disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono font-bold text-xs inline-flex items-center justify-center gap-2 cursor-pointer shrink-0 disabled:opacity-50"
             >
               <Play className="w-3.5 h-3.5" />
               <span>
@@ -677,14 +676,14 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
-                  <span className="px-2 py-0.5 rounded bg-slate-950 border border-slate-700 text-emerald-300 font-bold">
+                  <span className="px-2 py-0.5 rounded bg-slate-950 border border-slate-700 text-amber-300 font-bold">
                     {agent.code}
                   </span>
                   <span
                     className={`px-2 py-0.5 rounded font-bold border ${
                       agent.status === 'AWAITING_FOUNDER_APPROVAL'
                         ? 'bg-amber-500/15 border-amber-500/40 text-amber-300'
-                        : 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                        : 'bg-amber-500/15 border-amber-500/40 text-amber-300'
                     }`}
                   >
                     {agent.status === 'AWAITING_FOUNDER_APPROVAL'
@@ -711,7 +710,7 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
                 </div>
                 <div className="flex items-center justify-between text-[10px] text-slate-400">
                   <span>Completed: {agent.completedTasksCount}</span>
-                  <span className="text-emerald-400 font-bold">Cost: ₹0.00</span>
+                  <span className="text-amber-400 font-bold">Cost: ₹0.00</span>
                 </div>
               </div>
             </div>
@@ -740,7 +739,7 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
               onClick={() =>
                 handleDirectWorkspacePaymentUnlock('AUDIT-DEMO-P1P4', '431298765432')
               }
-              className="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
               <Unlock className="w-3.5 h-3.5" />
               <span>
@@ -771,14 +770,14 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
                           task.status === 'AWAITING_FOUNDER_APPROVAL'
                             ? 'bg-amber-500/20 border-amber-500/40 text-amber-300'
                             : task.status === 'COMPLETED'
-                            ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
+                            ? 'bg-amber-500/20 border-amber-500/40 text-amber-300'
                             : 'bg-rose-500/20 border-rose-500/40 text-rose-300'
                         }`}
                       >
                         {task.status}
                       </span>
                       {task.submittedUtrNumber && (
-                        <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-bold">
+                        <span className="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 font-bold">
                           UTR: {task.submittedUtrNumber}
                         </span>
                       )}
@@ -815,7 +814,7 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
                         data-testid={`approve-task-btn-${task.taskId}`}
                         disabled={decidingTaskId === task.taskId}
                         onClick={() => handleTaskDecision(task, 'APPROVE')}
-                        className="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                        className="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>
@@ -847,7 +846,7 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
         >
           <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-4">
             <div className="space-y-1">
-              <div className="text-[11px] font-mono font-bold text-emerald-400 uppercase">
+              <div className="text-[11px] font-mono font-bold text-amber-400 uppercase">
                 DIRECT BANK, UPI (`9080540047@yespop`), SUPABASE CLOUD SYNC &amp; INSTANT ALERTS (`./data/founder_billing.json`)
               </div>
               <h2 className="text-base sm:text-lg font-bold text-white">
@@ -858,8 +857,8 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
               </p>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-950 border border-emerald-500/30 font-mono text-[11px] text-slate-300 max-w-md">
-              <div className="text-emerald-400 font-bold uppercase text-[10px]">
+            <div className="p-3 rounded-xl bg-slate-950 border border-amber-500/30 font-mono text-[11px] text-slate-300 max-w-md">
+              <div className="text-amber-400 font-bold uppercase text-[10px]">
                 Live Generated NPCI UPI Deep-Link Preview
               </div>
               <div
@@ -892,7 +891,7 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
               </div>
 
               <div className="space-y-1">
-                <label className="text-emerald-300 font-bold block">
+                <label className="text-amber-300 font-bold block">
                   Founder UPI ID (0% Gateway Fee · Live Default: 9080540047@yespop)
                 </label>
                 <input
@@ -902,7 +901,7 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
                   onChange={(e) =>
                     setBillingConfig((prev) => ({ ...prev, upiId: e.target.value }))
                   }
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-emerald-500/40 text-emerald-300 font-bold"
+                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-amber-500/40 text-amber-300 font-bold"
                 />
               </div>
 
@@ -1223,7 +1222,7 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
                 type="submit"
                 data-testid="save-founder-billing-btn"
                 disabled={savingBilling}
-                className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 <Save className="w-4 h-4" />
                 <span>
@@ -1264,7 +1263,7 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
                   >
                     <div className="space-y-0.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-emerald-300 font-bold">{log.alertId}</span>
+                        <span className="text-amber-300 font-bold">{log.alertId}</span>
                         <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-sky-300">
                           {log.eventType}
                         </span>
@@ -1276,7 +1275,7 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
                       <span
                         className={`px-2 py-0.5 rounded border font-bold ${
                           log.overallStatus === 'SENT'
-                            ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
+                            ? 'bg-amber-500/20 border-amber-500/40 text-amber-300'
                             : log.overallStatus === 'FAILED'
                             ? 'bg-rose-500/20 border-rose-500/40 text-rose-300'
                             : 'bg-slate-900 border-slate-700 text-slate-300'

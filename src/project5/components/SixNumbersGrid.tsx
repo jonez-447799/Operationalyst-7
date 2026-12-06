@@ -250,7 +250,7 @@ export const SixNumbersGrid: React.FC<SixNumbersGridProps> = ({
       trendStatus: stockoutDiff > 0 ? ('worsening' as const) : stockoutDiff < 0 ? ('improving' as const) : ('stable' as const),
       projectCode: 'P4 / P1',
       icon: Layers,
-      accent: stockoutDiff > 0 ? 'border-l-amber-500' : 'border-l-emerald-500',
+      accent: stockoutDiff > 0 ? 'border-l-amber-500' : 'border-l-amber-500',
       badgeColor: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
       actionTitle: 'Open Stockout Parts',
     },
@@ -273,7 +273,7 @@ export const SixNumbersGrid: React.FC<SixNumbersGridProps> = ({
       trendStatus: ordersLateDiff > 0 ? ('worsening' as const) : ordersLateDiff < 0 ? ('improving' as const) : ('stable' as const),
       projectCode: 'P2',
       icon: Clock,
-      accent: ordersLateDiff > 0 ? 'border-l-orange-500' : 'border-l-emerald-500',
+      accent: ordersLateDiff > 0 ? 'border-l-orange-500' : 'border-l-amber-500',
       badgeColor: 'text-orange-400 bg-orange-500/10 border-orange-500/20',
       actionTitle: 'Open Late Loads',
     },
@@ -296,7 +296,7 @@ export const SixNumbersGrid: React.FC<SixNumbersGridProps> = ({
       trendStatus: freightDiff > 0 ? ('worsening' as const) : freightDiff < 0 ? ('improving' as const) : ('stable' as const),
       projectCode: 'P3',
       icon: Truck,
-      accent: freightDiff > 0 ? 'border-l-yellow-500' : 'border-l-emerald-500',
+      accent: freightDiff > 0 ? 'border-l-yellow-500' : 'border-l-amber-500',
       badgeColor: 'text-yellow-400 bg-yellow-500/10 border-yellow-500/20',
       actionTitle: 'Open Freight Lanes',
     },
@@ -320,7 +320,7 @@ export const SixNumbersGrid: React.FC<SixNumbersGridProps> = ({
       trendStatus: otifDiff < 0 ? ('worsening' as const) : otifDiff > 0 ? ('improving' as const) : ('stable' as const),
       projectCode: 'P2',
       icon: CheckCircle2,
-      accent: otifDiff < 0 ? 'border-l-purple-500' : 'border-l-emerald-500',
+      accent: otifDiff < 0 ? 'border-l-purple-500' : 'border-l-amber-500',
       badgeColor: 'text-purple-400 bg-purple-500/10 border-purple-500/20',
       actionTitle: 'Open OTIF Audit',
     },
@@ -343,7 +343,7 @@ export const SixNumbersGrid: React.FC<SixNumbersGridProps> = ({
       trendStatus: unpaidDiff > 0 ? ('worsening' as const) : unpaidDiff < 0 ? ('improving' as const) : ('stable' as const),
       projectCode: 'Tally',
       icon: IndianRupee,
-      accent: unpaidDiff > 0 ? 'border-l-red-500' : 'border-l-emerald-500',
+      accent: unpaidDiff > 0 ? 'border-l-red-500' : 'border-l-amber-500',
       badgeColor: 'text-red-400 bg-red-500/10 border-red-500/20',
       actionTitle: 'Open Tally Debtors',
     },
@@ -367,7 +367,7 @@ export const SixNumbersGrid: React.FC<SixNumbersGridProps> = ({
             <h2 className="text-base sm:text-lg font-bold tracking-tight">
               {t.sixNumbersHeader}
             </h2>
-            <span className="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 flex items-center gap-1">
+            <span className="text-[11px] font-mono text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 flex items-center gap-1">
               <Database className="w-3 h-3" />
               <span>localStorage Baseline: {prevWeekRecord.weekEndingDate}</span>
             </span>
@@ -410,11 +410,11 @@ export const SixNumbersGrid: React.FC<SixNumbersGridProps> = ({
               onClick={() => setFilterMode('improving')}
               className={`px-2.5 py-1 rounded flex items-center gap-1 transition-all ${
                 filterMode === 'improving'
-                  ? 'bg-emerald-500/20 text-emerald-400 font-bold shadow-xs'
-                  : 'text-emerald-400/80 hover:text-emerald-400'
+                  ? 'bg-amber-500/20 text-amber-400 font-bold shadow-xs'
+                  : 'text-amber-400/80 hover:text-amber-400'
               }`}
             >
-              <ArrowDown className="w-3 h-3 text-emerald-400 stroke-[3]" />
+              <ArrowDown className="w-3 h-3 text-amber-400 stroke-[3]" />
               <span>Improving ({improvingCount})</span>
             </button>
             <button
@@ -511,7 +511,7 @@ export const SixNumbersGrid: React.FC<SixNumbersGridProps> = ({
                       </span>
                     )}
                     {isImproving && (
-                      <span className="text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                      <span className="text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30">
                         Improving
                       </span>
                     )}
@@ -534,7 +534,7 @@ export const SixNumbersGrid: React.FC<SixNumbersGridProps> = ({
                       isWorsening
                         ? 'text-rose-400 bg-rose-500/15 border border-rose-500/30'
                         : isImproving
-                          ? 'text-emerald-400 bg-emerald-500/15 border border-emerald-500/30'
+                          ? 'text-amber-400 bg-amber-500/15 border border-amber-500/30'
                           : 'text-neutral-400 bg-neutral-800/90 border border-neutral-700'
                     }`}
                   >
@@ -581,7 +581,7 @@ export const SixNumbersGrid: React.FC<SixNumbersGridProps> = ({
                       <span>{item.delta}</span>
                     </span>
                   ) : isImproving ? (
-                    <span className="text-emerald-400 flex items-center gap-1 font-semibold">
+                    <span className="text-amber-400 flex items-center gap-1 font-semibold">
                       <TrendingDown className="w-3.5 h-3.5 shrink-0" />
                       <span>{item.delta}</span>
                     </span>

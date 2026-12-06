@@ -326,7 +326,7 @@ export const ExecutiveOverviewView: React.FC<ExecutiveOverviewViewProps> = ({
                 onChange={(e) => setExcludeReserveSpares(e.target.checked)}
                 className="rounded border-slate-600 bg-slate-900 text-blue-500 focus:ring-blue-500"
               />
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <ShieldCheck className="w-4 h-4 text-amber-400" />
               <span className="font-medium">
                 Exclude Critical Machine Spares (15% Reserve Buffer)
               </span>
@@ -347,7 +347,7 @@ export const ExecutiveOverviewView: React.FC<ExecutiveOverviewViewProps> = ({
               </div>
               <div>
                 <span className="text-slate-400 font-sans mr-1.5">35% Target Cash Release:</span>
-                <span className="font-bold text-emerald-400">
+                <span className="font-bold text-amber-400">
                   {simulatedPolicy.targetRecoveryFormatted}
                 </span>
               </div>
@@ -440,8 +440,8 @@ export const ExecutiveOverviewView: React.FC<ExecutiveOverviewViewProps> = ({
           <div className="bg-slate-950/90 border border-slate-800 rounded-xl p-4 flex flex-col justify-between gap-3">
             <div>
               <div className="flex items-center justify-between gap-2 mb-1">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300">
-                  <ScanBarcode className="w-4 h-4 text-emerald-400" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300">
+                  <ScanBarcode className="w-4 h-4 text-amber-400" />
                   <span>P4 • Warehouse Bin Reconciliation</span>
                 </span>
                 <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">
@@ -458,7 +458,7 @@ export const ExecutiveOverviewView: React.FC<ExecutiveOverviewViewProps> = ({
             <button
               type="button"
               onClick={() => handleInspectDomain('warehouse', 'phase2_addon_p4')}
-              className="text-xs font-semibold text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1 cursor-pointer"
+              className="text-xs font-semibold text-amber-400 hover:text-amber-300 inline-flex items-center gap-1 cursor-pointer"
             >
               <span>Open P4 Bin Audit Workbench</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -597,9 +597,9 @@ export const ExecutiveOverviewView: React.FC<ExecutiveOverviewViewProps> = ({
             </div>
           </div>
 
-          <div className="bg-slate-950 border border-emerald-500/30 rounded-lg p-3.5">
-            <div className="text-[11px] font-sans text-emerald-400">4. Verified Realized Cash</div>
-            <div className="text-lg font-bold text-emerald-400 mt-1">
+          <div className="bg-slate-950 border border-amber-500/30 rounded-lg p-3.5">
+            <div className="text-[11px] font-sans text-amber-400">4. Verified Realized Cash</div>
+            <div className="text-lg font-bold text-amber-400 mt-1">
               ₹{capaSummary.totalRealizedRecoveryInr.toLocaleString('en-IN')}
             </div>
             <div className="text-[11px] font-sans text-slate-500 mt-0.5">

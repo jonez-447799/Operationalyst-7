@@ -273,8 +273,8 @@ const ENGINE_META: Record<
     code: 'P2',
     shortName: 'Promise OTIF',
     commercialTitle: 'Customer Promise Reliability Engine (OTIF)',
-    color: 'text-emerald-400',
-    badgeBg: 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300',
+    color: 'text-amber-400',
+    badgeBg: 'bg-amber-500/20 border-amber-500/40 text-amber-300',
     icon: Truck,
   },
   p3: {
@@ -577,11 +577,11 @@ export const CustomBundleCombinator: React.FC<CustomBundleCombinatorProps> = ({
                 </div>
                 <div className="text-[10px] text-slate-400">One-Time Trapped Cash Unlock</div>
               </div>
-              <div className="bg-slate-900/90 border border-emerald-500/40 rounded-xl p-3.5 text-right">
-                <div className="text-[10px] font-mono uppercase text-emerald-300 font-bold">
+              <div className="bg-slate-900/90 border border-amber-500/40 rounded-xl p-3.5 text-right">
+                <div className="text-[10px] font-mono uppercase text-amber-300 font-bold">
                   Combo Annual P&amp;L Bleed ({currentPreset.codeLabel})
                 </div>
-                <div className="text-xl font-black font-mono text-emerald-400 mt-0.5">
+                <div className="text-xl font-black font-mono text-amber-400 mt-0.5">
                   {formatCurrency(comboFinancials.annualPnLBleed, 'INR')}/yr
                 </div>
                 <div className="text-[10px] text-slate-400">Recurring Yearly Margin Saved</div>
@@ -613,7 +613,7 @@ export const CustomBundleCombinator: React.FC<CustomBundleCombinatorProps> = ({
                         <span className="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-mono text-xs font-black">
                           {preset.codeLabel}
                         </span>
-                        {isSelected && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />}
+                        {isSelected && <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />}
                       </div>
                       <div className="text-xs font-bold text-white leading-snug mt-1">
                         {preset.commercialName}
@@ -637,7 +637,7 @@ export const CustomBundleCombinator: React.FC<CustomBundleCombinatorProps> = ({
               </div>
               <button
                 onClick={() => onOpenSmartMapper('p1')}
-                className="px-3 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition"
+                className="px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition"
               >
                 <Wand2 className="w-3.5 h-3.5" />
                 <span>Smart Tally/Excel Column Mapper</span>
@@ -749,7 +749,7 @@ export const CustomBundleCombinator: React.FC<CustomBundleCombinatorProps> = ({
                   onClick={() => setActiveWorkspaceEngine(eng)}
                   className={`px-3.5 py-2 rounded-lg text-xs font-bold flex items-center gap-2 transition cursor-pointer ${
                     activeWorkspaceEngine === eng
-                      ? 'bg-emerald-500 text-slate-950 shadow-sm'
+                      ? 'bg-amber-500 text-slate-950 shadow-sm'
                       : 'text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800'
                   }`}
                 >
@@ -794,10 +794,10 @@ export const CustomBundleCombinator: React.FC<CustomBundleCombinatorProps> = ({
               </div>
 
               {/* Dual Business Model Playbook (Prepared for BOTH DFY Agency & Direct SaaS!) */}
-              <div className="lg:col-span-5 bg-slate-900 border border-emerald-500/30 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+              <div className="lg:col-span-5 bg-slate-900 border border-amber-500/30 rounded-2xl p-5 flex flex-col justify-between space-y-4">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono uppercase text-emerald-400 font-bold">
+                    <span className="text-xs font-mono uppercase text-amber-400 font-bold">
                       Dual Monetization Playbook (Prepared for Both Models)
                     </span>
                     <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800">
@@ -805,7 +805,7 @@ export const CustomBundleCombinator: React.FC<CustomBundleCombinatorProps> = ({
                         onClick={() => setSalesModelTab('dfy')}
                         className={`px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer transition flex items-center gap-1 ${
                           salesModelTab === 'dfy'
-                            ? 'bg-emerald-500 text-slate-950'
+                            ? 'bg-amber-500 text-slate-950'
                             : 'text-slate-400 hover:text-white'
                         }`}
                       >
@@ -832,7 +832,7 @@ export const CustomBundleCombinator: React.FC<CustomBundleCombinatorProps> = ({
                         <div className="text-[10px] font-mono uppercase text-slate-400">
                           Done-For-You Agency Pricing (You Run the Tool)
                         </div>
-                        <div className="text-base font-black text-emerald-400 mt-0.5">
+                        <div className="text-base font-black text-amber-400 mt-0.5">
                           {currentPreset.dfyAgencyPitch.price}
                         </div>
                       </div>
@@ -889,7 +889,7 @@ export const CustomBundleCombinator: React.FC<CustomBundleCombinatorProps> = ({
             <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-black text-white flex items-center gap-2">
-                  <TrendingUp className="w-5 h-5 text-emerald-400" />
+                  <TrendingUp className="w-5 h-5 text-amber-400" />
                   <span>
                     Live Cross-Engine Forensic Correlations Unlocked by {currentPreset.codeLabel}
                   </span>
@@ -913,7 +913,7 @@ export const CustomBundleCombinator: React.FC<CustomBundleCombinatorProps> = ({
                       <p className="text-xs text-slate-300 leading-relaxed">{ins.detail}</p>
                     </div>
                     <div className="pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                      <span className="font-mono font-bold text-emerald-400">{ins.impact}</span>
+                      <span className="font-mono font-bold text-amber-400">{ins.impact}</span>
                       <button
                         onClick={() => setActiveWorkspaceEngine(selectedSequence[0])}
                         className="text-indigo-400 hover:text-indigo-300 font-bold cursor-pointer"
@@ -978,7 +978,7 @@ export const CustomBundleCombinator: React.FC<CustomBundleCombinatorProps> = ({
                                     Unlogged Excess (+{diff} pcs on shelf)
                                   </span>
                                 ) : (
-                                  <span className="text-emerald-400 font-semibold">✓ Verified 100% Trust</span>
+                                  <span className="text-amber-400 font-semibold">✓ Verified 100% Trust</span>
                                 )}
                               </td>
                             </tr>

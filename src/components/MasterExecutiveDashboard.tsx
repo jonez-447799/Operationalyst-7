@@ -392,7 +392,7 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
   const closedActionsCount = execActions.length > 0 ? execActions.filter((a) => a.status === 'Closed').length + 17 : 18;
 
   const getScoreColor = (score: number) => {
-    if (score >= 80) return { text: 'text-emerald-400', border: 'border-emerald-500/40', bg: 'bg-emerald-500/10' };
+    if (score >= 80) return { text: 'text-amber-400', border: 'border-amber-500/40', bg: 'bg-amber-500/10' };
     if (score >= 60) return { text: 'text-amber-400', border: 'border-amber-500/40', bg: 'bg-amber-500/10' };
     return { text: 'text-rose-400', border: 'border-rose-500/40', bg: 'bg-rose-500/10' };
   };
@@ -465,7 +465,7 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
             <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-[10px] font-mono uppercase font-bold">
               Master Executive Layer • 2-Minute Monday Check
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-mono font-bold">
+            <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-mono font-bold">
               P1 Cash · P2 Revenue · P3 Profit · P4 Trust · P5 Decisions
             </span>
           </div>
@@ -497,8 +497,8 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
             onClick={() => setViewMode('excel_6sheets')}
             className={`px-3 py-2.5 sm:py-2 rounded-lg text-xs font-bold cursor-pointer transition flex items-center justify-center gap-1.5 ${
               viewMode === 'excel_6sheets'
-                ? 'bg-emerald-500 text-slate-950 shadow-sm'
-                : 'text-emerald-300 hover:text-white bg-slate-900 sm:bg-transparent'
+                ? 'bg-amber-500 text-slate-950 shadow-sm'
+                : 'text-amber-300 hover:text-white bg-slate-900 sm:bg-transparent'
             }`}
           >
             <FileSpreadsheet className="w-3.5 h-3.5 shrink-0" />
@@ -517,7 +517,7 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
           </button>
           <button
             onClick={() => downloadCommandCenterWorkbook(useEnterpriseScale)}
-            className="px-3 py-2.5 sm:py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+            className="px-3 py-2.5 sm:py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
             title="Download real 6-Sheet .xlsx Excel Workbook with live SUMIFS, COUNTIF, IF & TODAY() formulas"
           >
             <Download className="w-3.5 h-3.5 shrink-0" />
@@ -562,7 +562,7 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
                     <path
                       d="M 12 82 A 68 68 0 0 1 148 82"
                       fill="none"
-                      stroke={ceoMetrics.factoryHealthScore >= 85 ? '#10b981' : ceoMetrics.factoryHealthScore >= 75 ? '#f59e0b' : '#f43f5e'}
+                      stroke={ceoMetrics.factoryHealthScore >= 85 ? '#f59e0b' : ceoMetrics.factoryHealthScore >= 75 ? '#f59e0b' : '#f43f5e'}
                       strokeWidth="14"
                       strokeLinecap="round"
                       strokeDasharray={circumference}
@@ -576,7 +576,7 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
                     </div>
                   </div>
                 </div>
-                <div className="text-xs font-semibold text-emerald-400 mt-2">
+                <div className="text-xs font-semibold text-amber-400 mt-2">
                   Weighted Executive Composite Index
                 </div>
               </div>
@@ -605,7 +605,7 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
             <div className="lg:col-span-7 flex flex-col justify-between gap-4">
               {/* SECTION 2: Financial Impact */}
               <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-3">
-                <div className="text-[10px] font-mono uppercase font-bold text-emerald-400">
+                <div className="text-[10px] font-mono uppercase font-bold text-amber-400">
                   Section 2 · Financial Impact Across P1–P4
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -620,9 +620,9 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
                   </div>
                   <div
                     onClick={() => onNavigateEngine('p2')}
-                    className="p-3 rounded-xl bg-slate-950 border border-emerald-500/30 cursor-pointer hover:border-emerald-400 transition"
+                    className="p-3 rounded-xl bg-slate-950 border border-amber-500/30 cursor-pointer hover:border-amber-400 transition"
                   >
-                    <div className="text-[10px] font-mono text-emerald-300 uppercase">Rev At Risk (P2)</div>
+                    <div className="text-[10px] font-mono text-amber-300 uppercase">Rev At Risk (P2)</div>
                     <div className="text-xl font-black font-mono text-white mt-1">
                       {formatCompactINR(ceoMetrics.revenueAtRisk)}
                     </div>
@@ -734,7 +734,7 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
                 <div className="space-y-2.5 text-xs">
                   {[
                     { team: 'Inventory', score: ceoMetrics.inventoryScore, color: 'bg-amber-500' },
-                    { team: 'Dispatch', score: ceoMetrics.otifScore, color: 'bg-emerald-500' },
+                    { team: 'Dispatch', score: ceoMetrics.otifScore, color: 'bg-amber-500' },
                     { team: 'Warehouse', score: ceoMetrics.warehouseScore, color: 'bg-fuchsia-500' },
                     { team: 'Logistics', score: ceoMetrics.freightScore, color: 'bg-cyan-500' },
                     { team: 'Planning', score: ceoMetrics.planningScore, color: 'bg-indigo-500' },
@@ -755,7 +755,7 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
               {/* SECTION 7: Action Tracker (Open vs Closed) */}
               <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 flex items-center justify-between gap-4">
                 <div>
-                  <div className="text-[10px] font-mono uppercase font-bold text-emerald-400">
+                  <div className="text-[10px] font-mono uppercase font-bold text-amber-400">
                     Section 7 · Executive Action Tracker
                   </div>
                   <div className="text-sm font-bold text-white mt-1">
@@ -774,9 +774,9 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
                     <div className="text-[10px] text-rose-300 uppercase">Open</div>
                     <div className="text-2xl font-black text-white">{openActionsCount}</div>
                   </div>
-                  <div className="px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30">
-                    <div className="text-[10px] text-emerald-300 uppercase">Closed</div>
-                    <div className="text-2xl font-black text-emerald-400">{closedActionsCount}</div>
+                  <div className="px-4 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30">
+                    <div className="text-[10px] text-amber-300 uppercase">Closed</div>
+                    <div className="text-2xl font-black text-amber-400">{closedActionsCount}</div>
                   </div>
                 </div>
               </div>
@@ -805,7 +805,7 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
                   title: 'OTIF Delivery (%)',
                   series: ceoMetrics.trends.otifPct,
                   unit: '%',
-                  barCls: 'bg-emerald-500',
+                  barCls: 'bg-amber-500',
                   max: 100,
                 },
                 {
@@ -865,7 +865,7 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
                 phase: 'Phase 2 (Management Ready)' as RoadmapPhase,
                 title: 'Phase 2 · Management Ready',
                 items: ['80/20 Pareto Concentration', '6M / 12M Trend Analytics', 'Accountable Action Trackers', 'Department & Carrier Scorecards'],
-                badgeCls: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300',
+                badgeCls: 'border-amber-500/40 bg-amber-500/10 text-amber-300',
               },
               {
                 phase: 'Phase 3 (Executive Grade)' as RoadmapPhase,
@@ -887,13 +887,13 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
                   <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${p.badgeCls}`}>
                     {p.phase}
                   </span>
-                  <span className="text-[10px] font-mono text-emerald-400 font-bold">✓ Live in Suite</span>
+                  <span className="text-[10px] font-mono text-amber-400 font-bold">✓ Live in Suite</span>
                 </div>
                 <div className="text-sm font-black text-white">{p.title}</div>
                 <ul className="space-y-1 text-xs text-slate-300">
                   {p.items.map((it) => (
                     <li key={it} className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                       <span>{it}</span>
                     </li>
                   ))}
@@ -985,7 +985,7 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
                             >
                               {feat.tier}
                             </span>
-                            <span className="text-[10px] font-mono text-emerald-400">
+                            <span className="text-[10px] font-mono text-amber-400">
                               ✓ {feat.phase.split(' ')[0]} {feat.phase.split(' ')[1]}
                             </span>
                           </div>
@@ -1008,7 +1008,7 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
       {viewMode === 'excel_6sheets' && (
         <div className="space-y-6">
           {/* Top 3-Step Build Sequence & Scale Calibration Bar */}
-          <div className="rounded-2xl bg-slate-900 border border-emerald-500/40 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs">
+          <div className="rounded-2xl bg-slate-900 border border-amber-500/40 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs">
             <div className="flex flex-wrap items-center gap-2 font-mono">
               <span className="px-2.5 py-1 rounded bg-slate-950 border border-slate-700 text-amber-300 font-bold">
                 1. 6-Sheet Excel Structure
@@ -1018,7 +1018,7 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
                 2. SUMIFS / COUNTIF Formulas
               </span>
               <ArrowRight className="w-3.5 h-3.5 text-slate-500" />
-              <span className="px-2.5 py-1 rounded bg-slate-950 border border-slate-700 text-emerald-300 font-bold">
+              <span className="px-2.5 py-1 rounded bg-slate-950 border border-slate-700 text-amber-300 font-bold">
                 3. RAG + Owner Due-Date Logic
               </span>
             </div>
@@ -1036,7 +1036,7 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
               </button>
               <button
                 onClick={() => downloadCommandCenterWorkbook(useEnterpriseScale)}
-                className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold flex items-center gap-1.5 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Export Live .xlsx (With Formulas)</span>
@@ -1052,7 +1052,7 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
                 <span className="text-sm font-black text-amber-400 tracking-wider">
                   FACTORY COMMAND CENTER
                 </span>
-                <span className="px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">
+                <span className="px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold">
                   Health Score: {sixSheets.sheet1Summary.factoryHealthScore}/100
                 </span>
               </div>
@@ -1095,7 +1095,7 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
                   <div className="text-[10px] uppercase text-amber-400 font-bold">Action Tracker</div>
                   <div>Open: <strong className="text-white">{sixSheets.sheet1Summary.actionCounts.open}</strong></div>
                   <div>Overdue: <strong className="text-rose-400">{sixSheets.sheet1Summary.actionCounts.overdue}</strong></div>
-                  <div>Completed: <strong className="text-emerald-400">{sixSheets.sheet1Summary.actionCounts.completed}</strong></div>
+                  <div>Completed: <strong className="text-amber-400">{sixSheets.sheet1Summary.actionCounts.completed}</strong></div>
                 </div>
                 <div className="space-y-1">
                   <div className="text-[10px] uppercase text-cyan-400 font-bold">Department Scorecard</div>
@@ -1108,7 +1108,7 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
 
               {/* CEO Monday Briefing Bullets */}
               <div className="pt-2 border-t border-slate-800 space-y-1">
-                <div className="text-[10px] uppercase text-emerald-400 font-bold">CEO Monday Briefing</div>
+                <div className="text-[10px] uppercase text-amber-400 font-bold">CEO Monday Briefing</div>
                 {sixSheets.sheet1Summary.ceoBriefingBullets.map((b, i) => (
                   <div key={i} className="text-[11px] text-slate-300">• {b}</div>
                 ))}
@@ -1140,7 +1140,7 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
                       <tr key={m.area}>
                         <td className="py-2 px-3 text-white font-sans font-semibold">{m.area}</td>
                         <td className="py-2 px-3 text-amber-300">{m.owner}</td>
-                        <td className="py-2 px-3 text-emerald-400">{m.ruleLabel}</td>
+                        <td className="py-2 px-3 text-amber-400">{m.ruleLabel}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -1182,7 +1182,7 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
                   onClick={() => setActiveSheet(s.id as any)}
                   className={`px-3 py-1.5 rounded-lg font-bold cursor-pointer transition whitespace-nowrap shrink-0 ${
                     activeSheet === s.id
-                      ? 'bg-emerald-500 text-slate-950'
+                      ? 'bg-amber-500 text-slate-950'
                       : 'text-slate-400 hover:text-white bg-slate-900 border border-slate-800'
                   }`}
                 >
@@ -1273,7 +1273,7 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
                         <td className="py-2 px-2.5 text-right">{r.idleDays}</td>
                         <td className="py-2 px-2.5">{r.ageBucket}</td>
                         <td className="py-2 px-2.5 font-bold">{r.abcClass}</td>
-                        <td className={`py-2 px-2.5 font-bold ${r.status === 'Dead' ? 'text-rose-400' : 'text-emerald-400'}`}>{r.status}</td>
+                        <td className={`py-2 px-2.5 font-bold ${r.status === 'Dead' ? 'text-rose-400' : 'text-amber-400'}`}>{r.status}</td>
                         <td className="py-2 px-2.5 text-slate-300">{r.owner}</td>
                         <td className="py-2 px-2.5 text-slate-400">{r.dueDate}</td>
                       </tr>
@@ -1302,13 +1302,13 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
                   <tbody className="divide-y divide-slate-800/70">
                     {sixSheets.sheet3P2.slice(0, 12).map((r) => (
                       <tr key={r.orderNo}>
-                        <td className="py-2 px-2.5 text-emerald-300">{r.orderNo}</td>
+                        <td className="py-2 px-2.5 text-amber-300">{r.orderNo}</td>
                         <td className="py-2 px-2.5 font-sans text-white">{r.customer}</td>
                         <td className="py-2 px-2.5">{r.requiredDate}</td>
                         <td className="py-2 px-2.5">{r.actualDate}</td>
                         <td className="py-2 px-2.5 text-right">{r.orderedQty}</td>
                         <td className="py-2 px-2.5 text-right">{r.deliveredQty}</td>
-                        <td className={`py-2 px-2.5 text-center font-black ${r.otif === 'YES' ? 'text-emerald-400' : 'text-rose-400'}`}>{r.otif}</td>
+                        <td className={`py-2 px-2.5 text-center font-black ${r.otif === 'YES' ? 'text-amber-400' : 'text-rose-400'}`}>{r.otif}</td>
                         <td className="py-2 px-2.5 text-right">{r.delayDays}</td>
                         <td className="py-2 px-2.5 font-sans text-slate-300">{r.rootCause}</td>
                         <td className="py-2 px-2.5 text-slate-300">{r.owner}</td>
@@ -1341,7 +1341,7 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
                         <td className="py-2 px-2.5 font-sans text-slate-300">{r.customer}</td>
                         <td className="py-2 px-2.5 text-right">{formatFullINR(r.expectedFreight)}</td>
                         <td className="py-2 px-2.5 text-right font-bold text-white">{formatFullINR(r.actualFreight)}</td>
-                        <td className={`py-2 px-2.5 text-right font-black ${r.leakage > 0 ? 'text-rose-400' : 'text-emerald-400'}`}>{formatFullINR(r.leakage)}</td>
+                        <td className={`py-2 px-2.5 text-right font-black ${r.leakage > 0 ? 'text-rose-400' : 'text-amber-400'}`}>{formatFullINR(r.leakage)}</td>
                         <td className="py-2 px-2.5 font-sans text-slate-300">{r.carrier}</td>
                         <td className="py-2 px-2.5">{r.status}</td>
                         <td className="py-2 px-2.5 text-slate-300">{r.owner}</td>
@@ -1374,7 +1374,7 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
                         <td className="py-2 px-2.5 text-fuchsia-300">{r.bin}</td>
                         <td className="py-2 px-2.5 text-right">{r.systemQty}</td>
                         <td className="py-2 px-2.5 text-right">{r.physicalQty}</td>
-                        <td className={`py-2 px-2.5 text-right font-bold ${r.variance === 0 ? 'text-emerald-400' : 'text-rose-400'}`}>{r.variance}</td>
+                        <td className={`py-2 px-2.5 text-right font-bold ${r.variance === 0 ? 'text-amber-400' : 'text-rose-400'}`}>{r.variance}</td>
                         <td className="py-2 px-2.5 text-right font-bold text-white">{formatFullINR(r.varianceValue)}</td>
                         <td className="py-2 px-2.5">{r.status}</td>
                         <td className="py-2 px-2.5 text-slate-300">{r.owner}</td>
@@ -1406,9 +1406,9 @@ export const MasterExecutiveDashboard: React.FC<MasterExecutiveDashboardProps> =
                         <td className="py-2 px-2.5 text-slate-300">{r.project}</td>
                         <td className="py-2 px-2.5 font-sans font-bold text-white">{r.issue}</td>
                         <td className="py-2 px-2.5 font-bold text-rose-300">{r.priority}</td>
-                        <td className="py-2 px-2.5 text-emerald-300">{r.owner}</td>
+                        <td className="py-2 px-2.5 text-amber-300">{r.owner}</td>
                         <td className="py-2 px-2.5">{r.dueDate}</td>
-                        <td className={`py-2 px-2.5 font-bold ${r.status === 'Completed' ? 'text-emerald-400' : r.status === 'Overdue' ? 'text-rose-400' : 'text-amber-300'}`}>{r.status}</td>
+                        <td className={`py-2 px-2.5 font-bold ${r.status === 'Completed' ? 'text-amber-400' : r.status === 'Overdue' ? 'text-rose-400' : 'text-amber-300'}`}>{r.status}</td>
                         <td className="py-2 px-2.5 font-sans text-slate-400">{r.remarks}</td>
                       </tr>
                     ))}

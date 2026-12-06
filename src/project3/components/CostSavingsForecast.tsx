@@ -85,8 +85,8 @@ export const CostSavingsForecast: React.FC<CostSavingsForecastProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-emerald-800 uppercase tracking-wider">
-            <Target className="w-4 h-4 text-emerald-600" />
+          <div className="flex items-center gap-2 text-xs font-semibold text-amber-800 uppercase tracking-wider">
+            <Target className="w-4 h-4 text-amber-600" />
             <span>Prescriptive Financial Projection</span>
           </div>
           <h2 className="text-xl font-bold text-slate-900 mt-1">
@@ -185,16 +185,16 @@ export const CostSavingsForecast: React.FC<CostSavingsForecastProps> = ({
 
         {/* 2 Big Forecast Metric Banners */}
         <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="bg-emerald-50/70 border border-emerald-200 rounded-lg p-5 flex flex-col justify-between">
+          <div className="bg-amber-50/70 border border-amber-200 rounded-lg p-5 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between text-xs font-semibold text-emerald-800">
+              <div className="flex items-center justify-between text-xs font-semibold text-amber-800">
                 <span>Target Monthly Recovery</span>
-                <Sparkles className="w-4 h-4 text-emerald-600" />
+                <Sparkles className="w-4 h-4 text-amber-600" />
               </div>
-              <div className="text-3xl font-extrabold font-mono text-emerald-950 mt-2">
-                {formatINR(targetMonthlyTotalSavings)} <span className="text-xs font-sans text-emerald-700 font-normal">/ mo</span>
+              <div className="text-3xl font-extrabold font-mono text-amber-950 mt-2">
+                {formatINR(targetMonthlyTotalSavings)} <span className="text-xs font-sans text-amber-700 font-normal">/ mo</span>
               </div>
-              <div className="mt-3 space-y-1 text-xs text-emerald-900/90 font-mono">
+              <div className="mt-3 space-y-1 text-xs text-amber-900/90 font-mono">
                 <div className="flex justify-between">
                   <span>Rate Leak Recovered:</span>
                   <span className="font-bold">{formatINR(targetMonthlyRateSavings)}</span>
@@ -205,7 +205,7 @@ export const CostSavingsForecast: React.FC<CostSavingsForecastProps> = ({
                 </div>
               </div>
             </div>
-            <p className="text-[11px] text-emerald-800 mt-4 pt-3 border-t border-emerald-200/60">
+            <p className="text-[11px] text-amber-800 mt-4 pt-3 border-t border-amber-200/60">
               Captures {annualSpendRatioPct}% of annual outward freight budget back into bottom-line profit.
             </p>
           </div>
@@ -226,7 +226,7 @@ export const CostSavingsForecast: React.FC<CostSavingsForecastProps> = ({
 
             <div className="pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
               <span>Ramp Period: 60-90 Days</span>
-              <span className="text-emerald-400 font-bold">100% Deterministic</span>
+              <span className="text-amber-400 font-bold">100% Deterministic</span>
             </div>
           </div>
         </div>
@@ -248,8 +248,8 @@ export const CostSavingsForecast: React.FC<CostSavingsForecastProps> = ({
             <AreaChart data={forecastData} margin={{ top: 10, right: 30, left: 10, bottom: 5 }}>
               <defs>
                 <linearGradient id="colorTotal" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#10b981" stopOpacity={0.4} />
-                  <stop offset="95%" stopColor="#10b981" stopOpacity={0.0} />
+                  <stop offset="5%" stopColor="#f59e0b" stopOpacity={0.4} />
+                  <stop offset="95%" stopColor="#f59e0b" stopOpacity={0.0} />
                 </linearGradient>
                 <linearGradient id="colorRate" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#d97706" stopOpacity={0.3} />
@@ -270,7 +270,7 @@ export const CostSavingsForecast: React.FC<CostSavingsForecastProps> = ({
                     return (
                       <div className="bg-white border border-slate-200 shadow-md rounded-lg p-3 text-xs space-y-1">
                         <span className="font-bold text-slate-900 block border-b border-slate-100 pb-1">{d.month}</span>
-                        <div className="flex justify-between gap-4 text-emerald-700 font-bold">
+                        <div className="flex justify-between gap-4 text-amber-700 font-bold">
                           <span>Total Cumulative Cash Saved:</span>
                           <span className="font-mono">{formatINR(d.cumTotalSavings)}</span>
                         </div>
@@ -297,7 +297,7 @@ export const CostSavingsForecast: React.FC<CostSavingsForecastProps> = ({
                 type="monotone" 
                 dataKey="cumTotalSavings" 
                 name="Total Cumulative Savings (₹)" 
-                stroke="#10b981" 
+                stroke="#f59e0b" 
                 strokeWidth={2.5}
                 fillOpacity={1} 
                 fill="url(#colorTotal)" 

@@ -376,8 +376,8 @@ export default function App() {
                 </div>
                 <div className="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
                   <div className="text-[10px] text-slate-400 font-mono uppercase">Shielded Spares</div>
-                  <div className="text-lg font-extrabold text-emerald-400">₹24.50L</div>
-                  <div className="text-[10px] text-emerald-500/80">18 Critical Spares Protected</div>
+                  <div className="text-lg font-extrabold text-amber-400">₹24.50L</div>
+                  <div className="text-[10px] text-amber-500/80">18 Critical Spares Protected</div>
                 </div>
                 <div className="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
                   <div className="text-[10px] text-slate-400 font-mono uppercase">Actionable Cash Trap</div>
@@ -442,7 +442,7 @@ export default function App() {
                         </div>
                         <div className="flex justify-between items-center py-1 border-b border-slate-800">
                           <span className="text-sm text-slate-300">Immediate NRV / Swap Floor</span>
-                          <span className="font-bold text-emerald-400 font-mono">₹74,35,000</span>
+                          <span className="font-bold text-amber-400 font-mono">₹74,35,000</span>
                         </div>
                         <div className="flex justify-between items-center py-1">
                           <span className="text-sm text-slate-300">Blocked Open POs</span>
@@ -466,7 +466,7 @@ export default function App() {
                         </div>
                         <div className="flex justify-between items-center py-1">
                           <span className="text-sm text-slate-300">Critical Spares Protected</span>
-                          <span className="font-bold text-emerald-400 font-mono">₹24,50,000 (18 Spares)</span>
+                          <span className="font-bold text-amber-400 font-mono">₹24,50,000 (18 Spares)</span>
                         </div>
                       </div>
                     </div>
@@ -497,7 +497,7 @@ export default function App() {
                               <td className="p-3 text-slate-400">{item.cat}</td>
                               <td className="p-3 text-rose-400 font-bold">{item.days}d</td>
                               <td className="p-3 text-slate-200">{formatINR(item.bookVal)}</td>
-                              <td className="p-3 text-emerald-400 font-bold">{formatINR(item.nrvFloor)}</td>
+                              <td className="p-3 text-amber-400 font-bold">{formatINR(item.nrvFloor)}</td>
                               <td className="p-3 text-slate-300 font-sans">{item.action}</td>
                             </tr>
                           ))}
@@ -538,7 +538,7 @@ export default function App() {
                           <tr><td className="p-3">91–180 Days Slow-Moving</td><td className="p-3">₹1,24,50,000</td><td className="p-3">₹1,24,50,000</td><td className="p-3 text-slate-500">₹0</td><td className="p-3 text-slate-400 font-sans">Monitored</td></tr>
                           <tr><td className="p-3">181–365 Days Idle</td><td className="p-3">₹86,50,000</td><td className="p-3">₹69,20,000</td><td className="p-3 text-rose-400">₹17,30,000</td><td className="p-3 text-slate-400 font-sans">Lower of Cost or NRV</td></tr>
                           <tr><td className="p-3">365+ Days Obsolete</td><td className="p-3">₹31,50,000</td><td className="p-3">₹0</td><td className="p-3 text-rose-400 font-bold">₹31,50,000</td><td className="p-3 text-slate-400 font-sans">Full Provision Write-Down</td></tr>
-                          <tr><td className="p-3 text-emerald-400">365+ Days Shielded Spares</td><td className="p-3">₹24,50,000</td><td className="p-3 text-emerald-400">₹24,50,000</td><td className="p-3 text-emerald-400">₹0</td><td className="p-3 text-emerald-400 font-sans">Quarantined Breakdown Spares</td></tr>
+                          <tr><td className="p-3 text-amber-400">365+ Days Shielded Spares</td><td className="p-3">₹24,50,000</td><td className="p-3 text-amber-400">₹24,50,000</td><td className="p-3 text-amber-400">₹0</td><td className="p-3 text-amber-400 font-sans">Quarantined Breakdown Spares</td></tr>
                         </tbody>
                       </table>
                     </div>
@@ -596,12 +596,12 @@ export default function App() {
                         <tbody className="divide-y divide-slate-800/60">
                           {SPARES_GUARD.map((s, i) => (
                             <tr key={i}>
-                              <td className="p-3 text-emerald-400 font-bold">{s.code}</td>
+                              <td className="p-3 text-amber-400 font-bold">{s.code}</td>
                               <td className="p-3 text-slate-200 font-sans">{s.desc}</td>
                               <td className="p-3 text-slate-400">{s.days}d</td>
                               <td className="p-3 text-slate-200">{formatINR(s.val)}</td>
                               <td className="p-3 text-amber-400">{s.lead}</td>
-                              <td className="p-3 text-emerald-400 font-bold">{s.status}</td>
+                              <td className="p-3 text-amber-400 font-bold">{s.status}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -628,7 +628,7 @@ export default function App() {
                       <div className="text-slate-300">· Client-Side SHA-256 Vendor Stripping Log Verified</div>
                       <div className="text-slate-300">· 48 Duplicate SKU Merges Standardized</div>
                       <div className="text-slate-300">· Ind AS 2 Idle-Shift Overhead Exclusions Applied</div>
-                      <div className="text-emerald-400">· 7-Day Cryptographic Data Purge SLA Active</div>
+                      <div className="text-amber-400">· 7-Day Cryptographic Data Purge SLA Active</div>
                     </div>
                   </div>
                 )}
@@ -855,7 +855,7 @@ export default function App() {
                 href="https://wa.me/919080540047"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center space-x-3 p-3 rounded-xl bg-slate-950 border border-slate-800 text-emerald-400 hover:bg-slate-800 transition"
+                className="flex items-center space-x-3 p-3 rounded-xl bg-slate-950 border border-slate-800 text-amber-400 hover:bg-slate-800 transition"
               >
                 <PhoneCall className="w-4 h-4" />
                 <span>WhatsApp / Call: +91 90805 40047</span>

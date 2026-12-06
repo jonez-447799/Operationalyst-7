@@ -19,7 +19,7 @@ export const GateRegisterViewer: React.FC<GateRegisterViewerProps> = ({ dispatch
       {/* Principle header */}
       <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-sm space-y-3">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center shrink-0">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
@@ -176,7 +176,7 @@ export const GateRegisterViewer: React.FC<GateRegisterViewerProps> = ({ dispatch
                 <h3 className="text-sm font-bold text-white font-mono">{selectedRow.po}</h3>
               </div>
               <span className={`px-2 py-1 rounded text-xs font-bold font-mono ${
-                calculated.otif ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'
+                calculated.otif ? 'bg-amber-500/20 text-amber-300' : 'bg-rose-500/20 text-rose-300'
               }`}>
                 {calculated.otif ? 'OTIF PASS ✓' : 'OTIF FAIL ✗'}
               </span>
@@ -213,7 +213,7 @@ export const GateRegisterViewer: React.FC<GateRegisterViewerProps> = ({ dispatch
                 <div>
                   <span className="text-slate-400 text-[10px] block">SHIPPED QUANTITY:</span>
                   <span className={`font-bold ${
-                    selectedRow.shippedQty < selectedRow.orderedQty ? 'text-rose-400' : 'text-emerald-400'
+                    selectedRow.shippedQty < selectedRow.orderedQty ? 'text-rose-400' : 'text-amber-400'
                   }`}>
                     {selectedRow.shippedQty} units ({Math.round((selectedRow.shippedQty / selectedRow.orderedQty) * 100)}%)
                   </span>
@@ -223,11 +223,11 @@ export const GateRegisterViewer: React.FC<GateRegisterViewerProps> = ({ dispatch
               {/* Engine Diagnosis for this row */}
               <div className={`p-3 rounded-lg border text-xs space-y-1 ${
                 calculated.otif 
-                  ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-200' 
+                  ? 'bg-amber-950/20 border-amber-500/30 text-amber-200' 
                   : 'bg-rose-950/20 border-rose-500/30 text-rose-200'
               }`}>
                 <div className="font-bold flex items-center gap-1.5">
-                  {calculated.otif ? <CheckCircle2 className="w-4 h-4 text-emerald-400" /> : <AlertTriangle className="w-4 h-4 text-rose-400" />}
+                  {calculated.otif ? <CheckCircle2 className="w-4 h-4 text-amber-400" /> : <AlertTriangle className="w-4 h-4 text-rose-400" />}
                   <span>Row Verdict: {calculated.otif ? 'Early and Complete (Pass)' : `Failed (${calculated.failType})`}</span>
                 </div>
                 {!calculated.otif && (

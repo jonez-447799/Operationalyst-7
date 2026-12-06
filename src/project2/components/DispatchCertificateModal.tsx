@@ -41,7 +41,7 @@ export const DispatchCertificateModal: React.FC<DispatchCertificateModalProps> =
             <div>
               <h2 className="text-base font-bold text-white flex items-center gap-2">
                 <span>Official OEM Dispatch SLA Certificate</span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
                   IATF 16949 Auditable
                 </span>
               </h2>
@@ -112,7 +112,7 @@ export const DispatchCertificateModal: React.FC<DispatchCertificateModalProps> =
               </div>
               <div>
                 <span className="text-slate-500 block text-[10px]">Ordered / Shipped:</span>
-                <span className="font-bold text-emerald-400">{dispatch.shippedQty} / {dispatch.orderedQty} pcs</span>
+                <span className="font-bold text-amber-400">{dispatch.shippedQty} / {dispatch.orderedQty} pcs</span>
               </div>
               <div>
                 <span className="text-slate-500 block text-[10px]">Fill Rate:</span>
@@ -125,12 +125,12 @@ export const DispatchCertificateModal: React.FC<DispatchCertificateModalProps> =
               </div>
               <div>
                 <span className="text-slate-500 block text-[10px]">Actual Gate Exit:</span>
-                <span className="text-emerald-400 font-bold">{dispatch.actualOut.replace('T', ' ')}</span>
+                <span className="text-amber-400 font-bold">{dispatch.actualOut.replace('T', ' ')}</span>
               </div>
               <div>
                 <span className="text-slate-500 block text-[10px]">Audit Status:</span>
                 {calculated.otif ? (
-                  <span className="text-emerald-400 font-black">✓ PASS (OTIF Validated)</span>
+                  <span className="text-amber-400 font-black">✓ PASS (OTIF Validated)</span>
                 ) : (
                   <span className="text-rose-400 font-black">FAIL ({calculated.failType})</span>
                 )}
@@ -156,10 +156,10 @@ export const DispatchCertificateModal: React.FC<DispatchCertificateModalProps> =
               </div>
 
               <div className="text-center">
-                <div className="w-16 h-16 rounded-full border-2 border-emerald-500/40 flex items-center justify-center mx-auto text-emerald-400">
+                <div className="w-16 h-16 rounded-full border-2 border-amber-500/40 flex items-center justify-center mx-auto text-amber-400">
                   <ShieldCheck className="w-8 h-8" />
                 </div>
-                <div className="text-[9px] font-bold text-emerald-400 mt-1">VERIFIED SLA</div>
+                <div className="text-[9px] font-bold text-amber-400 mt-1">VERIFIED SLA</div>
               </div>
 
               <div className="text-right">

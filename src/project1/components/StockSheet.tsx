@@ -354,7 +354,7 @@ export const StockSheet: React.FC<StockSheetProps> = ({
 
           <button
             onClick={handleExportLiquidationQuote}
-            className="px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 rounded-md transition-colors flex items-center gap-1.5 shadow-sm"
+            className="px-3 py-1.5 text-xs font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 hover:bg-amber-100 dark:hover:bg-amber-900/60 rounded-md transition-colors flex items-center gap-1.5 shadow-sm"
             title="Auto-generate secondary buyer and scrap dealer quotation sheet"
           >
             <FileSpreadsheet className="w-3.5 h-3.5" />
@@ -699,7 +699,7 @@ export const StockSheet: React.FC<StockSheetProps> = ({
                           ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
                           : isSlow
                           ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                          : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                          : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
                       }`}>
                         {item.status}
                       </span>
@@ -807,7 +807,7 @@ export const StockSheet: React.FC<StockSheetProps> = ({
                             navigator.clipboard.writeText(text);
                             window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
                           }}
-                          className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 p-1 rounded hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors"
+                          className="text-amber-600 dark:text-amber-400 hover:text-amber-700 p-1 rounded hover:bg-amber-50 dark:hover:bg-amber-950/40 transition-colors"
                           title="Share SKU WhatsApp Alert / Quote"
                           aria-label="Share WhatsApp Alert"
                         >

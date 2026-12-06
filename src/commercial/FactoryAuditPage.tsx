@@ -103,7 +103,7 @@ export const FactoryAuditPage: React.FC<FactoryAuditPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-emerald-500/20 selection:text-emerald-300">
+    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-amber-500/20 selection:text-amber-300">
       {/* ===================================================================== */}
       {/* TOP SYSTEM NAV: UNIFIED CONTROL STRIP                                 */}
       {/* ===================================================================== */}
@@ -121,14 +121,14 @@ export const FactoryAuditPage: React.FC<FactoryAuditPageProps> = ({
             )}
 
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center">
-                <FileCheck2 className="w-4 h-4 text-emerald-400" />
+              <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center">
+                <FileCheck2 className="w-4 h-4 text-amber-400" />
               </div>
               <div>
                 <span className="text-base font-black text-white tracking-tight">
                   Factory Inventory Audit
                 </span>
-                <span className="hidden md:inline-block ml-2 text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                <span className="hidden md:inline-block ml-2 text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
                   Ad Destination &amp; Conversion Hub
                 </span>
               </div>
@@ -141,7 +141,7 @@ export const FactoryAuditPage: React.FC<FactoryAuditPageProps> = ({
               onClick={() => setActiveSystemView('landing')}
               className={`px-3 py-1.5 rounded-lg font-bold transition cursor-pointer flex items-center gap-1.5 ${
                 activeSystemView === 'landing'
-                  ? 'bg-emerald-500 text-slate-950 font-black shadow-sm'
+                  ? 'bg-amber-500 text-slate-950 font-black shadow-sm'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -195,11 +195,11 @@ export const FactoryAuditPage: React.FC<FactoryAuditPageProps> = ({
         <div className="space-y-16 sm:space-y-24 pb-20">
           {/* SECTION 1: HERO */}
           <section className="relative pt-12 pb-14 sm:pt-20 sm:pb-20 px-4 sm:px-6 overflow-hidden">
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-80 bg-gradient-to-b from-emerald-500/10 via-amber-500/5 to-transparent blur-3xl pointer-events-none" />
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-80 bg-gradient-to-b from-amber-500/10 via-amber-500/5 to-transparent blur-3xl pointer-events-none" />
 
             <div className="max-w-4xl mx-auto text-center space-y-6 relative">
               {/* Eyebrow Label */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-emerald-400 text-xs font-mono font-bold tracking-widest uppercase">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-amber-400 text-xs font-mono font-bold tracking-widest uppercase">
                 <span>FACTORY INVENTORY AUDIT</span>
               </div>
 
@@ -220,7 +220,7 @@ export const FactoryAuditPage: React.FC<FactoryAuditPageProps> = ({
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
                 <button
                   onClick={() => handleOpenAuditModal('audit_page_hero')}
-                  className="w-full sm:w-auto min-h-[50px] px-8 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer transition shadow-xl touch-manipulation active:scale-95"
+                  className="w-full sm:w-auto min-h-[50px] px-8 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer transition shadow-xl touch-manipulation active:scale-95"
                 >
                   <span>Request a Pilot Audit</span>
                   <ArrowRight className="w-4 h-4" />
@@ -230,7 +230,7 @@ export const FactoryAuditPage: React.FC<FactoryAuditPageProps> = ({
                   onClick={handleOpenSampleModal}
                   className="w-full sm:w-auto min-h-[50px] px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-750 text-slate-200 font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer transition touch-manipulation active:scale-95"
                 >
-                  <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
+                  <FileSpreadsheet className="w-4 h-4 text-amber-400" />
                   <span>View Sample Audit</span>
                 </button>
               </div>
@@ -290,8 +290,8 @@ export const FactoryAuditPage: React.FC<FactoryAuditPageProps> = ({
               </div>
 
               {/* Section Note */}
-              <div className="p-4 rounded-xl bg-emerald-950/20 border border-emerald-500/30 text-center">
-                <p className="text-xs sm:text-sm font-bold text-emerald-300">
+              <div className="p-4 rounded-xl bg-amber-950/20 border border-amber-500/30 text-center">
+                <p className="text-xs sm:text-sm font-bold text-amber-300">
                   The answers may already exist inside your inventory data.
                 </p>
               </div>
@@ -311,7 +311,7 @@ export const FactoryAuditPage: React.FC<FactoryAuditPageProps> = ({
           {/* SECTION 3: HOW OPERATIONALYST WORKS (5 STEPS) */}
           <section className="px-4 sm:px-6 max-w-5xl mx-auto space-y-6">
             <div className="text-center space-y-2">
-              <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">
+              <span className="text-xs font-mono font-bold text-amber-400 uppercase tracking-widest">
                 HOW OPERATIONALYST WORKS
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-white">
@@ -332,7 +332,7 @@ export const FactoryAuditPage: React.FC<FactoryAuditPageProps> = ({
                   className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2 flex flex-col justify-between"
                 >
                   <div className="space-y-1">
-                    <span className="text-lg font-black font-mono text-emerald-400">{s.step}</span>
+                    <span className="text-lg font-black font-mono text-amber-400">{s.step}</span>
                     <h3 className="text-sm font-bold text-white font-mono">{s.title}</h3>
                     <p className="text-xs text-slate-300 font-sans leading-relaxed">{s.desc}</p>
                   </div>
@@ -369,7 +369,7 @@ export const FactoryAuditPage: React.FC<FactoryAuditPageProps> = ({
                     key={idx}
                     className="p-3.5 rounded-xl bg-slate-950 border border-slate-850 flex items-center gap-2.5"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
                     <span className="text-slate-200 font-semibold">{item}</span>
                   </div>
                 ))}
@@ -408,7 +408,7 @@ export const FactoryAuditPage: React.FC<FactoryAuditPageProps> = ({
                     onClick={() => setAuditSampleModeId('sandbox_20')}
                     className={`px-3 py-1 rounded-lg border font-bold cursor-pointer transition ${
                       auditSampleModeId === 'sandbox_20'
-                        ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300'
+                        ? 'bg-amber-500/20 border-amber-500 text-amber-300'
                         : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
                     }`}
                   >
@@ -461,7 +461,7 @@ export const FactoryAuditPage: React.FC<FactoryAuditPageProps> = ({
                   </div>
                   <div className="flex justify-between items-center py-1 border-b border-slate-900">
                     <span className="text-slate-400">Priority review</span>
-                    <span className="text-emerald-400 font-bold">
+                    <span className="text-amber-400 font-bold">
                       {activeAuditSampleMode.prioritySkusHeadline} ({activeAuditSampleMode.prioritySkusSubtext})
                     </span>
                   </div>
@@ -506,7 +506,7 @@ export const FactoryAuditPage: React.FC<FactoryAuditPageProps> = ({
           {/* SECTION 6: TRUST & DATA POLICIES (8 EXPLICIT POLICIES) */}
           <section className="px-4 sm:px-6 max-w-4xl mx-auto space-y-6">
             <div className="text-center space-y-2">
-              <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">
+              <span className="text-xs font-mono font-bold text-amber-400 uppercase tracking-widest">
                 DATA &amp; GOVERNANCE
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-white">
@@ -578,9 +578,9 @@ export const FactoryAuditPage: React.FC<FactoryAuditPageProps> = ({
 
           {/* SECTION 7: PILOT CTA */}
           <section id="pilot-form" className="px-4 sm:px-6 max-w-3xl mx-auto space-y-6">
-            <div className="p-6 sm:p-8 rounded-2xl bg-slate-900 border border-emerald-500/40 shadow-2xl space-y-6">
+            <div className="p-6 sm:p-8 rounded-2xl bg-slate-900 border border-amber-500/40 shadow-2xl space-y-6">
               <div className="text-center space-y-2">
-                <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">
+                <span className="text-xs font-mono font-bold text-amber-400 uppercase tracking-widest">
                   FOUNDER-LED PILOT PROGRAM
                 </span>
                 <h2 className="text-xl sm:text-3xl font-black text-white">
@@ -602,14 +602,14 @@ export const FactoryAuditPage: React.FC<FactoryAuditPageProps> = ({
                   'No automatic subscription',
                 ].map((b, i) => (
                   <div key={i} className="flex items-center gap-2 text-slate-200">
-                    <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <Check className="w-4 h-4 text-amber-400 shrink-0" />
                     <span>{b}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-950 border border-emerald-500/30 text-xs text-slate-300 space-y-3">
-                <div className="font-mono font-bold text-emerald-300">
+              <div className="p-4 rounded-xl bg-slate-950 border border-amber-500/30 text-xs text-slate-300 space-y-3">
+                <div className="font-mono font-bold text-amber-300">
                   Do not upload confidential inventory files in Step 1.
                 </div>
                 <p>
@@ -619,9 +619,9 @@ export const FactoryAuditPage: React.FC<FactoryAuditPageProps> = ({
                   <button
                     type="button"
                     onClick={() => downloadPilotDataKitXlsx()}
-                    className="px-3.5 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-mono font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-3.5 py-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-mono font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
                   >
-                    <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-400" />
+                    <FileSpreadsheet className="w-3.5 h-3.5 text-amber-400" />
                     <span>Download 5-Column Data Guide (.XLSX)</span>
                   </button>
                   <button
@@ -638,7 +638,7 @@ export const FactoryAuditPage: React.FC<FactoryAuditPageProps> = ({
               <button
                 type="button"
                 onClick={() => handleOpenAuditModal('audit_page_pilot_section')}
-                className="w-full min-h-[48px] py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm flex items-center justify-center gap-2 cursor-pointer transition shadow-xl touch-manipulation active:scale-95"
+                className="w-full min-h-[48px] py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm flex items-center justify-center gap-2 cursor-pointer transition shadow-xl touch-manipulation active:scale-95"
               >
                 <span>Request a Pilot Audit</span>
                 <ArrowRight className="w-4 h-4" />
@@ -814,7 +814,7 @@ export const FactoryAuditPage: React.FC<FactoryAuditPageProps> = ({
                   onClick={() => setHeroFrame('B')}
                   className={`px-3 py-1.5 rounded-lg transition cursor-pointer font-bold ${
                     heroFrame === 'B'
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                      ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
                       : 'text-slate-400 hover:text-white'
                   }`}
                 >
@@ -860,7 +860,7 @@ export const FactoryAuditPage: React.FC<FactoryAuditPageProps> = ({
                 setLegalModalTab('privacy');
                 setIsLegalModalOpen(true);
               }}
-              className="text-slate-400 hover:text-emerald-300 underline underline-offset-4 cursor-pointer"
+              className="text-slate-400 hover:text-amber-300 underline underline-offset-4 cursor-pointer"
             >
               Privacy &amp; Data Governance Policy
             </button>
@@ -871,7 +871,7 @@ export const FactoryAuditPage: React.FC<FactoryAuditPageProps> = ({
                 setLegalModalTab('terms');
                 setIsLegalModalOpen(true);
               }}
-              className="text-slate-400 hover:text-emerald-300 underline underline-offset-4 cursor-pointer"
+              className="text-slate-400 hover:text-amber-300 underline underline-offset-4 cursor-pointer"
             >
               Pilot Audit Terms of Service
             </button>

@@ -675,8 +675,8 @@ export default function App() {
             <span className="text-slate-400 hidden md:inline">{location}</span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="font-mono text-emerald-400 text-[11px] font-semibold flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span className="font-mono text-amber-400 text-[11px] font-semibold flex items-center gap-1.5 px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20">
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
               256-Bit Vault Verified
             </span>
             <span className="text-slate-700">|</span>

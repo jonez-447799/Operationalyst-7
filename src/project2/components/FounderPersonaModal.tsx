@@ -131,7 +131,7 @@ export const FounderPersonaModal: React.FC<FounderPersonaModalProps> = ({
             <div>
               <h2 className="text-base font-bold text-white flex items-center gap-2">
                 <span>Founder Sales Persona &amp; Factory Pitch Kit</span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
                   Authority Playbook
                 </span>
               </h2>
@@ -166,7 +166,7 @@ export const FounderPersonaModal: React.FC<FounderPersonaModalProps> = ({
             onClick={() => setActiveTab('pricing')}
             className={`px-3.5 py-2 font-semibold border-b-2 transition cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'pricing'
-                ? 'border-emerald-500 text-emerald-400'
+                ? 'border-amber-500 text-amber-400'
                 : 'border-transparent text-slate-400 hover:text-white'
             }`}
           >
@@ -215,8 +215,8 @@ export const FounderPersonaModal: React.FC<FounderPersonaModalProps> = ({
         <div className="p-6 overflow-y-auto space-y-5 flex-1 bg-slate-900/40 text-xs">
           
           {saveSuccess && (
-            <div className="p-3 bg-emerald-500/20 border border-emerald-500/40 rounded-xl text-emerald-300 font-semibold flex items-center gap-2">
-              <Check className="w-4 h-4 text-emerald-400" />
+            <div className="p-3 bg-amber-500/20 border border-amber-500/40 rounded-xl text-amber-300 font-semibold flex items-center gap-2">
+              <Check className="w-4 h-4 text-amber-400" />
               <span>Settings and monthly pricing saved successfully across all proposals &amp; calculators!</span>
             </div>
           )}
@@ -315,17 +315,17 @@ export const FounderPersonaModal: React.FC<FounderPersonaModalProps> = ({
                     onClick={() => { setFounderTitle('Industrial Operations Partner'); }}
                     className={`p-4 rounded-xl border cursor-pointer transition flex flex-col justify-between ${
                       founderTitle === 'Industrial Operations Partner'
-                        ? 'border-emerald-500 bg-emerald-950/20 ring-1 ring-emerald-500/40'
+                        ? 'border-amber-500 bg-amber-950/20 ring-1 ring-amber-500/40'
                         : 'border-slate-800 bg-slate-950 hover:border-slate-700'
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between mb-1.5">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 uppercase">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 uppercase">
                           Peer Executive
                         </span>
                         {founderTitle === 'Industrial Operations Partner' && (
-                          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                          <CheckCircle2 className="w-4 h-4 text-amber-400" />
                         )}
                       </div>
                       <div className="text-sm font-bold text-white">Industrial Operations Partner</div>
@@ -333,7 +333,7 @@ export const FounderPersonaModal: React.FC<FounderPersonaModalProps> = ({
                         Sounds like an established business associate who partners with factories to streamline vehicle detention and gate turnaround time.
                       </p>
                     </div>
-                    <div className="mt-3 pt-2 border-t border-slate-800 text-[10px] font-mono text-emerald-300">
+                    <div className="mt-3 pt-2 border-t border-slate-800 text-[10px] font-mono text-amber-300">
                       Best for: Heavy Engineering, Pumps, Packaging &amp; Plastics
                     </div>
                   </div>
@@ -429,8 +429,8 @@ export const FounderPersonaModal: React.FC<FounderPersonaModalProps> = ({
           {/* TAB 2: CHANGE MONTHLY PRICE */}
           {activeTab === 'pricing' && (
             <div className="space-y-5">
-              <div className="bg-emerald-950/30 border border-emerald-500/30 rounded-xl p-4 text-slate-300 space-y-2">
-                <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
+              <div className="bg-amber-950/30 border border-amber-500/30 rounded-xl p-4 text-slate-300 space-y-2">
+                <div className="flex items-center gap-2 text-amber-400 font-bold text-sm">
                   <IndianRupee className="w-4 h-4" />
                   <span>Custom Monthly Pricing Controls (What You Charge Factories)</span>
                 </div>
@@ -471,7 +471,7 @@ export const FounderPersonaModal: React.FC<FounderPersonaModalProps> = ({
                     onClick={() => applyPricingPreset(4999, 9999, 19999)}
                     className="p-3 bg-slate-950 border border-slate-800 hover:border-slate-700 rounded-xl text-left transition cursor-pointer"
                   >
-                    <span className="text-[10px] font-bold text-emerald-400 uppercase">High-Margin Enterprise</span>
+                    <span className="text-[10px] font-bold text-amber-400 uppercase">High-Margin Enterprise</span>
                     <div className="text-base font-black text-white mt-1">₹9,999 <span className="text-xs font-normal text-slate-400">/mo (Pro)</span></div>
                     <div className="text-[10px] text-slate-400 mt-1">Starter ₹4,999 • Pro ₹9,999 • Enterprise ₹19,999</div>
                     <p className="text-[10px] text-slate-500 mt-1">For multi-plant groups with &gt;100 dispatches/month.</p>
@@ -529,7 +529,7 @@ export const FounderPersonaModal: React.FC<FounderPersonaModalProps> = ({
 
                   {/* Enterprise Tier Input */}
                   <div className="p-3 bg-slate-900 rounded-xl border border-slate-800 space-y-2">
-                    <span className="text-xs font-bold text-emerald-400 uppercase">Enterprise ERP Multi-Plant</span>
+                    <span className="text-xs font-bold text-amber-400 uppercase">Enterprise ERP Multi-Plant</span>
                     <div className="flex items-center gap-1.5">
                       <span className="text-slate-400 text-sm font-bold font-mono">₹</span>
                       <input 
@@ -537,7 +537,7 @@ export const FounderPersonaModal: React.FC<FounderPersonaModalProps> = ({
                         step="1000"
                         value={enterprisePrice}
                         onChange={e => setEnterprisePrice(Number(e.target.value))}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-white font-mono font-bold text-sm focus:outline-none focus:border-emerald-400"
+                        className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-white font-mono font-bold text-sm focus:outline-none focus:border-amber-400"
                       />
                       <span className="text-slate-400 text-xs">/mo</span>
                     </div>
@@ -553,7 +553,7 @@ export const FounderPersonaModal: React.FC<FounderPersonaModalProps> = ({
                   </span>
                   <button
                     onClick={handleSavePricingAndPersona}
-                    className="w-full sm:w-auto px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg text-xs transition cursor-pointer flex items-center justify-center gap-1.5 shadow"
+                    className="w-full sm:w-auto px-5 py-2 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-lg text-xs transition cursor-pointer flex items-center justify-center gap-1.5 shadow"
                   >
                     <Check className="w-3.5 h-3.5" />
                     <span>Save &amp; Update All Pricing Across Software</span>
@@ -630,7 +630,7 @@ export const FounderPersonaModal: React.FC<FounderPersonaModalProps> = ({
               {/* Step 3: The 3-Minute Demo */}
               <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 font-mono uppercase">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 font-mono uppercase">
                     Step 3: The 3-Minute Laptop Demo &amp; Closing Offer
                   </span>
                   <span className="text-[10px] text-slate-500 font-mono">Duration: 3 Minutes</span>
@@ -640,7 +640,7 @@ export const FounderPersonaModal: React.FC<FounderPersonaModalProps> = ({
                   <div><strong>2. Click 'Owner Report':</strong> <em>"This gives you one clean page showing exactly how many loads were delayed by Material Shortage vs Transport."</em></div>
                   <div><strong>3. Show the SLA Certificate:</strong> <em>"Whenever a customer issues a penalty debit note, you print this stamped certificate and reject their deduction."</em></div>
                 </div>
-                <div className="p-3 bg-slate-900 rounded-lg border-l-4 border-emerald-500 text-emerald-200 font-medium text-xs leading-relaxed mt-2">
+                <div className="p-3 bg-slate-900 rounded-lg border-l-4 border-amber-500 text-amber-200 font-medium text-xs leading-relaxed mt-2">
                   "Sir, you don't have to change your Tally or SAP. Let us run this at your gate for 5 days at zero cost. If it catches even one unjustified penalty deduction, you continue for ₹{proPrice.toLocaleString('en-IN')}/month. If not, you pay nothing. Shall we start from Monday morning?"
                 </div>
               </div>
@@ -747,7 +747,7 @@ export const FounderPersonaModal: React.FC<FounderPersonaModalProps> = ({
 
                 <div className="grid grid-cols-2 gap-2 text-[10px] pt-2 border-t border-slate-800 text-slate-300">
                   <div className="flex items-center gap-1.5">
-                    <Phone className="w-3 h-3 text-emerald-400" />
+                    <Phone className="w-3 h-3 text-amber-400" />
                     <span>{founderPhone}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
@@ -773,7 +773,7 @@ export const FounderPersonaModal: React.FC<FounderPersonaModalProps> = ({
             <span>•</span>
             <span className="text-amber-400 font-bold">Pro ₹{proPrice.toLocaleString('en-IN')}/mo</span>
             <span>•</span>
-            <span className="text-emerald-400 font-bold">Enterprise ₹{enterprisePrice.toLocaleString('en-IN')}/mo</span>
+            <span className="text-amber-400 font-bold">Enterprise ₹{enterprisePrice.toLocaleString('en-IN')}/mo</span>
           </div>
 
           <div className="flex items-center gap-2">

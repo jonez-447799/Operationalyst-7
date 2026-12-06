@@ -247,7 +247,7 @@ export const TripsSheetView: React.FC<TripsSheetViewProps> = ({
                   <tr 
                     key={trip.id}
                     className={`hover:bg-slate-50/80 transition-colors ${
-                      isRowBenchmark ? 'bg-emerald-50/20' : isSplit ? 'bg-slate-50/40 text-slate-500' : ''
+                      isRowBenchmark ? 'bg-amber-50/20' : isSplit ? 'bg-slate-50/40 text-slate-500' : ''
                     }`}
                   >
                     {/* Index */}
@@ -274,7 +274,7 @@ export const TripsSheetView: React.FC<TripsSheetViewProps> = ({
                     <td className="py-2 px-3 font-semibold text-slate-800 whitespace-nowrap">
                       {trip.transporter}
                       {trip.transporter === 'Murugan' && (
-                        <span className="ml-1.5 text-[10px] text-emerald-700 font-normal">(Cheap day)</span>
+                        <span className="ml-1.5 text-[10px] text-amber-700 font-normal">(Cheap day)</span>
                       )}
                     </td>
 
@@ -376,7 +376,7 @@ export const TripsSheetView: React.FC<TripsSheetViewProps> = ({
                       ) : trip.rateLeak > 0 ? (
                         <span className="font-bold text-amber-800">₹{trip.rateLeak.toLocaleString()}</span>
                       ) : (
-                        <span className="text-emerald-700 font-semibold">₹0 (Best)</span>
+                        <span className="text-amber-700 font-semibold">₹0 (Best)</span>
                       )}
                     </td>
 
@@ -394,7 +394,7 @@ export const TripsSheetView: React.FC<TripsSheetViewProps> = ({
                       {trip.totalLeak > 0 ? (
                         <span className="text-slate-900">₹{trip.totalLeak.toLocaleString()}</span>
                       ) : (
-                        <span className="text-emerald-700">₹0</span>
+                        <span className="text-amber-700">₹0</span>
                       )}
                     </td>
 
@@ -404,7 +404,7 @@ export const TripsSheetView: React.FC<TripsSheetViewProps> = ({
                         <div className="flex items-center justify-center gap-1">
                           <button
                             onClick={() => saveEdit(trip)}
-                            className="p-1 text-emerald-700 hover:bg-emerald-50 rounded"
+                            className="p-1 text-amber-700 hover:bg-amber-50 rounded"
                             title="Save changes"
                           >
                             <Check className="w-3.5 h-3.5" />

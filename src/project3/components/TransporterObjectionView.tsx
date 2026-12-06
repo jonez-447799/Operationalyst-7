@@ -135,12 +135,12 @@ export const TransporterObjectionView: React.FC<TransporterObjectionViewProps> =
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Benchmark Trip */}
-                <div className="border-2 border-emerald-300 bg-emerald-50/50 rounded-xl p-4 space-y-3">
+                <div className="border-2 border-amber-300 bg-amber-50/50 rounded-xl p-4 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-mono font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">
                       BENCHMARK TRIP
                     </span>
-                    <span className="text-[11px] font-mono text-emerald-900">{tripA?.id || 'TRIP-01'}</span>
+                    <span className="text-[11px] font-mono text-amber-900">{tripA?.id || 'TRIP-01'}</span>
                   </div>
 
                   <div>
@@ -148,7 +148,7 @@ export const TransporterObjectionView: React.FC<TransporterObjectionViewProps> =
                     <p className="text-[11px] text-slate-600 font-mono">{tripA?.date} · {tripA?.lane}</p>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-emerald-200/60 font-mono">
+                  <div className="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-amber-200/60 font-mono">
                     <div>
                       <span className="text-[10px] text-slate-500 block">Weight</span>
                       <strong className="text-slate-900">{tripA?.weightKg} kg</strong>
@@ -159,7 +159,7 @@ export const TransporterObjectionView: React.FC<TransporterObjectionViewProps> =
                     </div>
                     <div>
                       <span className="text-[10px] text-slate-500 block">Rate / Tonne</span>
-                      <strong className="text-emerald-700 font-bold">{formatINR(Math.round(tripA?.ratePerTonne || 1484))}/t</strong>
+                      <strong className="text-amber-700 font-bold">{formatINR(Math.round(tripA?.ratePerTonne || 1484))}/t</strong>
                     </div>
                     <div>
                       <span className="text-[10px] text-slate-500 block">Empty Return</span>
@@ -247,15 +247,15 @@ export const TransporterObjectionView: React.FC<TransporterObjectionViewProps> =
               </h4>
               <ul className="space-y-2 text-slate-600 text-xs">
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <span><strong>Do not bring up market rates:</strong> Only show the owner’s own bills from Murugan. Siva cannot argue with a rate already achieved in the plant.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <span><strong>Offer guaranteed volume:</strong> Tell Siva he keeps 25% of the factory loads if he matches Murugan's ₹1,484/t benchmark.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <span><strong>Separate detention strictly:</strong> Pay ₹200/hr for verifiable gate notebook waiting, but never allow it to inflate the freight rate.</span>
                 </li>
               </ul>

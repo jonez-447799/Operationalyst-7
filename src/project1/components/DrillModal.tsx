@@ -106,7 +106,7 @@ export const DrillModal: React.FC<DrillModalProps> = ({
           </div>
 
           <div className="mt-3 flex items-center justify-between pt-2 border-t border-neutral-200 dark:border-neutral-700/60 text-xs">
-            <span>Status: <strong className={ssFlange?.status === 'Dead' ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}>{ssFlange?.status}</strong></span>
+            <span>Status: <strong className={ssFlange?.status === 'Dead' ? 'text-rose-600 dark:text-rose-400' : 'text-amber-600 dark:text-amber-400'}>{ssFlange?.status}</strong></span>
             <span>Total Dead Cash on Books: <strong className="font-mono text-rose-600 dark:text-rose-400 font-bold">{formatCurrency(summary.deadCash, currency)}</strong></span>
           </div>
         </div>
@@ -116,12 +116,12 @@ export const DrillModal: React.FC<DrillModalProps> = ({
           {/* Step 1 */}
           <div className={`p-3.5 rounded-lg border transition-all ${
             isSepActive
-              ? 'border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/20'
+              ? 'border-amber-500 bg-amber-50/50 dark:bg-amber-950/20'
               : 'border-neutral-200 dark:border-neutral-800'
           }`}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-emerald-600 text-white text-xs font-mono font-bold flex items-center justify-center">
+                <span className="w-5 h-5 rounded-full bg-amber-600 text-white text-xs font-mono font-bold flex items-center justify-center">
                   1
                 </span>
                 <span className="text-xs font-bold text-neutral-900 dark:text-neutral-100">
@@ -132,7 +132,7 @@ export const DrillModal: React.FC<DrillModalProps> = ({
                 onClick={handleSep}
                 className={`px-3 py-1 text-xs font-semibold rounded transition-colors ${
                   isSepActive
-                    ? 'bg-emerald-600 text-white'
+                    ? 'bg-amber-600 text-white'
                     : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-200'
                 }`}
               >

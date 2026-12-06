@@ -410,19 +410,33 @@ export function validateUploadFileSafety(
 }
 
 /**
+ * OP-13: Recursively strips leading OWASP CSV/Excel formula triggers
+ * (=, +, -, @, \t, \r, |) and leading whitespace/control characters.
+ */
+export function stripOwaspFormulaPrefixes(val: unknown): string {
+  if (val === null || val === undefined) return '';
+  let current = String(val);
+  const triggerRegex = /^[\s\u0000-\u001F]*[=+\-@\t\r|]+/;
+  while (triggerRegex.test(current)) {
+    current = current.replace(triggerRegex, '');
+  }
+  return current.trim();
+}
+
+/**
  * Neutralizes spreadsheet formula injection in user-controlled strings when exporting to CSV or XLSX.
- * Any string beginning with =, +, -, or @ (or leading whitespace/control characters followed by them)
- * is prefixed with a single quote (') so Excel/Sheets treats it as literal text.
+ * Any string beginning with =, +, -, @, \t, \r, or | (or leading whitespace/control characters followed by them)
+ * is prefixed with a single quote (') and any post-newline formula triggers are neutralized so Excel/Sheets treats it as literal text.
  */
 export function sanitizeSpreadsheetCell<T>(val: T): T {
   if (typeof val !== 'string') return val;
   if (val.length === 0) return val;
 
-  // Check if string starts with optional whitespace/tab/newline followed by =, +, -, or @
-  if (/^[\s\t\r\n]*[=+\-@]/.test(val)) {
-    return `'${val}` as unknown as T;
+  let sanitized = val.replace(/([\r\n]+)([\s\t]*[=+\-@\t\r|])/g, "$1'$2");
+  if (/^[\s\u0000-\u001F]*[=+\-@\t\r|]/.test(sanitized)) {
+    sanitized = `'${sanitized}`;
   }
-  return val;
+  return sanitized as unknown as T;
 }
 
 /**

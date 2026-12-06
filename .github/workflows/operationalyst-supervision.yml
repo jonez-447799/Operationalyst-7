@@ -19,31 +19,47 @@ jobs:
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
 
-      - name: Install Dependencies
-        run: npm ci || npm install
+      - name: Install Node Dependencies
+        run: npm ci
 
-      - name: TypeScript & Lint Checks
-        run: npm run lint || true
+      - name: TypeScript Strict Check
+        run: npm run lint
 
       - name: Build Application
         run: npm run build
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python Deterministic Engine Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest polars pydantic hypothesis openpyxl
+
+      - name: Run 250-Ledger Hypothesis & Pytest Suite
+        run: PYTHONPATH=. pytest -v tests/
+
+      - name: Run Node Domain & Firestore Rules Tests
+        run: npx tsx --test firestore.rules.test.ts src/tests/domain_logic.test.ts
 
       - name: Run Supervision Invariant Gate
         run: node scripts/supervision-gate.mjs
 
       - name: AI Executive Supervision Scorecard
-        if: always()
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        if: success()
         run: |
           echo "## Operationalyst AI Executive Supervision Scorecard" >> $GITHUB_STEP_SUMMARY
-          echo "- **Math Precision**: 100% Invariants Verified (6-Stage Equations)" >> $GITHUB_STEP_SUMMARY
-          echo "- **5-Column Schema**: Validated (Part_ID, Part_Description, Closing_Stock, Average_Price, Total_Value)" >> $GITHUB_STEP_SUMMARY
-          echo "- **Secret Audit**: Clean (Zero Leak Signatures)" >> $GITHUB_STEP_SUMMARY
+          echo "- **Math Precision**: Python Decimal(38,6) + 250-Ledger Hypothesis Suite Verified" >> $GITHUB_STEP_SUMMARY
+          echo "- **Statutory Workbook**: 8-Tab Schedule (01_Exec_Health..08_Audit_Trail) + G1-G8 Gates" >> $GITHUB_STEP_SUMMARY
+          echo "- **Data Separation & Palette**: Verified (No QA leak in src/, Zero bright green)" >> $GITHUB_STEP_SUMMARY
+          echo "- **Security Audit**: OP-11 / OP-13 / OP-14 Gates Passed" >> $GITHUB_STEP_SUMMARY

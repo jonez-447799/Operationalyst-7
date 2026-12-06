@@ -88,7 +88,7 @@ export const GateTabletView: React.FC<GateTabletViewProps> = ({
       <div className="industrial-glass border border-white/10 rounded-2xl p-5 shadow-xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-xl bg-slate-900 border border-white/10 flex items-center justify-center text-emerald-400 shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-slate-900 border border-white/10 flex items-center justify-center text-amber-400 shrink-0">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
@@ -120,7 +120,7 @@ export const GateTabletView: React.FC<GateTabletViewProps> = ({
         {/* Live Security Guard Guidance */}
         <div className="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2 font-mono">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400" />
+            <span className="w-2 h-2 rounded-full bg-amber-400" />
             <span>Gate Clock Synchronized: {new Date().toLocaleTimeString()}</span>
           </div>
           <div className="text-slate-400 text-[11px]">
@@ -130,8 +130,8 @@ export const GateTabletView: React.FC<GateTabletViewProps> = ({
       </div>
 
       {successToast && (
-        <div className="p-3.5 bg-emerald-500/15 border border-emerald-500/30 rounded-xl text-xs font-mono font-bold text-emerald-300 flex items-center gap-2 animate-in fade-in slide-in-from-top-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+        <div className="p-3.5 bg-amber-500/15 border border-amber-500/30 rounded-xl text-xs font-mono font-bold text-amber-300 flex items-center gap-2 animate-in fade-in slide-in-from-top-2">
+          <CheckCircle2 className="w-4 h-4 text-amber-400" />
           <span>{successToast}</span>
         </div>
       )}
@@ -164,8 +164,8 @@ export const GateTabletView: React.FC<GateTabletViewProps> = ({
             onClick={() => setActiveFilter('cleared')}
             className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition cursor-pointer ${
               activeFilter === 'cleared'
-                ? 'bg-emerald-950/40 text-emerald-300 border border-emerald-500/30 font-semibold'
-                : 'text-slate-400 hover:text-emerald-400'
+                ? 'bg-amber-950/40 text-amber-300 border border-amber-500/30 font-semibold'
+                : 'text-slate-400 hover:text-amber-400'
             }`}
           >
             Stamped Departures ({calculatedRows.filter(r => r.actualOut).length})
@@ -183,7 +183,7 @@ export const GateTabletView: React.FC<GateTabletViewProps> = ({
               className={`industrial-card rounded-xl p-4 sm:p-5 transition shadow-lg ${
                 isStamped
                   ? row.otif
-                    ? 'border-emerald-500/30'
+                    ? 'border-amber-500/30'
                     : 'border-rose-500/30'
                   : 'border-white/10 hover:border-white/20'
               }`}
@@ -193,7 +193,7 @@ export const GateTabletView: React.FC<GateTabletViewProps> = ({
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-bold font-mono text-white tracking-wider px-2.5 py-1 bg-slate-950 rounded-lg border border-slate-800 flex items-center gap-1.5">
-                      <Truck className="w-4 h-4 text-emerald-400" />
+                      <Truck className="w-4 h-4 text-amber-400" />
                       {row.vehicle || 'Vehicle Unassigned'}
                     </span>
                     <span className="text-xs font-semibold text-slate-200 font-mono">
@@ -206,7 +206,7 @@ export const GateTabletView: React.FC<GateTabletViewProps> = ({
 
                   <div className="text-xs text-slate-300 flex flex-wrap items-center gap-x-4 gap-y-1">
                     <span>Part: <strong className="text-white">{row.part}</strong></span>
-                    <span>Quantity: <strong className="text-emerald-400 font-mono">{row.shippedQty}</strong> of {row.orderedQty} pcs</span>
+                    <span>Quantity: <strong className="text-amber-400 font-mono">{row.shippedQty}</strong> of {row.orderedQty} pcs</span>
                     <span className="font-mono text-slate-400">Promised: <strong className="text-slate-200">{row.promisedDate.replace('T', ' ')}</strong></span>
                   </div>
                 </div>
@@ -227,7 +227,7 @@ export const GateTabletView: React.FC<GateTabletViewProps> = ({
                   <div className="flex items-center gap-1.5">
                     <button
                       onClick={() => handleStampDepartureNow(row, 'on_time')}
-                      className="px-3 py-2 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-mono font-semibold text-xs rounded-lg shadow-sm transition flex items-center gap-1.5 cursor-pointer"
+                      className="px-3 py-2 bg-amber-600 hover:bg-amber-500 active:scale-95 text-white font-mono font-semibold text-xs rounded-lg shadow-sm transition flex items-center gap-1.5 cursor-pointer"
                       title="Stamp vehicle gate pass on-time (-15m before promised slot)"
                     >
                       <Clock className="w-3.5 h-3.5" />
@@ -244,7 +244,7 @@ export const GateTabletView: React.FC<GateTabletViewProps> = ({
 
                   <div className="flex items-center">
                     {row.otif ? (
-                      <span className="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-emerald-950/40 text-emerald-300 border border-emerald-500/40">
+                      <span className="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-amber-950/40 text-amber-300 border border-amber-500/40">
                         PASS (OTIF)
                       </span>
                     ) : isStamped ? (

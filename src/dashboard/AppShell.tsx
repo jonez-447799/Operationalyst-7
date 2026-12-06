@@ -178,7 +178,14 @@ export const AppShell: React.FC<AppShellProps> = ({
   // Fetch active plant workspace from server on mount & plant change
   useEffect(() => {
     let cancelled = false;
-    fetch(`/api/plant-workspaces/${activePlant.id}`)
+    const authHeaders: Record<string, string> = {};
+    if (typeof window !== 'undefined') {
+      const ak = window.sessionStorage.getItem('operationalyst_founder_admin_key_v1');
+      const pt = window.sessionStorage.getItem('operationalyst_plant_token_v1');
+      if (ak) authHeaders['x-admin-key'] = ak;
+      if (pt) authHeaders['x-plant-token'] = pt;
+    }
+    fetch(`/api/plant-workspaces/${activePlant.id}`, { headers: authHeaders })
       .then((res) => (res.ok ? res.json() : null))
       .then((payload) => {
         if (cancelled || !payload?.ok || !payload.workspace) return;
@@ -221,8 +228,16 @@ export const AppShell: React.FC<AppShellProps> = ({
     const timeoutId = setTimeout(() => controller.abort(), 1500);
 
     try {
+      const authHeaders: Record<string, string> = {};
+      if (typeof window !== 'undefined') {
+        const ak = window.sessionStorage.getItem('operationalyst_founder_admin_key_v1');
+        const pt = window.sessionStorage.getItem('operationalyst_plant_token_v1');
+        if (ak) authHeaders['x-admin-key'] = ak;
+        if (pt) authHeaders['x-plant-token'] = pt;
+      }
       const res = await fetch(`/api/plant-workspaces/${activePlant.id}/reset`, {
         method: 'POST',
+        headers: authHeaders,
         signal: controller.signal,
       });
       if (res.ok) {
@@ -466,7 +481,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition cursor-pointer"
               title="Open Orientation Guide"
             >
-              <HelpCircle className="w-4 h-4 shrink-0 text-emerald-400" />
+              <HelpCircle className="w-4 h-4 shrink-0 text-amber-400" />
               {!sidebarCollapsed && <span>Help &amp; Orientation</span>}
             </button>
 
@@ -481,7 +496,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 </button>
                 <button
                   onClick={onOpenFactoryAudit}
-                  className="flex-1 px-2.5 py-1.5 rounded bg-slate-950 hover:bg-slate-800 border border-slate-800 text-emerald-300 hover:text-white text-[11px] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer"
+                  className="flex-1 px-2.5 py-1.5 rounded bg-slate-950 hover:bg-slate-800 border border-slate-800 text-amber-300 hover:text-white text-[11px] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer"
                 >
                   <Sparkles className="w-3 h-3" />
                   <span>Audit Page</span>
@@ -540,9 +555,9 @@ export const AppShell: React.FC<AppShellProps> = ({
                       <>
                         <span
                           data-testid="server-workspace-sync-badge"
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 font-mono text-[10px]"
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/70 border border-amber-500/40 text-amber-300 font-mono text-[10px]"
                         >
-                          <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                          <CheckCircle2 className="w-3 h-3 text-amber-400" />
                           <span>Workspace Baseline · {activePlant.name}</span>
                         </span>
                         <button
@@ -684,7 +699,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   </button>
                   <button
                     onClick={onOpenFactoryAudit}
-                    className="px-3 py-1.5 rounded bg-slate-950 text-emerald-300 border border-slate-800"
+                    className="px-3 py-1.5 rounded bg-slate-950 text-amber-300 border border-slate-800"
                   >
                     Factory Audit Page
                   </button>

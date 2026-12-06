@@ -411,11 +411,11 @@ export const ProfitProtectionEngineV2: React.FC<ProfitProtectionEngineV2Props> =
             </div>
           </div>
 
-          <div className="bg-slate-950 border border-emerald-500/30 rounded-xl p-4">
-            <div className="text-[10px] font-mono uppercase text-emerald-300 font-bold">
+          <div className="bg-slate-950 border border-amber-500/30 rounded-xl p-4">
+            <div className="text-[10px] font-mono uppercase text-amber-300 font-bold">
               Automated Finance Recovery Tracker
             </div>
-            <div className="text-xl font-black font-mono text-emerald-400 mt-1">
+            <div className="text-xl font-black font-mono text-amber-400 mt-1">
               {formatINR(v2Metrics.recoveredRupees)} Recovered
             </div>
             <div className="text-[11px] text-amber-300 mt-1 font-mono">
@@ -457,7 +457,7 @@ export const ProfitProtectionEngineV2: React.FC<ProfitProtectionEngineV2Props> =
                       {dup.trip.transporter} · {dup.trip.lane} ({dup.trip.weightKg} kg on {dup.trip.date})
                     </div>
                     <div className="text-[11px] text-slate-400">{dup.reason}</div>
-                    <div className="text-[10px] font-mono text-emerald-400">
+                    <div className="text-[10px] font-mono text-amber-400">
                       ✓ Pre-Payment Alert: Hold payment &amp; verify signed POD original
                     </div>
                   </div>
@@ -519,7 +519,7 @@ export const ProfitProtectionEngineV2: React.FC<ProfitProtectionEngineV2Props> =
                                   ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
                                   : s.riskScore >= 55
                                   ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                                  : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                                  : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
                               }`}
                             >
                               {s.riskScore}/100
@@ -564,7 +564,7 @@ export const ProfitProtectionEngineV2: React.FC<ProfitProtectionEngineV2Props> =
                     type="number"
                     value={calcGrossMarginPct}
                     onChange={(e) => setCalcGrossMarginPct(Math.max(1, Number(e.target.value)))}
-                    className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-emerald-300 font-bold"
+                    className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-amber-300 font-bold"
                   />
                 </div>
                 <div>
@@ -584,7 +584,7 @@ export const ProfitProtectionEngineV2: React.FC<ProfitProtectionEngineV2Props> =
                   </div>
                   <div
                     className={`text-lg font-black ${
-                      calcRealNetProfit <= 3000 ? 'text-rose-400' : 'text-emerald-400'
+                      calcRealNetProfit <= 3000 ? 'text-rose-400' : 'text-amber-400'
                     }`}
                   >
                     Real Profit: {formatINR(calcRealNetProfit)}
@@ -626,7 +626,7 @@ export const ProfitProtectionEngineV2: React.FC<ProfitProtectionEngineV2Props> =
                       </div>
                       <div
                         className={`text-base font-black font-mono mt-0.5 ${
-                          c.freightPct >= 12 ? 'text-rose-400' : 'text-emerald-400'
+                          c.freightPct >= 12 ? 'text-rose-400' : 'text-amber-400'
                         }`}
                       >
                         {c.freightPct}% Freight
@@ -676,7 +676,7 @@ export const ProfitProtectionEngineV2: React.FC<ProfitProtectionEngineV2Props> =
                           <td className="py-2 px-2.5 text-right font-bold">
                             <span
                               className={
-                                s.realNetProfit <= 1500 ? 'text-rose-400' : 'text-emerald-400'
+                                s.realNetProfit <= 1500 ? 'text-rose-400' : 'text-amber-400'
                               }
                             >
                               {formatINR(s.realNetProfit)}
@@ -765,7 +765,7 @@ export const ProfitProtectionEngineV2: React.FC<ProfitProtectionEngineV2Props> =
                           <span
                             className={`px-2 py-0.5 rounded text-[11px] font-black ${
                               c.compositeScore >= 85
-                                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
                                 : c.compositeScore >= 70
                                 ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
                                 : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
@@ -842,7 +842,7 @@ export const ProfitProtectionEngineV2: React.FC<ProfitProtectionEngineV2Props> =
                   Flags <strong>&ldquo;Invoice At Risk — Manager Approval Required&rdquo;</strong> BEFORE payment leaves the bank, and tracks Debit-Note Recovery status for Finance.
                 </span>
               </div>
-              <span className="font-mono font-bold text-emerald-400 shrink-0">
+              <span className="font-mono font-bold text-amber-400 shrink-0">
                 Recovered: {formatINR(v2Metrics.recoveredRupees)} | Pending:{' '}
                 {formatINR(v2Metrics.pendingRecoveryRupees)}
               </span>
@@ -907,7 +907,7 @@ export const ProfitProtectionEngineV2: React.FC<ProfitProtectionEngineV2Props> =
                             }
                             className={`px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer transition ${
                               isRecovered
-                                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
                                 : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
                             }`}
                           >

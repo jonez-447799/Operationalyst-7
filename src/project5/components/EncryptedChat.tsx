@@ -83,7 +83,7 @@ export const EncryptedChat: React.FC<EncryptedChatProps> = ({
         isDarkMode ? 'bg-neutral-900 border-neutral-800' : 'bg-white border-neutral-200'
       }`}>
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-500">
+          <div className="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-500">
             <Lock className="w-5 h-5" />
           </div>
           <div>
@@ -91,7 +91,7 @@ export const EncryptedChat: React.FC<EncryptedChatProps> = ({
               <h2 className="text-sm sm:text-base font-bold tracking-tight">
                 Discrepancy Resolution Dispatch Channel
               </h2>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30 flex items-center gap-1">
                 <ShieldCheck className="w-3 h-3" />
                 <span>AES-256-GCM E2EE</span>
               </span>
@@ -134,7 +134,7 @@ export const EncryptedChat: React.FC<EncryptedChatProps> = ({
                 <div className="font-semibold text-xs text-neutral-200">{ch.name}</div>
                 <div className="text-[11px] text-neutral-500">{ch.role}</div>
               </div>
-              <div className="flex items-center gap-1 text-[10px] font-mono text-emerald-400">
+              <div className="flex items-center gap-1 text-[10px] font-mono text-amber-400">
                 <Lock className="w-3 h-3" />
                 <span>Secured</span>
               </div>
@@ -171,7 +171,7 @@ export const EncryptedChat: React.FC<EncryptedChatProps> = ({
             isDarkMode ? 'bg-neutral-950 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
           }`}>
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <span className="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
               <span className="font-bold text-neutral-200">
                 {channels.find(c => c.id === activeChannel)?.name}
               </span>
@@ -202,7 +202,7 @@ export const EncryptedChat: React.FC<EncryptedChatProps> = ({
                   <p>{m.content}</p>
                 </div>
                 <div className="flex items-center gap-1 text-[10px] text-neutral-500 mt-0.5 font-mono">
-                  <CheckCheck className="w-3 h-3 text-emerald-400" />
+                  <CheckCheck className="w-3 h-3 text-amber-400" />
                   <span>Encrypted End-to-End</span>
                 </div>
               </div>

@@ -194,7 +194,7 @@ export const DatabaseManagerModal: React.FC<DatabaseManagerModalProps> = ({
                 <span>Local demonstration export</span>
               </button>
               <label className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5">
-                <Upload className="w-3.5 h-3.5 text-emerald-400" />
+                <Upload className="w-3.5 h-3.5 text-amber-400" />
                 <span>Restore Vault</span>
                 <input
                   type="file"
@@ -336,7 +336,7 @@ export const DatabaseManagerModal: React.FC<DatabaseManagerModalProps> = ({
                         {ws.name}
                       </span>
                       {isActive && (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
                           Active Now
                         </span>
                       )}
@@ -364,7 +364,7 @@ export const DatabaseManagerModal: React.FC<DatabaseManagerModalProps> = ({
                         <ChevronRight className="w-3.5 h-3.5" />
                       </button>
                     ) : (
-                      <div className="px-3 py-1 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+                      <div className="px-3 py-1 bg-amber-500/10 border border-amber-500/30 text-amber-400 rounded-lg text-xs font-semibold flex items-center gap-1.5">
                         <Check className="w-3.5 h-3.5" />
                         <span>Loaded in View</span>
                       </div>

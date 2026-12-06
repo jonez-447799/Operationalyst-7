@@ -92,7 +92,7 @@ export const ActionBoard: React.FC<ActionBoardProps> = ({
                       className="w-10 h-10 rounded-lg object-cover bg-slate-950 border border-slate-700 shrink-0 shadow-sm"
                     />
                     <div>
-                      <span className="text-xs font-mono text-emerald-400 font-semibold cursor-pointer hover:underline"
+                      <span className="text-xs font-mono text-amber-400 font-semibold cursor-pointer hover:underline"
                         onClick={() => onSelectSKU && onSelectSKU(item.code)}>
                         {item.code}
                       </span>
@@ -130,7 +130,7 @@ export const ActionBoard: React.FC<ActionBoardProps> = ({
                   <span
                     className={`px-2 py-0.5 rounded font-medium border ${
                       isFast
-                        ? 'bg-emerald-950 text-emerald-300 border-emerald-800/70'
+                        ? 'bg-amber-950 text-amber-300 border-amber-800/70'
                         : 'bg-slate-800 text-slate-400 border-slate-700'
                     }`}
                   >
@@ -162,7 +162,7 @@ export const ActionBoard: React.FC<ActionBoardProps> = ({
                         `Moved remaining ${item.physicalQty} units from ${item.spot} to Counter`
                       );
                     }}
-                    className="flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded bg-emerald-700 hover:bg-emerald-600 text-white transition-colors"
+                    className="flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded bg-amber-700 hover:bg-amber-600 text-white transition-colors"
                   >
                     <MoveRight className="w-3.5 h-3.5" />
                     <span>Move to Counter</span>
@@ -183,7 +183,7 @@ export const ActionBoard: React.FC<ActionBoardProps> = ({
                     }}
                     className={`flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded border transition-colors ${
                       item.recounted
-                        ? 'bg-emerald-950 text-emerald-300 border-emerald-800'
+                        ? 'bg-amber-950 text-amber-300 border-amber-800'
                         : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-750'
                     }`}
                   >
@@ -252,13 +252,13 @@ export const ActionBoard: React.FC<ActionBoardProps> = ({
                   />
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono text-emerald-400 font-semibold">{item.code}</span>
+                      <span className="text-xs font-mono text-amber-400 font-semibold">{item.code}</span>
                       <span className="text-xs font-bold text-white">{item.part}</span>
                     </div>
                     <div className="text-xs text-slate-400 mt-0.5">
                       Count: {item.physicalQty} pcs • Spot:{' '}
                       <span className="text-amber-300 font-semibold">{item.spot}</span> • Speed:{' '}
-                      <strong className="text-emerald-300">{item.issuesPerMonth} issues/mo</strong>
+                      <strong className="text-amber-300">{item.issuesPerMonth} issues/mo</strong>
                     </div>
                     <div className="text-[11px] text-violet-300/90 mt-1">
                       {item.part === 'Side mirror pair' && 'Moved 9 times this month. Move forward to counter.'}

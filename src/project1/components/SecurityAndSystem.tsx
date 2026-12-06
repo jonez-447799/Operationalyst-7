@@ -70,7 +70,14 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
   const fetchServerGovernanceData = useCallback(async () => {
     setLoadingServerAudit(true);
     try {
-      const res = await fetch('/api/audit-events?limit=100');
+      const headers: Record<string, string> = {};
+      if (typeof window !== 'undefined') {
+        const ak = window.sessionStorage.getItem('operationalyst_founder_admin_key_v1');
+        const pt = window.sessionStorage.getItem('operationalyst_plant_token_v1');
+        if (ak) headers['x-admin-key'] = ak;
+        if (pt) headers['x-plant-token'] = pt;
+      }
+      const res = await fetch('/api/audit-events?limit=100', { headers });
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data.events)) {
@@ -159,8 +166,8 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
         </div>
 
         <div className="flex items-center gap-2 text-xs font-mono">
-          <span className="px-2.5 py-1 rounded bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 flex items-center gap-1.5 font-bold">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+          <span className="px-2.5 py-1 rounded bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 flex items-center gap-1.5 font-bold">
+            <span className="w-2 h-2 rounded-full bg-amber-500" />
             <span>SERVER GOVERNANCE SYNCED</span>
           </span>
         </div>
@@ -184,7 +191,7 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
         </div>
         <div className="p-4 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm">
           <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-500">Active Plant Sync Status</div>
-          <div className="mt-1 text-sm font-mono font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+          <div className="mt-1 text-sm font-mono font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
             <Server className="w-4 h-4" />
             <span>{serverCounters.activePlantSyncStatus}</span>
           </div>
@@ -328,7 +335,7 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
                 <div className="p-2.5 rounded bg-neutral-50 dark:bg-neutral-800/40 flex items-center justify-between">
                   <span>Edit Stock Items</span>
                   {permissions.canEditStock ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    <CheckCircle2 className="w-4 h-4 text-amber-600" />
                   ) : (
                     <span className="text-neutral-400 font-mono text-[10px]">Hidden in UI</span>
                   )}
@@ -337,7 +344,7 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
                 <div className="p-2.5 rounded bg-neutral-50 dark:bg-neutral-800/40 flex items-center justify-between">
                   <span>Modify Cutoff Rules</span>
                   {permissions.canEditRules ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    <CheckCircle2 className="w-4 h-4 text-amber-600" />
                   ) : (
                     <span className="text-neutral-400 font-mono text-[10px]">Hidden in UI</span>
                   )}
@@ -346,7 +353,7 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
                 <div className="p-2.5 rounded bg-neutral-50 dark:bg-neutral-800/40 flex items-center justify-between">
                   <span>Import Tally Files</span>
                   {permissions.canImportTally ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    <CheckCircle2 className="w-4 h-4 text-amber-600" />
                   ) : (
                     <span className="text-neutral-400 font-mono text-[10px]">Hidden in UI</span>
                   )}
@@ -355,7 +362,7 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
                 <div className="p-2.5 rounded bg-neutral-50 dark:bg-neutral-800/40 flex items-center justify-between">
                   <span>Export Financial Reports</span>
                   {permissions.canExportReports ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    <CheckCircle2 className="w-4 h-4 text-amber-600" />
                   ) : (
                     <span className="text-neutral-400 font-mono text-[10px]">Hidden in UI</span>
                   )}
@@ -374,7 +381,7 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-neutral-100 dark:border-neutral-800">
               <div>
                 <h2 className="text-sm font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
-                  <Server className="w-4 h-4 text-emerald-500" />
+                  <Server className="w-4 h-4 text-amber-500" />
                   <span>Live Server-Persisted Governance Audit Trail (/api/audit-events)</span>
                 </h2>
                 <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
@@ -436,7 +443,7 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
                             {ev.category}
                           </span>
                         </td>
-                        <td className="py-2.5 px-3 uppercase text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">
+                        <td className="py-2.5 px-3 uppercase text-[11px] text-amber-600 dark:text-amber-400 font-bold">
                           {ev.plantId}
                         </td>
                         <td className="py-2.5 px-3 font-sans text-neutral-700 dark:text-neutral-300">
@@ -641,13 +648,13 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
                   onClick={() => handleCopy('{"as_of_date":"2026-10-01","stock_on_books_inr":645650,"dead_cash_inr":223110}', 'ep1')}
                   className="hover:text-white flex items-center gap-1 text-[11px]"
                 >
-                  {copiedEndpoint === 'ep1' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                  {copiedEndpoint === 'ep1' ? <Check className="w-3 h-3 text-amber-400" /> : <Copy className="w-3 h-3" />}
                   <span>Copy Sample JSON</span>
                 </button>
               </div>
               <div className="mt-2 text-neutral-400 text-[11px]">
                 Sample Output Structure:
-                <pre className="mt-1 text-emerald-300">
+                <pre className="mt-1 text-amber-300">
 {`{
   "as_of_date": "2026-10-01",
   "stock_on_books_inr": 645650,
@@ -729,7 +736,7 @@ export const SecurityAndSystem: React.FC<SecurityAndSystemProps> = ({
                   <span className="font-semibold text-neutral-900 dark:text-neutral-100">
                     4. Domain Calculation Engines (P1–P4)
                   </span>
-                  <span className="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400">DETERMINISTIC</span>
+                  <span className="text-[10px] font-mono font-bold text-amber-600 dark:text-amber-400">DETERMINISTIC</span>
                 </div>
                 <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                   Inventory ageing, ABC Pareto classification, dual-gate OTIF, freight variance, and warehouse reconciliation execute deterministically in-browser.

@@ -199,7 +199,7 @@ function buildAlertTitleAndSummary(
     } to Receiver UPI ${upiId}). Open ${actionUrl} to verify bank credit and unlock in 1 click.`;
     const htmlBody = `
       <div style="font-family: monospace, sans-serif; background: #0f172a; color: #f8fafc; padding: 20px; border-radius: 12px;">
-        <h2 style="color: #34d399; margin-top: 0;">${title}</h2>
+        <h2 style="color: #fbbf24; margin-top: 0;">${title}</h2>
         <p>${summary}</p>
         <ul style="line-height: 1.7;">
           <li><strong>Company:</strong> ${event.companyName} (${event.plantLocation || 'India'})</li>
@@ -209,7 +209,7 @@ function buildAlertTitleAndSummary(
           <li><strong>Tier &amp; Amount:</strong> ${amountFormatted} (${event.tier || 'TIER2_FULL_AUDIT'})</li>
           <li><strong>Receiver UPI ID:</strong> ${upiId}</li>
           <li><strong>Client Contact:</strong> ${event.contactEmailOrPhone || event.workEmail || 'Not provided'}</li>
-          <li><strong>1-Click Unlock Link:</strong> <a href="${actionUrl}" style="color: #34d399;">${actionUrl}</a></li>
+          <li><strong>1-Click Unlock Link:</strong> <a href="${actionUrl}" style="color: #fbbf24;">${actionUrl}</a></li>
         </ul>
       </div>
     `;

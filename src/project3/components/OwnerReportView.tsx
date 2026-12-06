@@ -206,10 +206,10 @@ export const OwnerReportView: React.FC<OwnerReportViewProps> = ({
             )}
             <button
               onClick={onNavigateToIngestion}
-              className="px-3.5 py-1.5 text-xs font-semibold text-emerald-950 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded-lg transition-colors flex items-center gap-1.5"
+              className="px-3.5 py-1.5 text-xs font-semibold text-amber-950 bg-amber-50 hover:bg-amber-100 border border-amber-300 rounded-lg transition-colors flex items-center gap-1.5"
             >
               <span>Gate & LR Ingest</span>
-              <ArrowRight className="w-3.5 h-3.5 text-emerald-700" />
+              <ArrowRight className="w-3.5 h-3.5 text-amber-700" />
             </button>
           </div>
         </div>
@@ -547,10 +547,10 @@ export const OwnerReportView: React.FC<OwnerReportViewProps> = ({
         </div>
 
         {/* Murugan Card */}
-        <div className="bg-white border-2 border-emerald-200 rounded-xl p-6 relative overflow-hidden">
+        <div className="bg-white border-2 border-amber-200 rounded-xl p-6 relative overflow-hidden">
           <div className="flex items-start justify-between">
             <div>
-              <span className="text-xs font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-semibold">
+              <span className="text-xs font-mono text-amber-700 bg-amber-50 px-2 py-0.5 rounded font-semibold">
                 The Benchmark Carrier
               </span>
               <h2 className="text-xl font-bold text-slate-900 mt-2">Murugan</h2>
@@ -558,7 +558,7 @@ export const OwnerReportView: React.FC<OwnerReportViewProps> = ({
             </div>
             <div className="text-right">
               <span className="text-xs text-slate-500 block">Rate Leak</span>
-              <span className="text-xl font-mono font-bold text-emerald-600">
+              <span className="text-xl font-mono font-bold text-amber-600">
                 {muruganSummary ? formatINR(muruganSummary.totalRateLeak) : '₹835'}
               </span>
             </div>
@@ -567,7 +567,7 @@ export const OwnerReportView: React.FC<OwnerReportViewProps> = ({
           <div className="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs">
             <div className="flex justify-between py-1 border-b border-slate-50">
               <span className="text-slate-600">Benchmark Lane Rates</span>
-              <strong className="text-emerald-700 font-semibold">Lowest clean rate on EVERY lane</strong>
+              <strong className="text-amber-700 font-semibold">Lowest clean rate on EVERY lane</strong>
             </div>
             <div className="flex justify-between py-1 border-b border-slate-50">
               <span className="text-slate-600">Gate Detention Incurred</span>
@@ -579,13 +579,13 @@ export const OwnerReportView: React.FC<OwnerReportViewProps> = ({
             </div>
           </div>
 
-          <p className="text-xs text-slate-600 bg-emerald-50/70 p-3 rounded-lg mt-4 leading-relaxed">
+          <p className="text-xs text-slate-600 bg-amber-50/70 p-3 rounded-lg mt-4 leading-relaxed">
             <strong>Do not fight him:</strong> Murugan was the cheap day on every single lane. He loads fast, clears gates with 30-minute turnarounds, and provides your factory's baseline.
           </p>
 
           <button
             onClick={() => onNavigateToTrips({ transporter: 'Murugan' })}
-            className="mt-4 w-full flex items-center justify-center gap-1.5 py-2 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors"
+            className="mt-4 w-full flex items-center justify-center gap-1.5 py-2 text-xs font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-lg transition-colors"
           >
             <span>Inspect All 5 Murugan Bills</span>
             <ArrowRight className="w-3.5 h-3.5" />

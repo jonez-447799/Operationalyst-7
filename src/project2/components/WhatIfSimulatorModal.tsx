@@ -88,8 +88,8 @@ export const WhatIfSimulatorModal: React.FC<WhatIfSimulatorModalProps> = ({
 
   // Vendor tier rating status
   const getVendorTier = (score: number) => {
-    if (score >= 90) return { label: 'Green / Preferred Supplier (World Class)', color: 'text-emerald-400', bg: 'bg-emerald-500/20 border-emerald-500/40' };
-    if (score >= 85) return { label: 'Green / OEM SLA Compliant', color: 'text-emerald-300', bg: 'bg-emerald-500/15 border-emerald-500/30' };
+    if (score >= 90) return { label: 'Green / Preferred Supplier (World Class)', color: 'text-amber-400', bg: 'bg-amber-500/20 border-amber-500/40' };
+    if (score >= 85) return { label: 'Green / OEM SLA Compliant', color: 'text-amber-300', bg: 'bg-amber-500/15 border-amber-500/30' };
     if (score >= 70) return { label: 'Amber / Monitored Status (Passing)', color: 'text-amber-400', bg: 'bg-amber-500/20 border-amber-500/40' };
     return { label: 'Red / Critical De-Sourcing Risk', color: 'text-rose-400', bg: 'bg-rose-500/20 border-rose-500/40' };
   };
@@ -141,14 +141,14 @@ export const WhatIfSimulatorModal: React.FC<WhatIfSimulatorModalProps> = ({
             </div>
 
             {/* Projected Simulation */}
-            <div className="bg-gradient-to-br from-emerald-950/40 to-slate-950 p-4 rounded-xl border border-emerald-500/40 space-y-1 relative overflow-hidden">
-              <span className="text-[11px] text-emerald-400 font-mono block uppercase font-bold">
+            <div className="bg-gradient-to-br from-amber-950/40 to-slate-950 p-4 rounded-xl border border-amber-500/40 space-y-1 relative overflow-hidden">
+              <span className="text-[11px] text-amber-400 font-mono block uppercase font-bold">
                 Projected Simulated OTIF:
               </span>
-              <div className="text-3xl font-black font-mono text-emerald-400 flex items-baseline gap-2">
+              <div className="text-3xl font-black font-mono text-amber-400 flex items-baseline gap-2">
                 <span>{simulatedOTIF}%</span>
                 {otifGain > 0 && (
-                  <span className="text-xs text-emerald-300 font-bold bg-emerald-500/20 px-2 py-0.5 rounded-full border border-emerald-500/40">
+                  <span className="text-xs text-amber-300 font-bold bg-amber-500/20 px-2 py-0.5 rounded-full border border-amber-500/40">
                     +{otifGain}% Gain
                   </span>
                 )}
@@ -172,7 +172,7 @@ export const WhatIfSimulatorModal: React.FC<WhatIfSimulatorModalProps> = ({
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold text-white">1. Eliminate Raw Material Shortages</span>
-                    <span className="px-2 py-0.2 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300">
+                    <span className="px-2 py-0.2 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300">
                       +{pctImpact(materialFailsCount)}% Impact ({materialFailsCount} {materialFailsCount === 1 ? 'load' : 'loads'})
                     </span>
                   </div>
@@ -184,7 +184,7 @@ export const WhatIfSimulatorModal: React.FC<WhatIfSimulatorModalProps> = ({
                   type="checkbox"
                   checked={fixMaterials}
                   onChange={e => setFixMaterials(e.target.checked)}
-                  className="w-5 h-5 accent-emerald-500 rounded cursor-pointer"
+                  className="w-5 h-5 accent-amber-500 rounded cursor-pointer"
                 />
               </label>
 
@@ -193,7 +193,7 @@ export const WhatIfSimulatorModal: React.FC<WhatIfSimulatorModalProps> = ({
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold text-white">2. In-Line Quality Sign-Off (Zero Gate QC Holds)</span>
-                    <span className="px-2 py-0.2 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300">
+                    <span className="px-2 py-0.2 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300">
                       +{pctImpact(qcFailsCount)}% Impact ({qcFailsCount} {qcFailsCount === 1 ? 'load' : 'loads'})
                     </span>
                   </div>
@@ -205,7 +205,7 @@ export const WhatIfSimulatorModal: React.FC<WhatIfSimulatorModalProps> = ({
                   type="checkbox"
                   checked={fixQC}
                   onChange={e => setFixQC(e.target.checked)}
-                  className="w-5 h-5 accent-emerald-500 rounded cursor-pointer"
+                  className="w-5 h-5 accent-amber-500 rounded cursor-pointer"
                 />
               </label>
 
@@ -214,7 +214,7 @@ export const WhatIfSimulatorModal: React.FC<WhatIfSimulatorModalProps> = ({
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold text-white">3. Transporter Demurrage SLA Enforcement</span>
-                    <span className="px-2 py-0.2 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300">
+                    <span className="px-2 py-0.2 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300">
                       +{pctImpact(transportFailsCount)}% Impact ({transportFailsCount} {transportFailsCount === 1 ? 'load' : 'loads'})
                     </span>
                   </div>
@@ -226,7 +226,7 @@ export const WhatIfSimulatorModal: React.FC<WhatIfSimulatorModalProps> = ({
                   type="checkbox"
                   checked={fixTransport}
                   onChange={e => setFixTransport(e.target.checked)}
-                  className="w-5 h-5 accent-emerald-500 rounded cursor-pointer"
+                  className="w-5 h-5 accent-amber-500 rounded cursor-pointer"
                 />
               </label>
 
@@ -235,7 +235,7 @@ export const WhatIfSimulatorModal: React.FC<WhatIfSimulatorModalProps> = ({
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold text-white">4. E-Way Bill &amp; ERP Automation</span>
-                    <span className="px-2 py-0.2 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300">
+                    <span className="px-2 py-0.2 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300">
                       +{pctImpact(paperworkFailsCount)}% Impact ({paperworkFailsCount} {paperworkFailsCount === 1 ? 'load' : 'loads'})
                     </span>
                   </div>
@@ -247,7 +247,7 @@ export const WhatIfSimulatorModal: React.FC<WhatIfSimulatorModalProps> = ({
                   type="checkbox"
                   checked={fixPaperwork}
                   onChange={e => setFixPaperwork(e.target.checked)}
-                  className="w-5 h-5 accent-emerald-500 rounded cursor-pointer"
+                  className="w-5 h-5 accent-amber-500 rounded cursor-pointer"
                 />
               </label>
 

@@ -36,7 +36,7 @@ export const PART_PLACEHOLDER_IMAGES: Record<string, string> = {
         <line x1="50" y1="36" x2="48" y2="72" stroke="#4b5563" stroke-width="2" stroke-linecap="round" />
         <line x1="70" y1="36" x2="72" y2="72" stroke="#4b5563" stroke-width="2" stroke-linecap="round" />
         <!-- Sparkle & badge -->
-        <circle cx="100" cy="80" r="14" fill="#10b981" />
+        <circle cx="100" cy="80" r="14" fill="#f59e0b" />
         <path d="M 94 80 L 98 84 L 106 75" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
       </g>
       <text x="80" y="146" text-anchor="middle" fill="#f59e0b" font-family="sans-serif" font-weight="900" font-size="11" letter-spacing="0.5">DISC BRAKE PAD SET</text>
@@ -56,24 +56,24 @@ export const PART_PLACEHOLDER_IMAGES: Record<string, string> = {
       <!-- Coiled Cable -->
       <path d="M 30 110 C 15 80, 15 30, 45 30 C 75 30, 65 90, 95 90 C 125 90, 135 60, 135 45" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round" />
       <!-- Charger Main Brick -->
-      <rect x="42" y="38" width="76" height="52" rx="8" fill="url(#chargerBody)" stroke="#10b981" stroke-width="2" />
+      <rect x="42" y="38" width="76" height="52" rx="8" fill="url(#chargerBody)" stroke="#f59e0b" stroke-width="2" />
       <!-- Status Display Screen -->
       <rect x="52" y="46" width="56" height="20" rx="4" fill="#042f2e" stroke="#14b8a6" stroke-width="1" />
       <!-- Power text / lightning -->
       <path d="M 62 56 L 68 49 L 66 54 L 72 54 L 64 63 L 66 57 Z" fill="#2dd4bf" />
       <text x="76" y="60" fill="#2dd4bf" font-family="monospace" font-weight="bold" font-size="9">3.3 kW</text>
       <!-- LED indicators -->
-      <circle cx="56" cy="78" r="3" fill="#10b981" />
-      <circle cx="66" cy="78" r="3" fill="#10b981" />
+      <circle cx="56" cy="78" r="3" fill="#f59e0b" />
+      <circle cx="66" cy="78" r="3" fill="#f59e0b" />
       <circle cx="76" cy="78" r="3" fill="#f59e0b" />
       <circle cx="86" cy="78" r="3" fill="#3b82f6" />
       <circle cx="96" cy="78" r="3" fill="#ef4444" />
       <!-- Charge Gun / Handle -->
       <g transform="translate(110, 85)">
         <path d="M 5 0 L 25 10 L 22 26 L 10 24 L 0 10 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.5" />
-        <rect x="22" y="12" width="12" height="10" rx="2" fill="#0f172a" stroke="#10b981" stroke-width="1.5" />
+        <rect x="22" y="12" width="12" height="10" rx="2" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" />
       </g>
-      <text x="80" y="146" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-weight="900" font-size="11" letter-spacing="0.5">PORTABLE 3.3 kW CHARGER</text>
+      <text x="80" y="146" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-weight="900" font-size="11" letter-spacing="0.5">PORTABLE 3.3 kW CHARGER</text>
     </svg>
   `),
 
@@ -214,7 +214,7 @@ export const PART_PLACEHOLDER_IMAGES: Record<string, string> = {
         <text x="11" y="16" text-anchor="middle" fill="#000" font-size="9" font-weight="bold">20A</text>
       </g>
       <g transform="translate(115, 45)">
-        <rect x="0" y="0" width="22" height="26" rx="3" fill="#10b981" stroke="#34d399" stroke-width="1.5" />
+        <rect x="0" y="0" width="22" height="26" rx="3" fill="#f59e0b" stroke="#fbbf24" stroke-width="1.5" />
         <rect x="4" y="24" width="4" height="12" fill="#cbd5e1" />
         <rect x="14" y="24" width="4" height="12" fill="#cbd5e1" />
         <text x="11" y="16" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">30A</text>
@@ -257,7 +257,7 @@ export const PART_PLACEHOLDER_IMAGES: Record<string, string> = {
       <path d="M 45 95 L 40 120" stroke="#ef4444" stroke-width="3" stroke-linecap="round" />
       <path d="M 55 95 L 55 125" stroke="#3b82f6" stroke-width="3" stroke-linecap="round" />
       <path d="M 65 95 L 70 122" stroke="#eab308" stroke-width="3" stroke-linecap="round" />
-      <path d="M 95 95 L 90 122" stroke="#10b981" stroke-width="3" stroke-linecap="round" />
+      <path d="M 95 95 L 90 122" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" />
       <path d="M 105 95 L 110 125" stroke="#000000" stroke-width="4" stroke-linecap="round" />
       <text x="80" y="146" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-weight="900" font-size="11">MOTOR CONTROLLER 48V</text>
     </svg>
@@ -272,7 +272,7 @@ export function getPartImageUrl(code: string, customUrl?: string): string {
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
       <rect width="160" height="160" rx="16" fill="#0f172a" />
       <rect x="40" y="40" width="80" height="65" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2" />
-      <path d="M 70 55 L 90 55 L 80 75 L 90 75 L 70 95 L 75 78 L 68 78 Z" fill="#10b981" />
+      <path d="M 70 55 L 90 55 L 80 75 L 90 75 L 70 95 L 75 78 L 68 78 Z" fill="#f59e0b" />
       <text x="80" y="146" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-weight="bold" font-size="11">GENUINE EV SPARE</text>
     </svg>
   `);

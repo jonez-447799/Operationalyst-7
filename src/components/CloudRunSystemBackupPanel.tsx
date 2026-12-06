@@ -23,7 +23,6 @@ import type {
 import { FirebaseCloudSyncBar } from './FirebaseCloudSyncBar';
 
 const SESSION_STORAGE_ADMIN_KEY = 'operationalyst_founder_admin_key_v1';
-const DEFAULT_DEV_KEY = 'operationalyst-local-dev-key';
 
 interface CloudRunSystemBackupPanelProps {
   adminKey?: string;
@@ -38,9 +37,9 @@ export const CloudRunSystemBackupPanel: React.FC<CloudRunSystemBackupPanelProps>
     adminKey?.trim() ||
     (() => {
       try {
-        return sessionStorage.getItem(SESSION_STORAGE_ADMIN_KEY) || DEFAULT_DEV_KEY;
+        return sessionStorage.getItem(SESSION_STORAGE_ADMIN_KEY) || '';
       } catch {
-        return DEFAULT_DEV_KEY;
+        return '';
       }
     })();
 
@@ -252,7 +251,7 @@ export const CloudRunSystemBackupPanel: React.FC<CloudRunSystemBackupPanelProps>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
         <div>
           <div className="flex items-center gap-2">
-            <Database className="w-4 h-4 text-emerald-400" />
+            <Database className="w-4 h-4 text-amber-400" />
             <h3 className="text-sm font-bold text-white">
               Cloud Run Persistence &amp; 7-Store Backup Bundle
             </h3>
@@ -279,7 +278,7 @@ export const CloudRunSystemBackupPanel: React.FC<CloudRunSystemBackupPanelProps>
             data-testid="btn-download-7store-backup"
             onClick={handleDownloadSystemBackup}
             disabled={loading}
-            className="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono font-bold text-[11px] inline-flex items-center gap-1.5 cursor-pointer transition whitespace-nowrap shrink-0"
+            className="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono font-bold text-[11px] inline-flex items-center gap-1.5 cursor-pointer transition whitespace-nowrap shrink-0"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Download 7-Store Backup (.JSON)</span>
@@ -319,7 +318,7 @@ export const CloudRunSystemBackupPanel: React.FC<CloudRunSystemBackupPanelProps>
         </div>
         <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800">
           <div className="text-[10px] text-slate-400">5. Verified Proofs</div>
-          <div className="text-base font-bold text-emerald-300 tabular-nums mt-0.5">
+          <div className="text-base font-bold text-amber-300 tabular-nums mt-0.5">
             {storeCounts.verifiedProofs}
           </div>
           <div className="text-[9px] text-slate-500">verified_proof_registry.json</div>
@@ -345,7 +344,7 @@ export const CloudRunSystemBackupPanel: React.FC<CloudRunSystemBackupPanelProps>
         <div className="space-y-1 font-mono text-[11px]">
           <div className="text-slate-300">
             <span className="text-slate-500">Live 7-Store SHA-256 Digest: </span>
-            <span className="text-emerald-400 font-bold break-all">
+            <span className="text-amber-400 font-bold break-all">
               {bundleIntegrityHash || 'Computing...'}
             </span>
           </div>
@@ -397,10 +396,10 @@ export const CloudRunSystemBackupPanel: React.FC<CloudRunSystemBackupPanelProps>
       {dryRunVerified?.verified && dryRunVerified.counts && (
         <div
           data-testid="backup-dry-run-verified-badge"
-          className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono text-[11px] flex items-center justify-between gap-2"
+          className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 font-mono text-[11px] flex items-center justify-between gap-2"
         >
           <span className="flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
             <span>
               SHA-256 Bundle Integrity Verified (Schema v1.0): {dryRunVerified.counts.pilotRequests} leads · {dryRunVerified.counts.pilotWorkspaces} workspaces · {dryRunVerified.counts.plantWorkspaces} plants · {dryRunVerified.counts.importRuns} imports · {dryRunVerified.counts.verifiedProofs} proofs · {dryRunVerified.counts.deletionCertificates} deletion certs
             </span>
@@ -409,8 +408,8 @@ export const CloudRunSystemBackupPanel: React.FC<CloudRunSystemBackupPanelProps>
       )}
 
       {statusMessage && (
-        <div className="p-2.5 rounded-lg bg-emerald-950/50 border border-emerald-500/30 text-emerald-300 text-[11px] font-mono flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="p-2.5 rounded-lg bg-amber-950/50 border border-amber-500/30 text-amber-300 text-[11px] font-mono flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
           <span>{statusMessage}</span>
         </div>
       )}

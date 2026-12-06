@@ -102,7 +102,7 @@ export const RulesSettings: React.FC<RulesSettingsProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+            <span className="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
               ✓ Commercial Active
             </span>
           </div>
@@ -251,8 +251,8 @@ export const RulesSettings: React.FC<RulesSettingsProps> = ({
                   Alert Triggered (Score: {metrics.otifPercent}%)
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
-                  <Check className="w-3 h-3 text-emerald-400" />
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                  <Check className="w-3 h-3 text-amber-400" />
                   Score Compliant ({metrics.otifPercent}%)
                 </span>
               )}
@@ -334,12 +334,12 @@ export const RulesSettings: React.FC<RulesSettingsProps> = ({
             </div>
           </div>
         ) : (
-          <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-lg text-xs text-emerald-300 flex items-start gap-2.5">
-            <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+          <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg text-xs text-amber-300 flex items-start gap-2.5">
+            <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
             <div>
-              <strong className="font-semibold text-emerald-200">Management Status Normal:</strong> Current real-time OTIF is{' '}
+              <strong className="font-semibold text-amber-200">Management Status Normal:</strong> Current real-time OTIF is{' '}
               <span className="font-mono font-bold text-white">{metrics.otifPercent}%</span>, satisfying your{' '}
-              <span className="font-mono font-bold text-emerald-300">{alertThreshold}%</span> threshold. 
+              <span className="font-mono font-bold text-amber-300">{alertThreshold}%</span> threshold. 
               Standard gate audit status is displayed in the Owner Report header.
             </div>
           </div>

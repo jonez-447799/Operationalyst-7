@@ -86,7 +86,7 @@ export const TheDrillWalkthrough: React.FC<TheDrillWalkthroughProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* STEP 1: QUANTITY FLIP */}
         <div className={`industrial-card rounded-xl p-5 space-y-4 transition ${
-          isStep1Flipped ? 'border-emerald-500/50 bg-emerald-950/20' : 'border-white/10'
+          isStep1Flipped ? 'border-amber-500/50 bg-amber-950/20' : 'border-white/10'
         }`}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -96,7 +96,7 @@ export const TheDrillWalkthrough: React.FC<TheDrillWalkthroughProps> = ({
               <h3 className="text-xs font-bold text-white uppercase tracking-wider">Flip 1: In-Full Test (Royal Enfield)</h3>
             </div>
             {isStep1Flipped ? (
-              <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
                 <Check className="w-3.5 h-3.5" /> Flipped (Passed)
               </span>
             ) : (
@@ -109,7 +109,7 @@ export const TheDrillWalkthrough: React.FC<TheDrillWalkthroughProps> = ({
               Find <strong className="text-white">Royal Enfield supplier</strong>, part <strong className="text-amber-300">flange 80NB</strong>.
             </p>
             <p className="text-slate-400 font-mono">
-              Ordered: 40 | Shipped: <span className="text-white font-bold">{item1?.shippedQty}</span> | On-Time: <span className="text-emerald-400 font-bold">Yes</span> | In-Full: <span className={item1Status?.inFull ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold'}>{item1Status?.inFull ? 'Yes' : 'No'}</span>
+              Ordered: 40 | Shipped: <span className="text-white font-bold">{item1?.shippedQty}</span> | On-Time: <span className="text-amber-400 font-bold">Yes</span> | In-Full: <span className={item1Status?.inFull ? 'text-amber-400 font-bold' : 'text-rose-400 font-bold'}>{item1Status?.inFull ? 'Yes' : 'No'}</span>
             </p>
             <p className="text-slate-400">
               The truck left early (14:30 vs 16:00 promised), but with 28 of 40 shipped. In full failed, so OTIF failed.
@@ -122,7 +122,7 @@ export const TheDrillWalkthrough: React.FC<TheDrillWalkthroughProps> = ({
             <div className="grid grid-cols-2 gap-2 font-mono text-[11px]">
               <div className="bg-slate-900 p-2 rounded border border-slate-800">
                 <span className="text-slate-500 block">Row OTIF:</span>
-                <span className={`font-bold ${item1Status?.otif ? 'text-emerald-400' : 'text-rose-400'}`}>
+                <span className={`font-bold ${item1Status?.otif ? 'text-amber-400' : 'text-rose-400'}`}>
                   {item1Status?.otif ? 'PASS ✓' : 'FAIL ✗ (Short)'}
                 </span>
               </div>
@@ -159,7 +159,7 @@ export const TheDrillWalkthrough: React.FC<TheDrillWalkthroughProps> = ({
 
         {/* STEP 2: TIME FLIP */}
         <div className={`industrial-card rounded-xl p-5 space-y-4 transition ${
-          isStep2Flipped ? 'border-emerald-500/50 bg-emerald-950/20' : 'border-white/10'
+          isStep2Flipped ? 'border-amber-500/50 bg-amber-950/20' : 'border-white/10'
         }`}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -169,7 +169,7 @@ export const TheDrillWalkthrough: React.FC<TheDrillWalkthroughProps> = ({
               <h3 className="text-xs font-bold text-white uppercase tracking-wider">Flip 2: On-Time Test (Ashok Leyland)</h3>
             </div>
             {isStep2Flipped ? (
-              <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
                 <Check className="w-3.5 h-3.5" /> Flipped (Passed)
               </span>
             ) : (
@@ -195,13 +195,13 @@ export const TheDrillWalkthrough: React.FC<TheDrillWalkthroughProps> = ({
             <div className="grid grid-cols-2 gap-2 font-mono text-[11px]">
               <div className="bg-slate-900 p-2 rounded border border-slate-800">
                 <span className="text-slate-500 block">Row On-Time:</span>
-                <span className={`font-bold ${item2Status?.onTime ? 'text-emerald-400' : 'text-rose-400'}`}>
+                <span className={`font-bold ${item2Status?.onTime ? 'text-amber-400' : 'text-rose-400'}`}>
                   {item2Status?.onTime ? 'YES ✓' : 'NO ✗ (Late)'}
                 </span>
               </div>
               <div className="bg-slate-900 p-2 rounded border border-slate-800">
                 <span className="text-slate-500 block">Row OTIF:</span>
-                <span className={`font-bold ${item2Status?.otif ? 'text-emerald-400' : 'text-rose-400'}`}>
+                <span className={`font-bold ${item2Status?.otif ? 'text-amber-400' : 'text-rose-400'}`}>
                   {item2Status?.otif ? 'PASS ✓' : 'FAIL ✗'}
                 </span>
               </div>

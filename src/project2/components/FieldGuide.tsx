@@ -98,8 +98,8 @@ export const FieldGuide: React.FC<FieldGuideProps> = ({
           </div>
 
           <div className="bg-slate-950 p-3.5 rounded-lg border border-slate-800 space-y-1">
-            <span className="font-bold text-emerald-300 block flex items-center gap-1.5">
-              <Briefcase className="w-3.5 h-3.5 text-emerald-400" />
+            <span className="font-bold text-amber-300 block flex items-center gap-1.5">
+              <Briefcase className="w-3.5 h-3.5 text-amber-400" />
               Operations Partner
             </span>
             <p className="text-slate-400 text-[11px] leading-relaxed">
@@ -151,7 +151,7 @@ export const FieldGuide: React.FC<FieldGuideProps> = ({
 
           <div className="bg-slate-950 p-4 rounded-lg border border-slate-800 space-y-1">
             <span className="text-xs text-slate-400 font-medium">Pro Industrial Auto Supplier Edition:</span>
-            <div className="text-2xl font-black text-emerald-400 font-mono">
+            <div className="text-2xl font-black text-amber-400 font-mono">
               ₹{proPrice.toLocaleString('en-IN')} / month
             </div>
             <p className="text-xs text-slate-400 pt-1">

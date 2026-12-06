@@ -150,7 +150,7 @@ Please DM or call to submit your lot offer.`;
             </button>
             <button
               onClick={copyTender}
-              className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-md shadow-emerald-900/30 transition-all"
+              className="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-md shadow-amber-900/30 transition-all"
             >
               {copiedTender ? <Check className="w-3.5 h-3.5" /> : <Send className="w-3.5 h-3.5" />}
               <span>{copiedTender ? 'Copied Tender!' : 'Copy WhatsApp Tender'}</span>
@@ -181,20 +181,20 @@ Please DM or call to submit your lot offer.`;
         </div>
 
         {/* Metric 2: Instant Cash Unlocked */}
-        <div className="p-4 rounded-xl border border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-950/20 shadow-sm flex flex-col justify-between">
-          <div className="flex items-center justify-between text-emerald-700 dark:text-emerald-400 text-xs">
+        <div className="p-4 rounded-xl border border-amber-500/30 bg-amber-50/40 dark:bg-amber-950/20 shadow-sm flex flex-col justify-between">
+          <div className="flex items-center justify-between text-amber-700 dark:text-amber-400 text-xs">
             <span className="font-bold">Immediate Cash Inflow</span>
-            <DollarSign className="w-4 h-4 text-emerald-500" />
+            <DollarSign className="w-4 h-4 text-amber-500" />
           </div>
           <div className="mt-2">
-            <div className="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300 font-mono">
+            <div className="text-2xl font-extrabold text-amber-700 dark:text-amber-300 font-mono">
               {formatCurrency(scenario.cashRecovered, currency)}
             </div>
-            <div className="text-xs text-emerald-800 dark:text-emerald-400/80 mt-0.5">
+            <div className="text-xs text-amber-800 dark:text-amber-400/80 mt-0.5">
               Liquidated at {100 - scenario.discountPercent}% of book rate
             </div>
           </div>
-          <div className="mt-3 pt-2 border-t border-emerald-500/20 text-[11px] text-emerald-700 dark:text-emerald-300 font-semibold flex items-center gap-1">
+          <div className="mt-3 pt-2 border-t border-amber-500/20 text-[11px] text-amber-700 dark:text-amber-300 font-semibold flex items-center gap-1">
             <span>+ Working capital available in 14 days</span>
           </div>
         </div>
@@ -324,7 +324,7 @@ Please DM or call to submit your lot offer.`;
           {/* Financial Recommendation Insight */}
           <div className="p-3.5 rounded-lg bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200 dark:border-neutral-700/60 text-xs space-y-2">
             <div className="font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-500" />
+              <ShieldCheck className="w-4 h-4 text-amber-500" />
               <span>Owner Financial Takeaway</span>
             </div>
             <p className="text-neutral-600 dark:text-neutral-300 leading-relaxed text-[11px]">
@@ -340,14 +340,14 @@ Please DM or call to submit your lot offer.`;
           <div>
             <div className="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-neutral-800">
               <div className="flex items-center gap-2">
-                <FileSpreadsheet className="w-4 h-4 text-emerald-600" />
+                <FileSpreadsheet className="w-4 h-4 text-amber-600" />
                 <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
                   Target Clearance Items ({deadItems.length} Dead SKUs)
                 </h3>
               </div>
               <button
                 onClick={onNavigateToStock}
-                className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1"
+                className="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1"
               >
                 <span>View Full Stock Sheet</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -363,7 +363,7 @@ Please DM or call to submit your lot offer.`;
                     <th className="p-2.5">Category</th>
                     <th className="p-2.5 text-right">Idle</th>
                     <th className="p-2.5 text-right">Book Value</th>
-                    <th className="p-2.5 text-right text-emerald-600 dark:text-emerald-400">Target Recovery</th>
+                    <th className="p-2.5 text-right text-amber-600 dark:text-amber-400">Target Recovery</th>
                     <th className="p-2.5 text-right text-red-500">Haircut</th>
                   </tr>
                 </thead>
@@ -385,7 +385,7 @@ Please DM or call to submit your lot offer.`;
                         <td className="p-2.5 text-right text-neutral-800 dark:text-neutral-200">
                           {formatCurrency(bookVal, currency)}
                         </td>
-                        <td className="p-2.5 text-right font-bold text-emerald-600 dark:text-emerald-400">
+                        <td className="p-2.5 text-right font-bold text-amber-600 dark:text-amber-400">
                           {formatCurrency(recovery, currency)}
                         </td>
                         <td className="p-2.5 text-right text-neutral-500">

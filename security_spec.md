@@ -1,6 +1,6 @@
-# Operationalyst — Firestore Security Specification (`security_spec.md`)
+# Operationalyst — Security & Hardening Specification (`security_spec.md`)
 
-## 1. Data Invariants
+## 1. Firestore Data Invariants
 
 1. **Global Default-Deny Safety Net**: Every unmatched path under `/databases/{database}/documents/{document=**}` is unconditionally denied (`allow read, write: if false;`).
 2. **Verified Identity Mandate**: Every write operation (`create`, `update`, `delete`) across all collections requires an authenticated user with a verified email (`request.auth != null && request.auth.token.email_verified == true`).
@@ -19,7 +19,22 @@
 
 ---
 
-## 2. The "Dirty Dozen" Adversarial Payloads
+## 2. OP-11, OP-13 & OP-14 Backend & Pipeline Security Controls
+
+- **OP-11 — Authoritative Python `Decimal` Backend Bridge**:
+  - `server.ts` routes authoritative audit verification (`POST /api/engine/deterministic-audit`, `POST /api/pilot-upload/:leadId/ingest`, `POST /api/public/instant-self-serve-audit`, `GET /api/admin/production-readiness`) through [`src/utils/pythonDecimalBridge.ts`](src/utils/pythonDecimalBridge.ts) invoking `engine/cli.py --stdin` via `execFile` (no shell interpolation, 10s timeout), guaranteeing `Decimal(38, 6)` fixed-point precision and G1–G8 Poka-Yoke gate enforcement.
+  - Non-root Cloud Run deployment (`cloud/Dockerfile`, `cloud/deploy_asia_south1.sh`) pins data residency to Mumbai (`asia-south1`) with Day-14 Cloud KMS `DELCERT` purge scheduling.
+- **OP-13 — Recursive OWASP CSV/Excel Formula Stripping & Client-Side SHA-256 PII Guard**:
+  - Both Python (`strip_owasp_formula_prefix` in `engine/validation_gate.py`) and TypeScript (`stripOwaspFormulaPrefixes` & `sanitizeSpreadsheetCell` in `src/utils/importValidation.ts` and `src/engines/operationalystCanonicalEngines.ts`) recursively strip/neutralize `=`, `+`, `-`, `@`, `\t`, `\r`, and `|` formula/DDE prefixes including multi-line and control-character-padded payloads.
+  - `CanonicalCsvSandboxPanel.tsx` performs RFC-4180 CSV parsing and browser Web Crypto (`crypto.subtle.digest('SHA-256')`) stripping of `vendor_name`, `supplier_name`, `party_gstin`, and `vendor_phone` into non-reversible `VND_<16-HEX>` digests before leaving the browser.
+- **OP-14 — Fail-Closed Auth, Plant-Level RBAC & Universal Rate Limiting**:
+  - **Zero Hardcoded Dev Keys**: `verifyAdminKey` (`src/utils/adminAuthGuard.ts`) fails closed (`authenticated: false`) whenever `ADMIN_ACCESS_KEY` is unset. No fallback dev keys remain in `server.ts` or `src/`.
+  - **Plant-Level RBAC**: `/api/plant-workspaces`, `/api/plant-workspaces/:plantId`, `/api/plant-workspaces/:plantId/reset`, `/api/audit-events`, and `/api/engine/deterministic-audit` enforce `verifyPlantRbacAccess` (`Founder Admin` or plant-scoped `PLANT_RBAC_TOKENS_JSON` roles: `owner`, `ops_head`, `auditor`, `viewer` with `read`/`write`/`reset` separation).
+  - **Universal API Rate Limiting**: `checkRateLimit` uses bounded in-memory sliding windows (`MAX_RATE_BUCKETS = 10_000`) with proxy-header trust gated behind `TRUST_PROXY=true`, enforcing global `/api` throttling plus strict per-route limits on public intake, instant audit, upload ingest, analytics, plant mutations, and all `/api/admin/*` endpoints.
+
+---
+
+## 3. The "Dirty Dozen" Adversarial Payloads
 
 | # | Attack Vector | Target Path | Malicious Payload / Context | Expected Outcome |
 |---|---------------|-------------|-----------------------------|------------------|
@@ -38,7 +53,7 @@
 
 ---
 
-## 3. Phase 5: Red Team Conflict Report
+## 4. Phase 5: Red Team Conflict Report
 
 - **Collection `/users/{userId}`**:
   - *Identity Spoofing*: Blocked (`incoming().uid == userId && userId == request.auth.uid`).

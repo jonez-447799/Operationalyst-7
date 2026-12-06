@@ -95,13 +95,13 @@ function formatShortINR(val: number): string {
 
 function getScoreBandLabel(score: number): { label: string; dot: string; textCls: string; barCls: string } {
   if (score >= 100) {
-    return { label: 'World Class', dot: '🟢', textCls: 'text-emerald-300', barCls: 'bg-emerald-500' };
+    return { label: 'World Class', dot: '🟢', textCls: 'text-amber-300', barCls: 'bg-amber-500' };
   }
   if (score >= 90) {
-    return { label: 'Excellent', dot: '🟢', textCls: 'text-emerald-300', barCls: 'bg-emerald-500' };
+    return { label: 'Excellent', dot: '🟢', textCls: 'text-amber-300', barCls: 'bg-amber-500' };
   }
   if (score >= 85) {
-    return { label: 'Good', dot: '🟢', textCls: 'text-emerald-300', barCls: 'bg-emerald-500' };
+    return { label: 'Good', dot: '🟢', textCls: 'text-amber-300', barCls: 'bg-amber-500' };
   }
   if (score >= 80) {
     return { label: 'Good', dot: '🟡', textCls: 'text-amber-300', barCls: 'bg-amber-500' };
@@ -233,7 +233,7 @@ const DUE_DATE_RULES = [
   { severity: '🔴 Critical', dueWindow: '3 Days', cls: 'bg-rose-500/15 text-rose-300 border-rose-500/40' },
   { severity: '🟠 High', dueWindow: '7 Days', cls: 'bg-orange-500/15 text-orange-300 border-orange-500/40' },
   { severity: '🟡 Medium', dueWindow: '14 Days', cls: 'bg-amber-500/15 text-amber-300 border-amber-500/40' },
-  { severity: '🟢 Improvement', dueWindow: '30 Days', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' },
+  { severity: '🟢 Improvement', dueWindow: '30 Days', cls: 'bg-amber-500/15 text-amber-300 border-amber-500/40' },
 ];
 
 export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props> = ({
@@ -682,8 +682,8 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
             subtitle: 'Warehouse Bins',
             statusLabel: '🟢 Healthy',
             sourceLabel: 'Inventory → P4',
-            borderCls: 'border-emerald-500/50 hover:border-emerald-400',
-            badgeCls: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+            borderCls: 'border-amber-500/50 hover:border-amber-400',
+            badgeCls: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
           },
         ],
         priorities: benchmarkPriorities,
@@ -899,13 +899,13 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
           sourceLabel: 'Revenue → P2',
           borderCls:
             liveSuite.otifPercent >= 95
-              ? 'border-emerald-500/50 hover:border-emerald-400'
+              ? 'border-amber-500/50 hover:border-amber-400'
               : liveSuite.otifPercent >= 85
               ? 'border-amber-500/50 hover:border-amber-400'
               : 'border-rose-500/50 hover:border-rose-400',
           badgeCls:
             liveSuite.otifPercent >= 95
-              ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+              ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
               : liveSuite.otifPercent >= 85
               ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
               : 'bg-rose-500/20 text-rose-300 border-rose-500/40',
@@ -934,11 +934,11 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
           sourceLabel: 'Inventory → P4',
           borderCls:
             liveSuite.inventoryAccuracyPct >= 95
-              ? 'border-emerald-500/50 hover:border-emerald-400'
+              ? 'border-amber-500/50 hover:border-amber-400'
               : 'border-amber-500/50 hover:border-amber-400',
           badgeCls:
             liveSuite.inventoryAccuracyPct >= 95
-              ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+              ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
               : 'bg-amber-500/20 text-amber-300 border-amber-500/40',
         },
       ],
@@ -1264,7 +1264,7 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
       );
     }
     return (
-      <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-mono font-bold whitespace-nowrap">
+      <span className="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[11px] font-mono font-bold whitespace-nowrap">
         🟢 Closed
       </span>
     );
@@ -1273,7 +1273,7 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
   const renderTrackerStatusBadge = (st: ActionTrackerRow['status']) => {
     if (st === 'completed') {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-mono font-bold">
+        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-mono font-bold">
           <span>🟢</span>
           <span>Completed</span>
         </span>
@@ -1359,7 +1359,7 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
                 onClick={() => setDataSourceMode('live_sync')}
                 className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-[11px] font-mono font-bold cursor-pointer transition flex items-center justify-center gap-1 ${
                   dataSourceMode === 'live_sync'
-                    ? 'bg-emerald-500 text-neutral-950 shadow-sm'
+                    ? 'bg-amber-500 text-neutral-950 shadow-sm'
                     : 'text-neutral-400 hover:text-white'
                 }`}
               >
@@ -1379,7 +1379,7 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
               </button>
               <button
                 onClick={handleCopyCEOBriefing}
-                className="min-h-[44px] sm:min-h-0 px-2.5 sm:px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition touch-manipulation active:scale-[0.98]"
+                className="min-h-[44px] sm:min-h-0 px-2.5 sm:px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition touch-manipulation active:scale-[0.98]"
               >
                 {copiedBrief ? <Check className="w-3.5 h-3.5 shrink-0" /> : <Copy className="w-3.5 h-3.5 shrink-0" />}
                 <span>{copiedBrief ? 'Copied!' : 'Copy Brief'}</span>
@@ -1403,8 +1403,8 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
         </div>
 
         {crossSyncNotification && (
-          <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-bold flex items-center gap-2 animate-in fade-in duration-200">
-            <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+          <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-mono font-bold flex items-center gap-2 animate-in fade-in duration-200">
+            <Check className="w-4 h-4 text-amber-400 shrink-0" />
             <span>{crossSyncNotification}</span>
           </div>
         )}
@@ -1428,7 +1428,7 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
           </div>
 
           <div className="p-3 rounded-xl bg-neutral-900/90 border border-amber-500/40 flex items-center gap-2.5">
-            <Activity className="w-4 h-4 text-emerald-400 shrink-0" />
+            <Activity className="w-4 h-4 text-amber-400 shrink-0" />
             <div className="min-w-0">
               <div className="text-[10px] uppercase text-amber-300">Overall Health Score</div>
               <div className="text-sm sm:text-base font-black text-white">
@@ -1560,7 +1560,7 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
                 <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
                   🟡 Medium
                 </span>
-                <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
                   🟢 Closed
                 </span>
               </div>
@@ -1673,7 +1673,7 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
           <div className="rounded-2xl bg-neutral-950 border border-neutral-800 p-4 sm:p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-800 pb-3">
               <div>
-                <div className="text-xs font-mono uppercase font-black text-emerald-400">
+                <div className="text-xs font-mono uppercase font-black text-amber-400">
                   Row 3 · Action Tracker
                 </div>
                 <p className="text-xs text-neutral-400 mt-0.5">
@@ -1699,9 +1699,9 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
                   {viewData.trackerStats.overdueActions}
                 </div>
               </div>
-              <div className="p-3.5 rounded-xl bg-neutral-900 border border-emerald-500/30">
-                <div className="text-[10px] uppercase text-emerald-300">Completed This Week</div>
-                <div className="text-2xl font-black text-emerald-400 mt-1">
+              <div className="p-3.5 rounded-xl bg-neutral-900 border border-amber-500/30">
+                <div className="text-[10px] uppercase text-amber-300">Completed This Week</div>
+                <div className="text-2xl font-black text-amber-400 mt-1">
                   {viewData.trackerStats.completedThisWeek}
                 </div>
               </div>
@@ -1796,10 +1796,10 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
               </div>
               {/* Explicit Scoring Logic Legend */}
               <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
-                <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-500/40">
+                <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-500/40">
                   100 = World Class
                 </span>
-                <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
                   90+ = Excellent
                 </span>
                 <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
@@ -1840,7 +1840,7 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
                       <div
                         className={`h-full rounded-full ${
                           dept.dot === '🟢'
-                            ? 'bg-emerald-500'
+                            ? 'bg-amber-500'
                             : dept.dot === '🟡'
                             ? 'bg-amber-500'
                             : 'bg-rose-500'
@@ -1922,21 +1922,21 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
               </div>
 
               {/* 5-Month Dead Stock Trend Chart (Green trend = success) */}
-              <div className="p-3.5 rounded-xl bg-neutral-900 border border-emerald-500/30 space-y-2.5">
+              <div className="p-3.5 rounded-xl bg-neutral-900 border border-amber-500/30 space-y-2.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono font-bold text-emerald-300 uppercase text-[11px]">
+                  <span className="font-mono font-bold text-amber-300 uppercase text-[11px]">
                     Trend Chart · Dead Stock (Jul → Nov)
                   </span>
-                  <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold">
+                  <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[10px] font-bold">
                     🟢 Downward Trend = Cash Unlocked
                   </span>
                 </div>
                 <div className="grid grid-cols-5 gap-2 items-end h-28 pt-3">
                   {viewData.p1Panel.trend.map((pt) => (
                     <div key={pt.month} className="flex flex-col items-center justify-end h-full gap-1">
-                      <span className="text-[10px] font-mono font-bold text-emerald-300">{pt.label}</span>
+                      <span className="text-[10px] font-mono font-bold text-amber-300">{pt.label}</span>
                       <div
-                        className="w-full max-w-[42px] rounded-t-md bg-gradient-to-t from-emerald-600 to-emerald-400 transition-all"
+                        className="w-full max-w-[42px] rounded-t-md bg-gradient-to-t from-amber-600 to-amber-400 transition-all"
                         style={{
                           height: `${Math.max(18, Math.round((pt.valLakhs / maxTrendVal) * 100))}%`,
                         }}
@@ -1949,11 +1949,11 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
             </div>
 
             {/* ==================== P2 PANEL: CUSTOMER PROMISE RELIABILITY ENGINE ==================== */}
-            <div className="rounded-2xl bg-neutral-950 border border-emerald-500/40 p-4 sm:p-5 space-y-4 flex flex-col justify-between">
+            <div className="rounded-2xl bg-neutral-950 border border-amber-500/40 p-4 sm:p-5 space-y-4 flex flex-col justify-between">
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-2 border-b border-neutral-800 pb-3">
                   <div>
-                    <span className="text-[10px] font-mono uppercase font-black text-emerald-400">
+                    <span className="text-[10px] font-mono uppercase font-black text-amber-400">
                       P2 Panel · Revenue Pillar
                     </span>
                     <h3 className="text-base sm:text-lg font-black text-white">
@@ -1962,7 +1962,7 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
                   </div>
                   <button
                     onClick={() => handleEngineClick('p2')}
-                    className="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-mono text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-mono text-[11px] font-bold flex items-center gap-1 cursor-pointer"
                   >
                     <span>Open P2</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -1974,7 +1974,7 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
                   {viewData.p2Panel.kpis.map((k) => (
                     <div key={k.label} className="p-2.5 rounded-xl bg-neutral-900 border border-neutral-800">
                       <div className="text-[10px] text-neutral-400 leading-tight">{k.label}</div>
-                      <div className="text-base sm:text-lg font-black font-mono text-emerald-300 mt-1">
+                      <div className="text-base sm:text-lg font-black font-mono text-amber-300 mt-1">
                         {k.value}
                       </div>
                     </div>
@@ -2013,7 +2013,7 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
 
               {/* Root Cause Pie (SVG Donut + Breakdown) */}
               <div className="p-3.5 rounded-xl bg-neutral-900 border border-neutral-800 space-y-2.5">
-                <div className="text-[11px] font-mono uppercase font-bold text-emerald-300">
+                <div className="text-[11px] font-mono uppercase font-bold text-amber-300">
                   Root Cause Pie (OTIF Failure Drivers)
                 </div>
                 <div className="flex flex-col sm:flex-row items-center gap-4">
@@ -2132,13 +2132,13 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
                     <div key={c.carrier} className="space-y-1">
                       <div className="flex items-center justify-between text-xs font-mono">
                         <span className="font-sans font-bold text-white">{c.carrier}</span>
-                        <span className={c.critical ? 'text-rose-400 font-black' : 'text-emerald-300 font-black'}>
+                        <span className={c.critical ? 'text-rose-400 font-black' : 'text-amber-300 font-black'}>
                           {c.score} {c.critical ? '🔴' : '🟢'}
                         </span>
                       </div>
                       <div className="w-full h-2 rounded-full bg-neutral-950 overflow-hidden">
                         <div
-                          className={`h-full rounded-full ${c.critical ? 'bg-rose-500' : 'bg-emerald-500'}`}
+                          className={`h-full rounded-full ${c.critical ? 'bg-rose-500' : 'bg-amber-500'}`}
                           style={{ width: `${c.score}%` }}
                         />
                       </div>
@@ -2222,7 +2222,7 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
                       key={z.zone}
                       className={`p-2.5 rounded-xl border text-center space-y-0.5 ${
                         z.dot === '🟢'
-                          ? 'bg-emerald-500/10 border-emerald-500/30'
+                          ? 'bg-amber-500/10 border-amber-500/30'
                           : z.dot === '🔴'
                           ? 'bg-rose-500/15 border-rose-500/40'
                           : 'bg-amber-500/10 border-amber-500/30'
@@ -2273,12 +2273,12 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
                       <span className="font-medium">{pt}</span>
                     </li>
                   ))}
-                  <li className="p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-500/40 space-y-2">
-                    <span className="font-black text-emerald-300">Recommended Focus This Week:</span>
+                  <li className="p-3.5 rounded-xl bg-amber-950/30 border border-amber-500/40 space-y-2">
+                    <span className="font-black text-amber-300">Recommended Focus This Week:</span>
                     <ul className="space-y-1.5 pl-4 pt-1">
                       {viewData.aiSummary.focusBullets.map((b) => (
                         <li key={b} className="flex items-start gap-2 text-xs sm:text-sm text-white">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                           <span>{b}</span>
                         </li>
                       ))}
@@ -2433,7 +2433,7 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
                 </li>
                 <li className="flex justify-between border-b border-neutral-800 pb-1.5">
                   <span>2. Revenue At Risk from OTIF Delays (P2):</span>
-                  <strong className="font-mono text-emerald-300">{viewData.p2Panel.kpis[3].value}</strong>
+                  <strong className="font-mono text-amber-300">{viewData.p2Panel.kpis[3].value}</strong>
                 </li>
                 <li className="flex justify-between border-b border-neutral-800 pb-1.5">
                   <span>3. Freight Leakage Detected (P3):</span>
@@ -2447,7 +2447,7 @@ export const CEOMondayBriefingEngineV2: React.FC<CEOMondayBriefingEngineV2Props>
             </div>
 
             <div className="rounded-xl bg-neutral-950 border border-neutral-800 p-4 space-y-3">
-              <div className="text-[10px] font-mono uppercase text-emerald-400 font-bold">
+              <div className="text-[10px] font-mono uppercase text-amber-400 font-bold">
                 Slide 02 · Top 5 Leadership Decisions &amp; Owners
               </div>
               <div className="text-lg font-black text-white">

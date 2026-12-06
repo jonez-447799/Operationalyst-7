@@ -118,7 +118,7 @@ export const RulesModal: React.FC<RulesModalProps> = ({
               <label className="text-sm font-semibold text-slate-900">
                 Freight Rate Benchmark Basis
               </label>
-              <span className="text-xs font-mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
+              <span className="text-xs font-mono text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">
                 Counters Volume Objection
               </span>
             </div>

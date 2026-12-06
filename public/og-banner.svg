@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#020617" />
+  <rect width="1200" height="630" fill="#070B14" />
   <rect x="36" y="36" width="1128" height="558" rx="24" fill="#0f172a" stroke="#1e293b" stroke-width="2" />
-  <rect x="76" y="76" width="380" height="36" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1" />
-  <text x="96" y="100" fill="#6ee7b7" font-family="monospace" font-size="15" font-weight="bold">OPERATIONALYST • FACTORY INVENTORY INTELLIGENCE</text>
+  <rect x="76" y="76" width="410" height="36" rx="8" fill="#451a03" stroke="#f59e0b" stroke-width="1" />
+  <text x="96" y="100" fill="#fbbf24" font-family="monospace" font-size="15" font-weight="bold">OPERATIONALYST • FACTORY INVENTORY INTELLIGENCE</text>
   <text x="76" y="176" fill="#ffffff" font-family="sans-serif" font-size="48" font-weight="800">How Much of Your Factory Inventory</text>
-  <text x="76" y="236" fill="#34d399" font-family="sans-serif" font-size="48" font-weight="800">Has Stopped Moving (&gt;180 Days)?</text>
-  <text x="76" y="294" fill="#cbd5e1" font-family="sans-serif" font-size="22">Drop a 5-column Tally Prime, SAP, or Excel CSV export. Get a Free 3-SKU Diagnostic</text>
-  <text x="76" y="328" fill="#cbd5e1" font-family="sans-serif" font-size="22">Teaser (₹0) or unlock the 4-Pillar Plant Audit &amp; 6-Sheet Action Workbook (₹14,999).</text>
+  <text x="76" y="236" fill="#f59e0b" font-family="sans-serif" font-size="48" font-weight="800">Has Stopped Moving (&gt;180 Days)?</text>
+  <text x="76" y="294" fill="#cbd5e1" font-family="sans-serif" font-size="22">Drop a 5-column Tally Prime, SAP, or Busy CSV export. Get a Free Diagnostic</text>
+  <text x="76" y="328" fill="#cbd5e1" font-family="sans-serif" font-size="22">Teaser (₹0) or unlock the P1–P5 Audit &amp; 8-Sheet Action Workbook (UDYAM 0% GST).</text>
   <g transform="translate(76, 376)">
     <rect x="0" y="0" width="248" height="118" rx="14" fill="#020617" stroke="#334155" />
     <text x="20" y="34" fill="#94a3b8" font-family="monospace" font-size="13" font-weight="bold">P1 DEAD STOCK (&gt;180D)</text>
@@ -25,8 +25,8 @@
 
     <rect x="804" y="0" width="244" height="118" rx="14" fill="#020617" stroke="#334155" />
     <text x="824" y="34" fill="#94a3b8" font-family="monospace" font-size="13" font-weight="bold">P4 BIN VARIANCE</text>
-    <text x="824" y="74" fill="#c084fc" font-family="monospace" font-size="30" font-weight="bold">₹24,800</text>
+    <text x="824" y="74" fill="#cbd5e1" font-family="monospace" font-size="30" font-weight="bold">₹24,800</text>
     <text x="824" y="100" fill="#64748b" font-family="monospace" font-size="12">60.0% Bin Match Accuracy</text>
   </g>
-  <text x="76" y="548" fill="#94a3b8" font-family="monospace" font-size="16">Prepared by C. Jones Snowin · Snowin Ventures, Chennai · Direct UPI: 9080540047@yespop</text>
+  <text x="76" y="548" fill="#94a3b8" font-family="monospace" font-size="14">C.JONES SNOWIN · Snowin Ventures, Chennai · UDYAM-TN-02-0444630 · 0% GST Bill of Supply · UPI: 9080540047@yespop</text>
 </svg>

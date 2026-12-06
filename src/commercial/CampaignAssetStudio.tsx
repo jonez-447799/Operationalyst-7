@@ -357,15 +357,15 @@ Operationalyst`,
       </div>
 
       {/* THE IMMEDIATE TARGET: 1 REAL MANUFACTURER PIPELINE */}
-      <div className="p-5 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900 to-emerald-950/20 border border-emerald-500/30 space-y-4">
+      <div className="p-5 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900 to-amber-950/20 border border-amber-500/30 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
           <div className="flex items-center gap-2">
-            <Target className="w-4 h-4 text-emerald-400 shrink-0" />
+            <Target className="w-4 h-4 text-amber-400 shrink-0" />
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-white">
               The Immediate Target: 1 Manufacturer Foundation
             </span>
           </div>
-          <span className="text-[11px] font-mono text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+          <span className="text-[11px] font-mono text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
             Qualified Conversations Over Empty Views
           </span>
         </div>
@@ -387,18 +387,18 @@ Operationalyst`,
                 onClick={() => handleSetTrackerStep(m.step)}
                 className={`p-3 rounded-xl border text-left transition cursor-pointer flex flex-col justify-between space-y-2 ${
                   isCurrent
-                    ? 'bg-emerald-500/20 border-emerald-500 text-white shadow-lg ring-1 ring-emerald-500/40'
+                    ? 'bg-amber-500/20 border-amber-500 text-white shadow-lg ring-1 ring-amber-500/40'
                     : isCompleted
-                    ? 'bg-slate-950 border-emerald-500/40 text-emerald-300'
+                    ? 'bg-slate-950 border-amber-500/40 text-amber-300'
                     : 'bg-slate-950/60 border-slate-850 text-slate-400 hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold text-slate-400">Step 0{m.step}</span>
                   {isCompleted ? (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-amber-400" />
                   ) : isCurrent ? (
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
                   ) : null}
                 </div>
                 <div>
@@ -413,7 +413,7 @@ Operationalyst`,
         {/* The Golden Rule */}
         <div className="p-3 rounded-xl bg-slate-950 border border-slate-850 flex items-center justify-between gap-2 text-xs font-mono text-slate-300">
           <span className="text-slate-400">The Golden Marketing Funnel:</span>
-          <span className="text-emerald-400 font-bold truncate">
+          <span className="text-amber-400 font-bold truncate">
             Ad Impression ➔ Qualified Visitor ➔ Sample Audit ➔ Pilot Form ➔ Conversation ➔ Audit ➔ First Customer
           </span>
         </div>
@@ -425,7 +425,7 @@ Operationalyst`,
           onClick={() => setActiveTab('ads')}
           className={`px-4 py-2 rounded-xl transition cursor-pointer flex items-center gap-2 ${
             activeTab === 'ads'
-              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold'
+              ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold'
               : 'text-slate-400 hover:text-white'
           }`}
         >
@@ -437,7 +437,7 @@ Operationalyst`,
           onClick={() => setActiveTab('founder_video')}
           className={`px-4 py-2 rounded-xl transition cursor-pointer flex items-center gap-2 ${
             activeTab === 'founder_video'
-              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold'
+              ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold'
               : 'text-slate-400 hover:text-white'
           }`}
         >
@@ -449,7 +449,7 @@ Operationalyst`,
           onClick={() => setActiveTab('linkedin')}
           className={`px-4 py-2 rounded-xl transition cursor-pointer flex items-center gap-2 ${
             activeTab === 'linkedin'
-              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold'
+              ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold'
               : 'text-slate-400 hover:text-white'
           }`}
         >
@@ -461,7 +461,7 @@ Operationalyst`,
           onClick={() => setActiveTab('outreach')}
           className={`px-4 py-2 rounded-xl transition cursor-pointer flex items-center gap-2 ${
             activeTab === 'outreach'
-              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold'
+              ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold'
               : 'text-slate-400 hover:text-white'
           }`}
         >
@@ -512,7 +512,7 @@ Operationalyst`,
                         Variation {ad.id} · {ad.name}
                       </span>
                       <span className="text-slate-600">·</span>
-                      <span className="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                      <span className="text-[11px] font-mono text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
                         {ad.psychologicalFrame}
                       </span>
                     </div>
@@ -526,7 +526,7 @@ Operationalyst`,
                     >
                       {copiedId === `ad_${ad.id}` ? (
                         <>
-                          <Check className="w-3.5 h-3.5 text-emerald-400" />
+                          <Check className="w-3.5 h-3.5 text-amber-400" />
                           <span>Copied Copy</span>
                         </>
                       ) : (
@@ -540,7 +540,7 @@ Operationalyst`,
                     {onNavigateToAuditWithAd && (
                       <button
                         onClick={() => onNavigateToAuditWithAd(ad.id)}
-                        className="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs font-mono flex items-center gap-1.5 transition cursor-pointer shadow-md"
+                        className="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs font-mono flex items-center gap-1.5 transition cursor-pointer shadow-md"
                       >
                         <span>Preview Landing Page</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -565,9 +565,9 @@ Operationalyst`,
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-slate-950 border border-emerald-500/30 flex items-center justify-between">
+                    <div className="p-4 rounded-xl bg-slate-950 border border-amber-500/30 flex items-center justify-between">
                       <span className="text-[11px] font-mono text-slate-400 uppercase font-bold">CTA Button:</span>
-                      <span className="text-xs font-mono font-black text-emerald-400">{ad.cta}</span>
+                      <span className="text-xs font-mono font-black text-amber-400">{ad.cta}</span>
                     </div>
                   </div>
 
@@ -585,7 +585,7 @@ Operationalyst`,
 
                     <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
                       <span className="text-[10px] font-mono uppercase text-slate-400 font-bold">Traffic Destination:</span>
-                      <div className="text-xs font-mono text-emerald-300 bg-slate-900 p-2.5 rounded-lg border border-slate-800 truncate">
+                      <div className="text-xs font-mono text-amber-300 bg-slate-900 p-2.5 rounded-lg border border-slate-800 truncate">
                         https://operationalyst.com{ad.destinationPath}
                       </div>
                       <p className="text-[10px] text-slate-400">
@@ -640,7 +640,7 @@ Operationalyst`,
                 className={`px-4 py-1.5 rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 transition cursor-pointer ${
                   isTeleprompterRunning
                     ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
-                    : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'
+                    : 'bg-amber-500 hover:bg-amber-400 text-slate-950'
                 }`}
               >
                 <Play className="w-3.5 h-3.5" />
@@ -662,7 +662,7 @@ Operationalyst`,
               <p className="text-white">
                 Companies already have inventory data... but understanding which items haven’t moved, where value is concentrated, and what deserves attention can still require significant manual analysis.
               </p>
-              <p className="text-emerald-300">
+              <p className="text-amber-300">
                 I’m currently looking for manufacturing teams willing to test our Factory Inventory Audit and give me brutally honest feedback.
               </p>
               <p className="text-amber-300">
@@ -680,7 +680,7 @@ Operationalyst`,
               </div>
 
               <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                <span className="text-emerald-400 font-bold">Visual Cue (Sec 12):</span>
+                <span className="text-amber-400 font-bold">Visual Cue (Sec 12):</span>
                 <p className="text-slate-400 text-[11px] font-sans">
                   Hold up a standard printed Excel stock sheet or point to your laptop screen with the sample audit.
                 </p>
@@ -724,7 +724,7 @@ Operationalyst`,
                   >
                     {copiedId === post.id ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <Check className="w-3.5 h-3.5 text-amber-400" />
                         <span>Copied Post</span>
                       </>
                     ) : (
@@ -762,7 +762,7 @@ Operationalyst`,
               <div key={idx} className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
                   <div className="space-y-0.5">
-                    <span className="text-[10px] font-mono text-emerald-400 uppercase font-bold">
+                    <span className="text-[10px] font-mono text-amber-400 uppercase font-bold">
                       Target Role: {script.role}
                     </span>
                     <h4 className="text-xs sm:text-sm font-bold text-white font-mono">
@@ -776,7 +776,7 @@ Operationalyst`,
                   >
                     {copiedId === `outreach_${idx}` ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <Check className="w-3.5 h-3.5 text-amber-400" />
                         <span>Copied Script</span>
                       </>
                     ) : (

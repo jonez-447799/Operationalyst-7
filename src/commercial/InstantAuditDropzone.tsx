@@ -461,7 +461,7 @@ export const InstantAuditDropzone: React.FC<InstantAuditDropzoneProps> = ({
                 onClick={() => downloadAuditTemplate('instant_dropzone')}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition cursor-pointer"
               >
-                <Download className="w-4 h-4 text-emerald-400" />
+                <Download className="w-4 h-4 text-amber-400" />
                 <span>Download Blank 5-Column CSV Template</span>
               </button>
 
@@ -469,9 +469,9 @@ export const InstantAuditDropzone: React.FC<InstantAuditDropzoneProps> = ({
                 type="button"
                 data-testid="instant-dropzone-download-xlsx-btn"
                 onClick={() => downloadPilotDataKitXlsx()}
-                className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-semibold transition cursor-pointer"
+                className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-500/30 text-amber-300 text-xs sm:text-sm font-semibold transition cursor-pointer"
               >
-                <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
+                <FileSpreadsheet className="w-4 h-4 text-amber-400" />
                 <span>Download 5-Sheet Data Kit (.XLSX)</span>
               </button>
             </div>
@@ -508,7 +508,7 @@ export const InstantAuditDropzone: React.FC<InstantAuditDropzoneProps> = ({
                 Drop your 5-column Tally Prime, SAP, Busy, or Excel <code className="text-blue-300">.csv</code> export here, or <span className="text-blue-400 underline">browse file</span>
               </div>
               <div className="flex items-center gap-1.5 text-xs text-slate-400">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
                 <span>100% local browser execution — your file is parsed in memory and never uploaded automatically.</span>
               </div>
             </div>
@@ -543,12 +543,12 @@ export const InstantAuditDropzone: React.FC<InstantAuditDropzoneProps> = ({
             >
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  <CheckCircle2 className="w-4 h-4 text-amber-400" />
                   <span className="text-sm font-bold text-white">
                     Instant Audit Computed: {activeSourceName} ({auditResult.totalSkus} SKUs Evaluated)
                   </span>
                 </div>
-                <span className="text-xs font-mono text-emerald-300 bg-emerald-950/60 border border-emerald-500/30 px-2.5 py-1 rounded">
+                <span className="text-xs font-mono text-amber-300 bg-amber-950/60 border border-amber-500/30 px-2.5 py-1 rounded">
                   P1 Engine Verified · 22% Annual Carrying Rate
                 </span>
               </div>
@@ -681,7 +681,7 @@ export const InstantAuditDropzone: React.FC<InstantAuditDropzoneProps> = ({
                                   ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
                                   : row.bucket === 'SLOW_MOVING_90_179D'
                                   ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                                  : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                                  : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
                               }`}
                             >
                               {row.daysIdle}d ·{' '}
@@ -702,18 +702,18 @@ export const InstantAuditDropzone: React.FC<InstantAuditDropzoneProps> = ({
               {/* Phase 17: 24/7 Zero-Touch Sandbox-to-Paywall Converter Bar */}
               <div
                 data-testid="instant-self-serve-converter-bar"
-                className="p-4 sm:p-5 rounded-xl bg-slate-950 border border-emerald-500/40 space-y-3.5"
+                className="p-4 sm:p-5 rounded-xl bg-slate-950 border border-amber-500/40 space-y-3.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <div className="text-[11px] font-mono font-bold text-emerald-400 uppercase">
+                    <div className="text-[11px] font-mono font-bold text-amber-400 uppercase">
                       24/7 ZERO-TOUCH AUDIT GENERATOR • FREE 3-SKU EXECUTIVE TEASER + ₹14,999 FULL UNLOCK
                     </div>
                     <h3 className="text-sm sm:text-base font-bold text-white mt-0.5">
                       Want the Full 4-Pillar Plant Audit &amp; 6-Sheet Action Workbook? Generate Your Official Executive Teaser Workspace Instantly
                     </h3>
                   </div>
-                  <span className="px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-mono font-bold">
+                  <span className="px-2.5 py-1 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-mono font-bold">
                     Instant Shareable Walkthrough URL
                   </span>
                 </div>
@@ -758,7 +758,7 @@ export const InstantAuditDropzone: React.FC<InstantAuditDropzoneProps> = ({
                     type="submit"
                     data-testid="instant-self-serve-submit-btn"
                     disabled={selfServeBusy}
-                    className="px-4 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                    className="px-4 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     <span>
                       {selfServeBusy
@@ -801,7 +801,7 @@ export const InstantAuditDropzone: React.FC<InstantAuditDropzoneProps> = ({
                     trackEvent('hero_primary_cta_clicked', { source: 'instant_dropzone_results' });
                     onOpenRequestAuditModal();
                   }}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-md transition cursor-pointer shrink-0"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-bold shadow-md transition cursor-pointer shrink-0"
                 >
                   <span>Get Full 48-Hour Verified Audit &amp; PDF Brief →</span>
                   <ArrowRight className="w-4 h-4" />

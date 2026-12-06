@@ -35,7 +35,7 @@ export const AuditMethodologyTeardown: React.FC<AuditMethodologyTeardownProps> =
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">
+            <span className="text-xs font-mono font-bold text-amber-400 uppercase tracking-widest">
               Demonstrated Forensic Authority · Zero Fluff
             </span>
             <span className="text-slate-600">·</span>
@@ -75,7 +75,7 @@ export const AuditMethodologyTeardown: React.FC<AuditMethodologyTeardownProps> =
             onClick={() => setActiveTab('freight_leak')}
             className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition cursor-pointer ${
               activeTab === 'freight_leak'
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -117,14 +117,14 @@ export const AuditMethodologyTeardown: React.FC<AuditMethodologyTeardownProps> =
 
           <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 font-mono text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <Calculator className="w-4 h-4 text-emerald-400 shrink-0" />
+              <Calculator className="w-4 h-4 text-amber-400 shrink-0" />
               <span className="text-slate-300">
                 Formula: <span className="text-rose-300">DeadStockCost</span> = Σ(SKU_Qty &gt; 180d × Purchase_Rate) + (AnnualCarryingCost% × 0.20)
               </span>
             </div>
             <button
               onClick={onOpenAudit}
-              className="text-emerald-400 hover:text-emerald-300 font-bold underline cursor-pointer shrink-0"
+              className="text-amber-400 hover:text-amber-300 font-bold underline cursor-pointer shrink-0"
             >
               Test with Your Plant Data →
             </button>
@@ -207,14 +207,14 @@ export const AuditMethodologyTeardown: React.FC<AuditMethodologyTeardownProps> =
 
           <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 font-mono text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <Calculator className="w-4 h-4 text-emerald-400 shrink-0" />
+              <Calculator className="w-4 h-4 text-amber-400 shrink-0" />
               <span className="text-slate-300">
-                Formula: <span className="text-emerald-300">FreightLeakage</span> = BilledAmount − (AgreedPerTonneRate × ActualWeight) − LegitimateDetention
+                Formula: <span className="text-amber-300">FreightLeakage</span> = BilledAmount − (AgreedPerTonneRate × ActualWeight) − LegitimateDetention
               </span>
             </div>
             <button
               onClick={onOpenAudit}
-              className="text-emerald-400 hover:text-emerald-300 font-bold underline cursor-pointer shrink-0"
+              className="text-amber-400 hover:text-amber-300 font-bold underline cursor-pointer shrink-0"
             >
               Audit Transporter Invoices →
             </button>

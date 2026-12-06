@@ -320,7 +320,7 @@ export const PlatformTopBar: React.FC<PlatformTopBarProps> = ({
             data-testid="platform-fortnight-badge"
             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-blue-950/70 border border-blue-800/70 text-[11px] font-medium text-blue-200"
           >
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+            <ShieldCheck className="w-3.5 h-3.5 text-amber-400 shrink-0" />
             <span className="font-semibold text-white">Executive Sandbox:</span>
             <Calendar className="w-3 h-3 text-blue-400 shrink-0 ml-0.5" />
             <span>{fortnightLabel}</span>
@@ -396,7 +396,7 @@ export const PlatformTopBar: React.FC<PlatformTopBarProps> = ({
       <div className="bg-slate-900/90 border-t border-slate-800/80 px-4 sm:px-6 py-1.5">
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-emerald-400">{activePlant.name}:</span>
+            <span className="font-semibold text-amber-400">{activePlant.name}:</span>
             <span data-testid="platform-active-plant-summary" className="text-slate-300">
               {activePlant.summaryLine}
             </span>

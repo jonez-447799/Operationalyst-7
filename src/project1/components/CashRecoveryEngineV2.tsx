@@ -216,8 +216,8 @@ export const CashRecoveryEngineV2: React.FC<CashRecoveryEngineV2Props> = ({
             onClick={() => setSubTab('freeze_forecast_ai')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition flex items-center gap-1 ${
               subTab === 'freeze_forecast_ai'
-                ? 'bg-emerald-500 text-neutral-950'
-                : 'text-emerald-600 dark:text-emerald-400 hover:text-neutral-900 dark:hover:text-white'
+                ? 'bg-amber-500 text-neutral-950'
+                : 'text-amber-600 dark:text-amber-400 hover:text-neutral-900 dark:hover:text-white'
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
@@ -295,7 +295,7 @@ export const CashRecoveryEngineV2: React.FC<CashRecoveryEngineV2Props> = ({
                         {formatCurrency(it.closingValue || 0, currency)}
                       </td>
                       <td className="py-2 px-3 font-sans">
-                        <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">
+                        <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30 text-[10px] font-bold">
                           {it.aiStrategy} ➔ {formatCurrency(it.estRecovery, currency)}
                         </span>
                       </td>
@@ -344,7 +344,7 @@ export const CashRecoveryEngineV2: React.FC<CashRecoveryEngineV2Props> = ({
               <h3 className="text-sm font-bold text-neutral-900 dark:text-white">
                 Cash Recovery Tracker (Pending ➔ In Progress ➔ Completed)
               </h3>
-              <span className="text-[10px] font-mono text-emerald-500 font-bold">
+              <span className="text-[10px] font-mono text-amber-500 font-bold">
                 Click status badge to update live recovery ledger
               </span>
             </div>
@@ -358,9 +358,9 @@ export const CashRecoveryEngineV2: React.FC<CashRecoveryEngineV2Props> = ({
                 <div className="text-[10px] text-neutral-400">In Progress (Buyer Bid)</div>
                 <div className="font-black text-amber-400 mt-0.5">{formatCurrency(analytics.recoveryInProgress, currency)}</div>
               </div>
-              <div className="p-2.5 rounded-lg bg-white dark:bg-neutral-900 border border-emerald-500/30">
+              <div className="p-2.5 rounded-lg bg-white dark:bg-neutral-900 border border-amber-500/30">
                 <div className="text-[10px] text-neutral-400">Completed Cash Unlocked</div>
-                <div className="font-black text-emerald-400 mt-0.5">{formatCurrency(analytics.recoveredCompleted, currency)}</div>
+                <div className="font-black text-amber-400 mt-0.5">{formatCurrency(analytics.recoveredCompleted, currency)}</div>
               </div>
             </div>
 
@@ -380,7 +380,7 @@ export const CashRecoveryEngineV2: React.FC<CashRecoveryEngineV2Props> = ({
                     onClick={() => cycleRecoveryStatus(it.id, it.trackerStatus)}
                     className={`px-2.5 py-1 rounded font-mono text-[11px] font-bold cursor-pointer border ${
                       it.trackerStatus === 'Completed'
-                        ? 'bg-emerald-600 text-white border-emerald-500'
+                        ? 'bg-amber-600 text-white border-amber-500'
                         : it.trackerStatus === 'In Progress'
                         ? 'bg-amber-500/20 text-amber-400 border-amber-500/40'
                         : 'bg-rose-500/20 text-rose-400 border-rose-500/40'
@@ -414,7 +414,7 @@ export const CashRecoveryEngineV2: React.FC<CashRecoveryEngineV2Props> = ({
             </div>
 
             <div className="space-y-2">
-              <h4 className="text-xs font-bold uppercase font-mono text-emerald-400">
+              <h4 className="text-xs font-bold uppercase font-mono text-amber-400">
                 Working Capital Recovery Forecast (30 / 60 / 90 Days)
               </h4>
               {[
@@ -427,7 +427,7 @@ export const CashRecoveryEngineV2: React.FC<CashRecoveryEngineV2Props> = ({
                   className="p-2.5 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex items-center justify-between text-xs"
                 >
                   <span className="text-neutral-700 dark:text-neutral-300">{f.horizon}</span>
-                  <span className="font-mono font-black text-emerald-400">
+                  <span className="font-mono font-black text-amber-400">
                     {formatCurrency(Math.round(analytics.totalForecastRecovery * f.share), currency)}
                   </span>
                 </div>
@@ -438,7 +438,7 @@ export const CashRecoveryEngineV2: React.FC<CashRecoveryEngineV2Props> = ({
           {/* P3: AI Recovery Suggestions (Scrap / Liquidate / Bundle / Transfer) */}
           <div className="lg:col-span-7 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-4 space-y-3">
             <h3 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-emerald-400" />
+              <Sparkles className="w-4 h-4 text-amber-400" />
               <span>P3 AI Cash Recovery Engine: Scrap · Liquidate · Bundle · Transfer</span>
             </h3>
             <div className="max-h-64 overflow-y-auto space-y-2">
@@ -449,7 +449,7 @@ export const CashRecoveryEngineV2: React.FC<CashRecoveryEngineV2Props> = ({
                 >
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 font-mono text-[10px] font-bold uppercase">
+                      <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/40 font-mono text-[10px] font-bold uppercase">
                         AI: {it.aiStrategy}
                       </span>
                       <span className="font-bold text-neutral-900 dark:text-white">{it.itemName}</span>
@@ -457,7 +457,7 @@ export const CashRecoveryEngineV2: React.FC<CashRecoveryEngineV2Props> = ({
                     <div className="text-[11px] text-neutral-400">{it.rationale}</div>
                   </div>
                   <div className="text-right font-mono shrink-0">
-                    <div className="text-emerald-400 font-black">
+                    <div className="text-amber-400 font-black">
                       Unlock: {formatCurrency(it.estRecovery, currency)}
                     </div>
                     <div className="text-[10px] text-neutral-500">

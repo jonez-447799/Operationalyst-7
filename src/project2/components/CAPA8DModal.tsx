@@ -127,7 +127,7 @@ export const CAPA8DModal: React.FC<CAPA8DModalProps> = ({
 
             {/* D5 & D6: Permanent Corrective Action */}
             <div className="space-y-1">
-              <span className="font-bold text-emerald-400 uppercase tracking-wide text-[11px] block">
+              <span className="font-bold text-amber-400 uppercase tracking-wide text-[11px] block">
                 D5 &amp; D6: Permanent Corrective Actions (PCA) &amp; Verification
               </span>
               <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-1 text-slate-300 font-mono text-[11px]">
@@ -144,7 +144,7 @@ export const CAPA8DModal: React.FC<CAPA8DModalProps> = ({
               </span>
               <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px]">
                 <div>PFMEA (Process Failure Mode &amp; Effect Analysis) &amp; Control Plan CP-2026-REV4 updated.</div>
-                <div className="text-emerald-400 font-bold">Closed by QA Director: 28 Sep 2026</div>
+                <div className="text-amber-400 font-bold">Closed by QA Director: 28 Sep 2026</div>
               </div>
             </div>
           </div>

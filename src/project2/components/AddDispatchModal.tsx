@@ -92,9 +92,9 @@ export const AddDispatchModal: React.FC<AddDispatchModalProps> = ({
                 setDelayReason('');
                 setNotes('Passed both On-Time & In-Full (Security Gate Out 20 min early)');
               }}
-              className="px-2 py-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded text-[11px] font-medium text-left transition cursor-pointer"
+              className="px-2 py-1.5 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded text-[11px] font-medium text-left transition cursor-pointer"
             >
-              <div className="font-bold text-[10px] text-emerald-400">✓ Test Case 1</div>
+              <div className="font-bold text-[10px] text-amber-400">✓ Test Case 1</div>
               <div className="truncate">OTIF 100% Pass</div>
             </button>
 

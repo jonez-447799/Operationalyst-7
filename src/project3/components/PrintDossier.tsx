@@ -143,7 +143,7 @@ export const PrintDossier: React.FC<PrintDossierProps> = ({
                   <td className="py-2 px-3 font-sans font-medium text-slate-900">{lane.lane}</td>
                   <td className="py-2 px-2 text-right text-slate-500">{lane.km}</td>
                   <td className="py-2 px-2 text-center text-slate-600">{lane.tripsCount}</td>
-                  <td className="py-2 px-3 text-right font-bold text-emerald-700">{formatTonneRate(lane.bestCleanRate)}</td>
+                  <td className="py-2 px-3 text-right font-bold text-amber-700">{formatTonneRate(lane.bestCleanRate)}</td>
                   <td className="py-2 px-3 text-right font-bold text-amber-800">{formatINR(lane.totalRateLeak)}</td>
                   <td className="py-2 px-3 text-right text-rose-800">{formatINR(lane.totalDetention)}</td>
                   <td className="py-2 px-3 text-right font-bold text-slate-900">{formatINR(lane.totalWaste)}</td>
@@ -197,9 +197,9 @@ export const PrintDossier: React.FC<PrintDossierProps> = ({
           </strong>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="bg-white border border-slate-200 p-2.5 rounded">
-              <span className="text-[11px] text-emerald-800 font-bold block">Murugan · 02 Sep</span>
+              <span className="text-[11px] text-amber-800 font-bold block">Murugan · 02 Sep</span>
               <span className="font-mono text-xs block text-slate-700">2,800 kg · Bill ₹4,200 · Wait 0.5h</span>
-              <strong className="font-mono text-emerald-700 block mt-0.5">₹1,484 / tonne (Benchmark)</strong>
+              <strong className="font-mono text-amber-700 block mt-0.5">₹1,484 / tonne (Benchmark)</strong>
             </div>
 
             <div className="bg-white border border-slate-200 p-2.5 rounded">

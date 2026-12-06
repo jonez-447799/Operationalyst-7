@@ -271,7 +271,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500 selection:text-black">
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-black">
       {/* Top Header */}
       <Header
         rules={rules}
@@ -292,8 +292,8 @@ export default function App() {
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5">
         {/* Toast alert */}
         {toastMessage && (
-          <div className="fixed bottom-5 right-5 z-50 bg-slate-900 border border-emerald-500/60 text-emerald-300 px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs font-semibold backdrop-blur-md animate-in fade-in slide-in-from-bottom-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+          <div className="fixed bottom-5 right-5 z-50 bg-slate-900 border border-amber-500/60 text-amber-300 px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs font-semibold backdrop-blur-md animate-in fade-in slide-in-from-bottom-2">
+            <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
             <span>{toastMessage}</span>
           </div>
         )}
@@ -326,11 +326,11 @@ export default function App() {
               onClick={() => setActiveTab('dashboard')}
               className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold border-b-2 transition-all ${
                 activeTab === 'dashboard'
-                  ? 'border-emerald-500 text-white bg-slate-900/50'
+                  ? 'border-amber-500 text-white bg-slate-900/50'
                   : 'border-transparent text-slate-400 hover:text-slate-200'
               }`}
             >
-              <LayoutDashboard className="w-4 h-4 text-emerald-400" />
+              <LayoutDashboard className="w-4 h-4 text-amber-400" />
               <span>Fix This Week (Action Board)</span>
               {summary.linesMismatch > 0 && (
                 <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-rose-950 text-rose-300 font-mono font-bold border border-rose-800">
@@ -343,7 +343,7 @@ export default function App() {
               onClick={() => setActiveTab('countsheet')}
               className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold border-b-2 transition-all ${
                 activeTab === 'countsheet'
-                  ? 'border-emerald-500 text-white bg-slate-900/50'
+                  ? 'border-amber-500 text-white bg-slate-900/50'
                   : 'border-transparent text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -358,7 +358,7 @@ export default function App() {
               onClick={() => setActiveTab('predictive')}
               className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold border-b-2 transition-all ${
                 activeTab === 'predictive'
-                  ? 'border-emerald-500 text-white bg-slate-900/50'
+                  ? 'border-amber-500 text-white bg-slate-900/50'
                   : 'border-transparent text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -368,7 +368,7 @@ export default function App() {
           </div>
 
           <div className="hidden sm:flex items-center gap-2 text-[11px] text-slate-400 font-medium">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-amber-500 inline-block"></span>
             <span>Pre-Shutter Morning Session Active</span>
           </div>
         </div>

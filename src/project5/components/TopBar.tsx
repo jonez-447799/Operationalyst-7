@@ -128,10 +128,10 @@ export const TopBar: React.FC<TopBarProps> = ({
             className={`hidden lg:flex items-center gap-1.5 px-2 py-1 rounded text-[11px] font-mono border ${
               isOffline
                 ? 'bg-amber-950/40 text-amber-300 border-amber-800/60'
-                : 'bg-emerald-950/40 text-emerald-300 border-emerald-800/60'
+                : 'bg-amber-950/40 text-amber-300 border-amber-800/60'
             }`}
           >
-            {isOffline ? <WifiOff className="w-3 h-3" /> : <Wifi className="w-3 h-3 text-emerald-400" />}
+            {isOffline ? <WifiOff className="w-3 h-3" /> : <Wifi className="w-3 h-3 text-amber-400" />}
             <span>{isOffline ? 'Offline Cache' : 'Live Gateway'}</span>
           </div>
 

@@ -465,7 +465,7 @@ export const FactoryAuditModal: React.FC<FactoryAuditModalProps> = ({
         <div className="flex items-start justify-between border-b border-slate-800 pb-3">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 text-[10px] font-mono font-bold uppercase tracking-wider">
+              <span className="px-2.5 py-0.5 rounded-md bg-amber-500/10 text-amber-300 border border-amber-500/30 text-[10px] font-mono font-bold uppercase tracking-wider">
                 FOUNDER-LED 48-HOUR PILOT AUDIT
               </span>
               {diagnosticAttachment && (
@@ -488,7 +488,7 @@ export const FactoryAuditModal: React.FC<FactoryAuditModalProps> = ({
             </p>
             <p
               data-testid="modal-teaser-pricing-clarity"
-              className="text-[11px] font-mono text-emerald-300 pt-0.5"
+              className="text-[11px] font-mono text-amber-300 pt-0.5"
             >
               Every approved submission receives a <strong>Free 3-SKU Diagnostic Teaser &amp; Executive Exposure Summary</strong> upfront, with an optional <strong>₹14,999 Full Plant Audit &amp; 6-Sheet Action Workbook</strong> unlock.
             </p>
@@ -506,20 +506,20 @@ export const FactoryAuditModal: React.FC<FactoryAuditModalProps> = ({
         </div>
 
         {/* Explicit Confidentiality & No-File-Upload Boundary Banner */}
-        <div className="p-3.5 rounded-xl bg-slate-950 border border-emerald-500/30 space-y-2">
+        <div className="p-3.5 rounded-xl bg-slate-950 border border-amber-500/30 space-y-2">
           <div className="flex items-start gap-3">
-            <FileLock2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+            <FileLock2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
             <p className="text-xs text-slate-200 leading-relaxed">
-              <strong className="text-emerald-300">No File Upload in Step 1:</strong> Submit this 30-second form to immediately download <code className="font-mono text-emerald-300">Operationalyst_5_Column_Audit_Template.csv</code>.
+              <strong className="text-amber-300">No File Upload in Step 1:</strong> Submit this 30-second form to immediately download <code className="font-mono text-amber-300">Operationalyst_5_Column_Audit_Template.csv</code>.
             </p>
           </div>
           <div
             data-testid="modal-plain-english-privacy-banner"
-            className="pt-2 border-t border-slate-800/80 flex items-start gap-2.5 text-[11px] text-emerald-200 leading-relaxed"
+            className="pt-2 border-t border-slate-800/80 flex items-start gap-2.5 text-[11px] text-amber-200 leading-relaxed"
           >
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+            <ShieldCheck className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
             <span>
-              <strong className="text-emerald-300">Plain-English Privacy Guarantee:</strong> Strip vendor and customer names before sending. Reviewed only by founder C. Jones Snowin and purged within 14 days (or immediately after your call) with a cryptographic Deletion Certificate (<code className="font-mono text-emerald-300">DELCERT-...</code>).
+              <strong className="text-amber-300">Plain-English Privacy Guarantee:</strong> Strip vendor and customer names before sending. Reviewed only by founder C. Jones Snowin and purged within 14 days (or immediately after your call) with a cryptographic Deletion Certificate (<code className="font-mono text-amber-300">DELCERT-...</code>).
             </span>
           </div>
         </div>
@@ -527,23 +527,23 @@ export const FactoryAuditModal: React.FC<FactoryAuditModalProps> = ({
         {/* Confirmation Screen on 201 Created */}
         {submittedLeadId ? (
           <div className="space-y-5 py-2 animate-in fade-in duration-200">
-            <div className="p-5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-3">
+            <div className="p-5 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div
                   data-testid="modal-auto-download-confirmation"
-                  className="flex items-center gap-2 text-emerald-400 font-bold text-sm"
+                  className="flex items-center gap-2 text-amber-400 font-bold text-sm"
                 >
                   <CheckCircle2 className="w-5 h-5 shrink-0" />
                   <span>
                     Audit Request Received &amp; Template Downloaded — Check your downloads for{' '}
-                    <code className="font-mono text-emerald-300">
+                    <code className="font-mono text-amber-300">
                       Operationalyst_5_Column_Audit_Template.csv
                     </code>
                   </span>
                 </div>
                 <span
                   data-testid="pilot-lead-reference-id"
-                  className="px-3 py-1 rounded-md bg-slate-950 border border-emerald-500/40 text-emerald-300 font-mono font-bold text-xs"
+                  className="px-3 py-1 rounded-md bg-slate-950 border border-amber-500/40 text-amber-300 font-mono font-bold text-xs"
                 >
                   Reference ID: {submittedLeadId}
                 </span>
@@ -565,15 +565,15 @@ export const FactoryAuditModal: React.FC<FactoryAuditModalProps> = ({
               </div>
               <ol className="space-y-2.5 text-slate-300">
                 <li className="flex items-start gap-2.5">
-                  <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono font-bold text-[11px] shrink-0">
+                  <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono font-bold text-[11px] shrink-0">
                     1. 5-Column Export
                   </span>
                   <span>
-                    Open <code className="font-mono text-emerald-300">Operationalyst_5_Column_Audit_Template.csv</code> (Part_ID, Part_Description, Closing_Stock_Qty, Unit_Cost_INR, Last_Movement_Date) and strip vendor/customer names.
+                    Open <code className="font-mono text-amber-300">Operationalyst_5_Column_Audit_Template.csv</code> (Part_ID, Part_Description, Closing_Stock_Qty, Unit_Cost_INR, Last_Movement_Date) and strip vendor/customer names.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono font-bold text-[11px] shrink-0">
+                  <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono font-bold text-[11px] shrink-0">
                     2. Founder Outreach
                   </span>
                   <span>
@@ -581,7 +581,7 @@ export const FactoryAuditModal: React.FC<FactoryAuditModalProps> = ({
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono font-bold text-[11px] shrink-0">
+                  <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono font-bold text-[11px] shrink-0">
                     3. 48-Hour Findings Walkthrough
                   </span>
                   <span>
@@ -596,9 +596,9 @@ export const FactoryAuditModal: React.FC<FactoryAuditModalProps> = ({
                   type="button"
                   data-testid="download-template-again-btn"
                   onClick={() => downloadAuditTemplate('audit_modal_redownload')}
-                  className="px-3.5 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-mono font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-mono font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                  <Download className="w-3.5 h-3.5 text-emerald-400" />
+                  <Download className="w-3.5 h-3.5 text-amber-400" />
                   <span>Download 5-Column Template Again (.CSV / Excel)</span>
                 </button>
                 <button
@@ -620,14 +620,14 @@ export const FactoryAuditModal: React.FC<FactoryAuditModalProps> = ({
             <div className="flex items-center justify-between pt-2">
               <a
                 href={buildFallbackMailtoUrl()}
-                className="text-xs font-mono text-slate-400 hover:text-emerald-300 underline"
+                className="text-xs font-mono text-slate-400 hover:text-amber-300 underline"
               >
                 Direct Founder Desk (C. Jones Snowin)
               </a>
               <button
                 type="button"
                 onClick={handleResetAndClose}
-                className="px-5 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs cursor-pointer transition shadow"
+                className="px-5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer transition shadow"
               >
                 Done &amp; Close
               </button>
@@ -695,7 +695,7 @@ export const FactoryAuditModal: React.FC<FactoryAuditModalProps> = ({
                   onFocus={() => handleFieldFocus('name_field')}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="e.g., Rajesh Kumar — Plant Head"
-                  className="w-full px-3 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-xs"
+                  className="w-full px-3 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 text-xs"
                 />
                 {fieldErrors.fullName && (
                   <p className="text-rose-400 text-[11px]">{fieldErrors.fullName}</p>
@@ -720,7 +720,7 @@ export const FactoryAuditModal: React.FC<FactoryAuditModalProps> = ({
                   onFocus={() => handleFieldFocus('company_field')}
                   onChange={(e) => setCompanyName(e.target.value)}
                   placeholder="e.g., Apex Auto Components Pvt Ltd"
-                  className="w-full px-3 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-xs"
+                  className="w-full px-3 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 text-xs"
                 />
                 {fieldErrors.companyName && (
                   <p className="text-rose-400 text-[11px]">{fieldErrors.companyName}</p>
@@ -746,7 +746,7 @@ export const FactoryAuditModal: React.FC<FactoryAuditModalProps> = ({
                   onFocus={() => handleFieldFocus('contact_field')}
                   onChange={(e) => setWorkEmail(e.target.value)}
                   placeholder="rajesh@apexengineering.in or +91 98400 12345"
-                  className="w-full px-3 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-xs"
+                  className="w-full px-3 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 text-xs"
                 />
                 {fieldErrors.workEmail && (
                   <p className="text-rose-400 text-[11px]">{fieldErrors.workEmail}</p>
@@ -767,7 +767,7 @@ export const FactoryAuditModal: React.FC<FactoryAuditModalProps> = ({
                   value={erpSystem}
                   onFocus={() => handleFieldFocus('erp_field')}
                   onChange={(e) => setErpSystem(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-emerald-500 text-xs"
+                  className="w-full px-3 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-amber-500 text-xs"
                 >
                   <option value="Tally Prime / Tally ERP 9">Tally Prime / Tally.ERP9</option>
                   <option value="SAP (B1 / S4 / ECC)">SAP B1 / S4HANA / ECC</option>
@@ -790,7 +790,7 @@ export const FactoryAuditModal: React.FC<FactoryAuditModalProps> = ({
                 data-testid="toggle-modal-full-details"
                 aria-expanded={showFullDetails}
                 onClick={() => setShowFullDetails((prev) => !prev)}
-                className="text-xs font-mono text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5 cursor-pointer"
+                className="text-xs font-mono text-amber-400 hover:text-amber-300 inline-flex items-center gap-1.5 cursor-pointer"
               >
                 {showFullDetails ? (
                   <>
@@ -812,7 +812,7 @@ export const FactoryAuditModal: React.FC<FactoryAuditModalProps> = ({
               <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
                 <label
                   htmlFor="pilot-buyer-persona"
-                  className="font-mono font-bold text-[11px] text-emerald-400 uppercase tracking-wider flex items-center gap-1.5"
+                  className="font-mono font-bold text-[11px] text-amber-400 uppercase tracking-wider flex items-center gap-1.5"
                 >
                   <Users className="w-3.5 h-3.5" />
                   <span>Your Operational Seat / Perspective</span>
@@ -823,7 +823,7 @@ export const FactoryAuditModal: React.FC<FactoryAuditModalProps> = ({
                   data-testid="modal-buyer-persona-select"
                   value={buyerPersona}
                   onChange={(e) => setBuyerPersona(e.target.value as BuyerPersona)}
-                  className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-emerald-500 text-xs font-medium"
+                  className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-amber-500 text-xs font-medium"
                 >
                   {BUYER_PERSONA_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -852,7 +852,7 @@ export const FactoryAuditModal: React.FC<FactoryAuditModalProps> = ({
                     value={phoneOrWhatsapp}
                     onChange={(e) => setPhoneOrWhatsapp(e.target.value)}
                     placeholder="+91 98400 12345"
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-xs"
+                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 text-xs"
                   />
                   {fieldErrors.phoneOrWhatsapp && (
                     <p className="text-rose-400 text-[11px]">{fieldErrors.phoneOrWhatsapp}</p>
@@ -871,7 +871,7 @@ export const FactoryAuditModal: React.FC<FactoryAuditModalProps> = ({
                     value={roleTitle}
                     onChange={(e) => setRoleTitle(e.target.value)}
                     placeholder="e.g. Managing Director / Plant Head / Materials Head"
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-xs"
+                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 text-xs"
                   />
                   {fieldErrors.roleTitle && (
                     <p className="text-rose-400 text-[11px]">{fieldErrors.roleTitle}</p>
@@ -890,7 +890,7 @@ export const FactoryAuditModal: React.FC<FactoryAuditModalProps> = ({
                     value={plantLocation}
                     onChange={(e) => setPlantLocation(e.target.value)}
                     placeholder="e.g. Ambattur SIDCO, Chennai / Chakan, Pune"
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-xs"
+                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 text-xs"
                   />
                   {fieldErrors.plantLocation && (
                     <p className="text-rose-400 text-[11px]">{fieldErrors.plantLocation}</p>
@@ -909,7 +909,7 @@ export const FactoryAuditModal: React.FC<FactoryAuditModalProps> = ({
                     value={approxSkuCount}
                     onChange={(e) => setApproxSkuCount(e.target.value)}
                     placeholder="e.g. 1,500–8,000 SKUs (or ₹2 Cr – ₹10 Cr)"
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-xs"
+                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 text-xs"
                   />
                   {fieldErrors.approxSkuCount && (
                     <p className="text-rose-400 text-[11px]">{fieldErrors.approxSkuCount}</p>
@@ -928,7 +928,7 @@ export const FactoryAuditModal: React.FC<FactoryAuditModalProps> = ({
                     value={primaryChallenge}
                     onChange={(e) => setPrimaryChallenge(e.target.value)}
                     placeholder="e.g. Non-moving raw material and slow-moving spares accumulating across stores; need SKU-level ageing priority before quarterly review."
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-xs resize-none"
+                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 text-xs resize-none"
                   />
                   {fieldErrors.primaryChallenge && (
                     <p className="text-rose-400 text-[11px]">{fieldErrors.primaryChallenge}</p>
@@ -946,7 +946,7 @@ export const FactoryAuditModal: React.FC<FactoryAuditModalProps> = ({
                   type="checkbox"
                   checked={consentConfirmed}
                   onChange={(e) => setConsentConfirmed(e.target.checked)}
-                  className="mt-0.5 accent-emerald-500 rounded cursor-pointer"
+                  className="mt-0.5 accent-amber-500 rounded cursor-pointer"
                 />
                 <span className="text-[11px] leading-relaxed">
                   I confirm that I am requesting a 48-Hour Pilot Factory Inventory Audit and consent to being contacted by founder C. Jones Snowin regarding audit scope and data handling.
@@ -960,7 +960,7 @@ export const FactoryAuditModal: React.FC<FactoryAuditModalProps> = ({
             {/* Footer Action Bar */}
             <div className="border-t border-slate-800 pt-3 flex flex-col sm:flex-row items-center justify-between gap-3">
               <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-mono">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <ShieldCheck className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                 <span>Auto-downloads 5-column CSV template · Direct founder review</span>
               </div>
               <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -975,7 +975,7 @@ export const FactoryAuditModal: React.FC<FactoryAuditModalProps> = ({
                   type="submit"
                   data-testid="submit-pilot-audit-btn"
                   disabled={submitting}
-                  className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold flex items-center justify-center gap-1.5 cursor-pointer transition shadow disabled:opacity-50"
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold flex items-center justify-center gap-1.5 cursor-pointer transition shadow disabled:opacity-50"
                 >
                   {submitting ? (
                     <>

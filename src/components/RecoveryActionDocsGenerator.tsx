@@ -323,11 +323,11 @@ Credit Control & MD Office — ${clientName}`,
   };
 
   return (
-    <div className="bg-slate-900 border border-emerald-500/40 rounded-2xl p-5 sm:p-6 space-y-5 shadow-2xl">
+    <div className="bg-slate-900 border border-amber-500/40 rounded-2xl p-5 sm:p-6 space-y-5 shadow-2xl">
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-mono uppercase font-bold">
+          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px] font-mono uppercase font-bold">
             <FileText className="w-3.5 h-3.5" />
             <span>1-Click Live Cash-Recovery Execution Documents (Why Clients Keep Paying You)</span>
           </div>
@@ -342,7 +342,7 @@ Credit Control & MD Office — ${clientName}`,
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             onClick={handleCopyDoc}
-            className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-2 shadow-lg cursor-pointer transition"
+            className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold flex items-center gap-2 shadow-lg cursor-pointer transition"
           >
             {copiedDoc ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
             <span>{copiedDoc ? 'Copied Directive!' : 'Copy for WhatsApp / Email'}</span>
@@ -372,7 +372,7 @@ Credit Control & MD Office — ${clientName}`,
             <Scale className="w-3.5 h-3.5" />
           </div>
           <div className="text-xs font-bold mt-1">Transporter Debit Note</div>
-          <div className="text-[11px] font-mono text-emerald-400 mt-1">
+          <div className="text-[11px] font-mono text-amber-400 mt-1">
             Claim: {formatCurrency(liveData.p3Audit.totals.totalLeak, 'INR')}
           </div>
         </button>
@@ -417,16 +417,16 @@ Credit Control & MD Office — ${clientName}`,
           onClick={() => setActiveDoc('p2_gate_directive')}
           className={`p-3 rounded-xl border text-left transition cursor-pointer ${
             activeDoc === 'p2_gate_directive'
-              ? 'bg-emerald-500/20 border-emerald-400 text-white shadow-md'
+              ? 'bg-amber-500/20 border-amber-400 text-white shadow-md'
               : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
           }`}
         >
-          <div className="flex items-center justify-between text-[10px] font-mono uppercase text-emerald-300 font-bold">
+          <div className="flex items-center justify-between text-[10px] font-mono uppercase text-amber-300 font-bold">
             <span>P2 Execution Doc</span>
             <Truck className="w-3.5 h-3.5" />
           </div>
           <div className="text-xs font-bold mt-1">Gate &amp; QC Cutoff SOP</div>
-          <div className="text-[11px] font-mono text-emerald-400 mt-1">
+          <div className="text-[11px] font-mono text-amber-400 mt-1">
             OTIF: {liveData.p2Summary.otifPercent}%
           </div>
         </button>
@@ -457,7 +457,7 @@ Credit Control & MD Office — ${clientName}`,
             <div className="text-xs font-bold text-white">{generatedDocument.title}</div>
             <div className="text-[11px] text-slate-400 font-mono">{generatedDocument.recipient}</div>
           </div>
-          <span className="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-xs font-bold">
+          <span className="px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mono text-xs font-bold">
             Impact: {generatedDocument.recoveryAmount}
           </span>
         </div>

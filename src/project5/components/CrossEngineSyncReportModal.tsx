@@ -180,7 +180,7 @@ export const CrossEngineSyncReportModal: React.FC<CrossEngineSyncReportModalProp
 
   const getHealthBadge = (score: number) => {
     if (score >= 85) {
-      return { label: '🟢 Healthy', cls: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' };
+      return { label: '🟢 Healthy', cls: 'bg-amber-500/20 text-amber-300 border-amber-500/40' };
     }
     if (score >= 65) {
       return { label: '🟡 Warning', cls: 'bg-amber-500/20 text-amber-300 border-amber-500/40' };
@@ -204,7 +204,7 @@ export const CrossEngineSyncReportModal: React.FC<CrossEngineSyncReportModalProp
                 <Layers className="w-3 h-3 text-indigo-400" />
                 <span>P1 ↔ P2 ↔ P3 ↔ P4 ↔ P5 Cross-Engine Bridge</span>
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-mono font-bold">
+              <span className="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-mono font-bold">
                 Live State Snapshot
               </span>
             </div>
@@ -233,7 +233,7 @@ export const CrossEngineSyncReportModal: React.FC<CrossEngineSyncReportModalProp
               className="min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold font-mono flex items-center justify-center gap-1.5 cursor-pointer transition touch-manipulation active:scale-[0.98]"
               title="Copy complete 5-engine executive briefing to clipboard"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? <Check className="w-3.5 h-3.5 text-amber-400" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? 'Copied Dossier!' : 'Copy Dossier'}</span>
             </button>
 
@@ -257,7 +257,7 @@ export const CrossEngineSyncReportModal: React.FC<CrossEngineSyncReportModalProp
         </div>
 
         {/* 1-Click Update Banner / CTA */}
-        <div className="p-3.5 sm:p-4 rounded-xl bg-gradient-to-r from-indigo-950/80 via-slate-900 to-emerald-950/80 border border-indigo-500/40 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 shadow-lg">
+        <div className="p-3.5 sm:p-4 rounded-xl bg-gradient-to-r from-indigo-950/80 via-slate-900 to-amber-950/80 border border-indigo-500/40 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 shadow-lg">
           <div className="space-y-0.5">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-amber-400 animate-pulse" />
@@ -276,8 +276,8 @@ export const CrossEngineSyncReportModal: React.FC<CrossEngineSyncReportModalProp
               disabled={isSyncing}
               className={`min-h-[44px] px-4 py-2.5 rounded-xl font-mono font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer shadow-md touch-manipulation active:scale-[0.98] ${
                 applied
-                  ? 'bg-emerald-500 text-slate-950 font-black ring-2 ring-emerald-300'
-                  : 'bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black'
+                  ? 'bg-amber-500 text-slate-950 font-black ring-2 ring-amber-300'
+                  : 'bg-gradient-to-r from-amber-500 to-teal-400 hover:from-amber-400 hover:to-teal-300 text-slate-950 font-black'
               }`}
             >
               {isSyncing ? (
@@ -299,8 +299,8 @@ export const CrossEngineSyncReportModal: React.FC<CrossEngineSyncReportModalProp
         </div>
 
         {applied && (
-          <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-bold flex items-center gap-2 animate-in fade-in duration-200">
-            <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+          <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-mono font-bold flex items-center gap-2 animate-in fade-in duration-200">
+            <Check className="w-4 h-4 text-amber-400 shrink-0" />
             <span>
               All 5 engines synced! The Monday Control Tower is now running on live operational numbers with re-calibrated action items and executive synthesis.
             </span>
@@ -312,7 +312,7 @@ export const CrossEngineSyncReportModal: React.FC<CrossEngineSyncReportModalProp
           <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
             <div className="flex items-center justify-between text-slate-400 text-[10px] uppercase">
               <span>Overall Factory Health</span>
-              <Activity className="w-3.5 h-3.5 text-emerald-400" />
+              <Activity className="w-3.5 h-3.5 text-amber-400" />
             </div>
             <div className="text-xl sm:text-2xl font-black text-white mt-1">
               {metrics.operationsHealthScore}/100
@@ -340,7 +340,7 @@ export const CrossEngineSyncReportModal: React.FC<CrossEngineSyncReportModalProp
               <span>Customer Gate OTIF</span>
               <Clock className="w-3.5 h-3.5 text-cyan-400" />
             </div>
-            <div className={`text-xl sm:text-2xl font-black mt-1 ${metrics.otifPercent >= 90 ? 'text-emerald-400' : metrics.otifPercent >= 75 ? 'text-amber-400' : 'text-rose-400'}`}>
+            <div className={`text-xl sm:text-2xl font-black mt-1 ${metrics.otifPercent >= 90 ? 'text-amber-400' : metrics.otifPercent >= 75 ? 'text-amber-400' : 'text-rose-400'}`}>
               {metrics.otifPercent}%
             </div>
             <div className="text-[10px] text-slate-400 mt-0.5">
@@ -402,7 +402,7 @@ export const CrossEngineSyncReportModal: React.FC<CrossEngineSyncReportModalProp
                 <div className="space-y-1 text-xs text-slate-300 font-mono border-t border-slate-800/80 pt-2">
                   <div className="flex justify-between">
                     <span className="text-slate-400">Recoverable Cash:</span>
-                    <span className="font-bold text-emerald-400">{formatINR(metrics.cashRecoveryPotential)}</span>
+                    <span className="font-bold text-amber-400">{formatINR(metrics.cashRecoveryPotential)}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-400">A-Class Dead (&gt;180d):</span>
@@ -494,12 +494,12 @@ export const CrossEngineSyncReportModal: React.FC<CrossEngineSyncReportModalProp
             </div>
 
             {/* ENGINE 3: P3 Profit Protection */}
-            <div className="p-4 rounded-xl bg-slate-950 border border-emerald-500/40 flex flex-col justify-between space-y-3 shadow-md hover:border-emerald-400 transition">
+            <div className="p-4 rounded-xl bg-slate-950 border border-amber-500/40 flex flex-col justify-between space-y-3 shadow-md hover:border-amber-400 transition">
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                    <span className="text-xs font-bold text-emerald-300 uppercase tracking-wide">
+                    <span className="w-2 h-2 rounded-full bg-amber-400"></span>
+                    <span className="text-xs font-bold text-amber-300 uppercase tracking-wide">
                       P3 • Profit Protection
                     </span>
                   </div>
@@ -512,7 +512,7 @@ export const CrossEngineSyncReportModal: React.FC<CrossEngineSyncReportModalProp
                   <div className="text-xl font-black text-white font-mono">
                     {formatINR(metrics.freightLeakage)}
                   </div>
-                  <div className="text-xs text-emerald-300 font-medium">
+                  <div className="text-xs text-amber-300 font-medium">
                     Freight Leakage Detected
                   </div>
                 </div>
@@ -528,7 +528,7 @@ export const CrossEngineSyncReportModal: React.FC<CrossEngineSyncReportModalProp
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-400">Recovered Claims:</span>
-                    <span className="font-bold text-emerald-400">{formatINR(metrics.recoveredFreight)}</span>
+                    <span className="font-bold text-amber-400">{formatINR(metrics.recoveredFreight)}</span>
                   </div>
                   <div className="flex justify-between truncate">
                     <span className="text-slate-400">Worst Transporter:</span>
@@ -544,7 +544,7 @@ export const CrossEngineSyncReportModal: React.FC<CrossEngineSyncReportModalProp
                     onClose();
                     onJumpToEngine?.('p3');
                   }}
-                  className="min-h-[44px] sm:min-h-0 px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-500/40 text-[11px] font-bold flex items-center gap-1 cursor-pointer transition touch-manipulation"
+                  className="min-h-[44px] sm:min-h-0 px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40 text-[11px] font-bold flex items-center gap-1 cursor-pointer transition touch-manipulation"
                 >
                   <span>Open P3</span>
                   <ArrowRight className="w-3 h-3" />
@@ -685,7 +685,7 @@ export const CrossEngineSyncReportModal: React.FC<CrossEngineSyncReportModalProp
         {/* Footer Actions */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-800 text-xs text-slate-400 no-print">
           <div className="flex items-center gap-2 text-center sm:text-left">
-            <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 hidden sm:inline" />
+            <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0 hidden sm:inline" />
             <span>
               Real-time audit bridge verified across LocalStorage, Tally CSV models, and active factory plant calibrations.
             </span>

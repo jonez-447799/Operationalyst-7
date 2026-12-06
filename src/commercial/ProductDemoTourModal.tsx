@@ -267,7 +267,7 @@ export const ProductDemoTourModal: React.FC<ProductDemoTourModalProps> = ({
               <ul className="space-y-1.5 text-xs text-slate-300">
                 {chapter.bulletPoints.map((pt, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
                     <span>{pt}</span>
                   </li>
                 ))}
@@ -356,7 +356,7 @@ export const ProductDemoTourModal: React.FC<ProductDemoTourModalProps> = ({
                 onClose();
                 onOpenAuditModal();
               }}
-              className="min-h-[44px] sm:min-h-0 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer transition shadow-md touch-manipulation active:scale-95"
+              className="min-h-[44px] sm:min-h-0 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-teal-400 hover:from-amber-400 hover:to-teal-300 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer transition shadow-md touch-manipulation active:scale-95"
             >
               <span>Get Free Factory Audit</span>
               <ArrowRight className="w-4 h-4" />

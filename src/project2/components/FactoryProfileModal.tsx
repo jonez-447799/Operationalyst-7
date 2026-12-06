@@ -107,7 +107,7 @@ export const FactoryProfileModal: React.FC<FactoryProfileModalProps> = ({
             onClick={() => setActiveTab('pricing')}
             className={`px-4 py-2 text-xs font-semibold border-b-2 transition cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'pricing'
-                ? 'border-emerald-500 text-emerald-400'
+                ? 'border-amber-500 text-amber-400'
                 : 'border-transparent text-slate-400 hover:text-white'
             }`}
           >
@@ -119,8 +119,8 @@ export const FactoryProfileModal: React.FC<FactoryProfileModalProps> = ({
         {/* Content Body */}
         <div className="p-6 overflow-y-auto space-y-4 flex-1">
           {saveToast && (
-            <div className="p-3 bg-emerald-500/20 border border-emerald-500/50 rounded-xl text-xs font-mono font-bold text-emerald-300 flex items-center gap-2">
-              <Check className="w-4 h-4 text-emerald-400" />
+            <div className="p-3 bg-amber-500/20 border border-amber-500/50 rounded-xl text-xs font-mono font-bold text-amber-300 flex items-center gap-2">
+              <Check className="w-4 h-4 text-amber-400" />
               <span>Factory branding updated successfully across all dashboards!</span>
             </div>
           )}
@@ -181,14 +181,14 @@ export const FactoryProfileModal: React.FC<FactoryProfileModalProps> = ({
 
                 <div>
                   <label className="text-xs font-semibold text-slate-300 block mb-1 flex items-center gap-1">
-                    <Phone className="w-3.5 h-3.5 text-emerald-400" />
+                    <Phone className="w-3.5 h-3.5 text-amber-400" />
                     <span>Plant Head WhatsApp (For Alert Digests):</span>
                   </label>
                   <input
                     type="text"
                     value={formData.managerPhone}
                     onChange={e => setFormData({ ...formData, managerPhone: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white font-mono focus:border-emerald-400 focus:outline-none"
+                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white font-mono focus:border-amber-400 focus:outline-none"
                   />
                 </div>
 
@@ -353,11 +353,11 @@ export const FactoryProfileModal: React.FC<FactoryProfileModalProps> = ({
                 {/* Enterprise */}
                 <div className={`p-4 rounded-xl border flex flex-col justify-between ${
                   formData.planTier === 'Enterprise'
-                    ? 'border-emerald-500 bg-emerald-950/20'
+                    ? 'border-amber-500 bg-amber-950/20'
                     : 'border-slate-800 bg-slate-950'
                 }`}>
                   <div>
-                    <span className="text-xs font-bold text-emerald-400 uppercase">Enterprise ERP</span>
+                    <span className="text-xs font-bold text-amber-400 uppercase">Enterprise ERP</span>
                     <div className="text-2xl font-black text-white mt-1">
                       ₹{(formData.monthlyPriceEnterprise ?? 9999).toLocaleString('en-IN')} <span className="text-xs font-normal text-slate-400">/mo</span>
                     </div>

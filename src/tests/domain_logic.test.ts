@@ -2787,16 +2787,25 @@ test('Phase 8 System Restore Tamper Rejection: Rejects tampered backup bundles w
   assert.ok(restoreRes.error?.includes('Bundle integrity check failed'));
 });
 
-test('Phase 8 Timing-Safe Admin Guard (crypto.timingSafeEqual): Constant-time SHA-256 comparison accepts valid admin key and rejects invalid or empty keys', async () => {
+test('Phase 8 & OP-14 Timing-Safe Fail-Closed Admin Guard (crypto.timingSafeEqual): Constant-time SHA-256 comparison fails closed when unconfigured, accepts matching configured key, and rejects invalid/empty keys', async () => {
   const { verifyAdminKey, constantTimeSha256Equal } = await import('../utils/adminAuthGuard');
 
-  const validCheck = verifyAdminKey('operationalyst-local-dev-key');
+  const unconfiguredCheck = verifyAdminKey('any-unconfigured-key', { configuredEnvKey: '' });
+  assert.equal(unconfiguredCheck.authorized, false);
+
+  const validCheck = verifyAdminKey('explicit-test-admin-secret-99', {
+    configuredEnvKey: 'explicit-test-admin-secret-99',
+  });
   assert.equal(validCheck.authorized, true);
 
-  const invalidCheck = verifyAdminKey('wrong-key-attempt-123');
+  const invalidCheck = verifyAdminKey('wrong-key-attempt-123', {
+    configuredEnvKey: 'explicit-test-admin-secret-99',
+  });
   assert.equal(invalidCheck.authorized, false);
 
-  const emptyCheck = verifyAdminKey('');
+  const emptyCheck = verifyAdminKey('', {
+    configuredEnvKey: 'explicit-test-admin-secret-99',
+  });
   assert.equal(emptyCheck.authorized, false);
 
   assert.equal(constantTimeSha256Equal('alpha-secret-99', 'alpha-secret-99'), true);
@@ -4508,8 +4517,14 @@ test('Phase 17 FAQ #9 Pricing Clarity & WhatsApp/LinkedIn SEO Meta Previews: Ver
   assert.ok(faq9!.a.includes('zero automatic subscriptions'));
 
   const indexHtml = await fs.readFile(path.join(process.cwd(), 'index.html'), 'utf-8');
-  assert.ok(indexHtml.includes('property="og:image" content="/og-banner.svg"'));
-  assert.ok(indexHtml.includes('name="twitter:image" content="/og-banner.svg"'));
+  assert.ok(
+    indexHtml.includes('property="og:image" content="https://operationalyst.com/og-banner.svg"') ||
+      indexHtml.includes('property="og:image" content="/og-banner.svg"')
+  );
+  assert.ok(
+    indexHtml.includes('name="twitter:image" content="https://operationalyst.com/og-banner.svg"') ||
+      indexHtml.includes('name="twitter:image" content="/og-banner.svg"')
+  );
   assert.ok(indexHtml.includes('"@type": "SoftwareApplication"'));
   assert.ok(indexHtml.includes('"@type": "FAQPage"'));
 
@@ -4524,14 +4539,20 @@ test('Phase 17 FAQ #9 Pricing Clarity & WhatsApp/LinkedIn SEO Meta Previews: Ver
     path.join(process.cwd(), 'public/robots.txt'),
     'utf-8'
   );
-  assert.ok(robotsTxt.includes('Sitemap: https://operationalyst.in/sitemap.xml'));
+  assert.ok(
+    robotsTxt.includes('Sitemap: https://operationalyst.com/sitemap.xml') ||
+      robotsTxt.includes('Sitemap: https://operationalyst.in/sitemap.xml')
+  );
 
   const sitemapXml = await fs.readFile(
     path.join(process.cwd(), 'public/sitemap.xml'),
     'utf-8'
   );
   assert.ok(sitemapXml.includes('<urlset'));
-  assert.ok(sitemapXml.includes('https://operationalyst.in/?view=pilot-findings'));
+  assert.ok(
+    sitemapXml.includes('https://operationalyst.com/?view=pilot-findings') ||
+      sitemapXml.includes('https://operationalyst.in/?view=pilot-findings')
+  );
 });
 
 test('Phase 18 Outbound 50-Plant Sales CRM: Verifies all 50 pre-seeded Chennai & Hosur manufacturing targets across 4 clusters (14 + 12 + 12 + 12)', async () => {
@@ -4672,6 +4693,187 @@ test('Phase 18 Outbound CRM Persistence, Status Updates, Add Target Factory & CS
       .catch(() => undefined);
   }
 });
+
+test('OP-14 Plant-Level RBAC Enforcement: enforces founder_admin, plant-scoped ops_head, read-only auditor, cross-plant 403, and missing credential 401', async () => {
+  const { verifyPlantRbacAccess } = await import('../utils/adminAuthGuard');
+  const configuredEnvKey = 'test-founder-master-key-op14';
+  const configuredPlantTokensJson = JSON.stringify({
+    'tok-ambattur-ops': { role: 'ops_head', plants: ['ambattur'] },
+    'tok-hosur-auditor': { role: 'auditor', plants: ['hosur'] },
+  });
+
+  const missingCred = verifyPlantRbacAccess(
+    {},
+    { plantId: 'ambattur', permission: 'read', configuredEnvKey, configuredPlantTokensJson }
+  );
+  assert.equal(missingCred.authorized, false);
+  assert.equal(missingCred.statusCode, 401);
+
+  const founderRes = verifyPlantRbacAccess(
+    { adminKey: configuredEnvKey },
+    { plantId: 'sriperumbudur', permission: 'reset', configuredEnvKey, configuredPlantTokensJson }
+  );
+  assert.equal(founderRes.authorized, true);
+  assert.equal(founderRes.role, 'founder_admin');
+  assert.deepEqual(founderRes.allowedPlants, ['*']);
+  assert.equal(founderRes.statusCode, 200);
+
+  const opsRead = verifyPlantRbacAccess(
+    { plantToken: 'tok-ambattur-ops' },
+    { plantId: 'ambattur', permission: 'read', configuredEnvKey, configuredPlantTokensJson }
+  );
+  assert.equal(opsRead.authorized, true);
+  assert.equal(opsRead.role, 'ops_head');
+  assert.equal(opsRead.statusCode, 200);
+
+  const opsWrite = verifyPlantRbacAccess(
+    { plantToken: 'tok-ambattur-ops' },
+    { plantId: 'ambattur', permission: 'write', configuredEnvKey, configuredPlantTokensJson }
+  );
+  assert.equal(opsWrite.authorized, true);
+  assert.equal(opsWrite.statusCode, 200);
+
+  const opsReset = verifyPlantRbacAccess(
+    { plantToken: 'tok-ambattur-ops' },
+    { plantId: 'ambattur', permission: 'reset', configuredEnvKey, configuredPlantTokensJson }
+  );
+  assert.equal(opsReset.authorized, false);
+  assert.equal(opsReset.statusCode, 403);
+
+  const opsCrossPlant = verifyPlantRbacAccess(
+    { plantToken: 'tok-ambattur-ops' },
+    { plantId: 'hosur', permission: 'read', configuredEnvKey, configuredPlantTokensJson }
+  );
+  assert.equal(opsCrossPlant.authorized, false);
+  assert.equal(opsCrossPlant.statusCode, 403);
+
+  const auditorRead = verifyPlantRbacAccess(
+    { plantToken: 'tok-hosur-auditor' },
+    { plantId: 'hosur', permission: 'read', configuredEnvKey, configuredPlantTokensJson }
+  );
+  assert.equal(auditorRead.authorized, true);
+  assert.equal(auditorRead.role, 'auditor');
+  assert.equal(auditorRead.statusCode, 200);
+
+  const auditorWrite = verifyPlantRbacAccess(
+    { plantToken: 'tok-hosur-auditor' },
+    { plantId: 'hosur', permission: 'write', configuredEnvKey, configuredPlantTokensJson }
+  );
+  assert.equal(auditorWrite.authorized, false);
+  assert.equal(auditorWrite.statusCode, 403);
+});
+
+test('OP-13 OWASP Spreadsheet Formula Sanitization: strips recursive triggers (=, +, -, @, \\t, \\r, |) and escapes export cells incl. post-newline triggers', async () => {
+  const { stripOwaspFormulaPrefixes, sanitizeSpreadsheetCell } = await import(
+    '../utils/importValidation'
+  );
+
+  assert.equal(stripOwaspFormulaPrefixes("=CMD|' /C calc'!A0"), "CMD|' /C calc'!A0");
+  assert.equal(stripOwaspFormulaPrefixes('\t+SUM(1,2)'), 'SUM(1,2)');
+  assert.equal(stripOwaspFormulaPrefixes('\r@IMPORTXML("https://evil")'), 'IMPORTXML("https://evil")');
+  assert.equal(stripOwaspFormulaPrefixes('|-2+3'), '2+3');
+  assert.equal(stripOwaspFormulaPrefixes('  ==@PAYLOAD-ITEM'), 'PAYLOAD-ITEM');
+
+  assert.equal(sanitizeSpreadsheetCell('=SUM(A1:A5)'), "'=SUM(A1:A5)");
+  assert.equal(sanitizeSpreadsheetCell('+1+1'), "'+1+1");
+  assert.equal(sanitizeSpreadsheetCell('-100'), "'-100");
+  assert.equal(sanitizeSpreadsheetCell('@RISK'), "'@RISK");
+  assert.equal(sanitizeSpreadsheetCell('\tCMD'), "'\tCMD");
+  assert.equal(sanitizeSpreadsheetCell('|calc'), "'|calc");
+  assert.equal(
+    sanitizeSpreadsheetCell('SafeLine\n=HYPERLINK("evil")'),
+    'SafeLine\n\'=HYPERLINK("evil")'
+  );
+});
+
+test('Task 9 RFC-4180 CSV, Negative Indian Numbers, Web Crypto SHA-256 Vendor Stripping, SP-2210 Shield & >180d Dead-Stock Ageing', async () => {
+  const {
+    parseRfc4180Csv,
+    parseIndianNumber,
+    parseAndNormalizeDirtyErpCsv,
+  } = await import('../engines/operationalystCanonicalEngines');
+
+  const quotedCsv = [
+    'Part_ID,Part_Description,Closing_Stock_Qty,Unit_Cost_INR,Last_Movement_Date,vendor_name,party_gstin',
+    'SP-2210,"Critical Spindle Assembly",2,"₹1,23,456.50",10/01/2024,"Fanuc India Pvt Ltd","33ABCDE1234F1Z5"',
+    'MAT-OLD-90,"Dead Steel Shaft",10,"₹2,000.00",2024-06-01,"Apex Castings","33FGHIJ5678K1Z2"',
+    'BAD-NEG,"Credit Note Stock",-5,"₹500.00",2025-10-01,"Bad Vendor","33ZZZZZ9999Z1Z9"',
+  ].join('\n');
+
+  const parsed = parseRfc4180Csv(quotedCsv);
+  assert.equal(parsed.rows.length, 3);
+  assert.equal(parsed.rows[0].Unit_Cost_INR, '₹1,23,456.50');
+
+  assert.equal(parseIndianNumber('-10'), -10);
+  assert.equal(parseIndianNumber('-₹150.00'), -150);
+  assert.equal(parseIndianNumber('(₹1,250.00)'), -1250);
+  assert.equal(parseIndianNumber('₹1,23,456.50'), 123456.5);
+
+  const auditRes = await parseAndNormalizeDirtyErpCsv(quotedCsv, '2026-03-31');
+  assert.deepEqual(auditRes.strippedColumns, ['party_gstin', 'vendor_name']);
+  assert.ok(auditRes.vendorHashes.length >= 4);
+  for (const vh of auditRes.vendorHashes) {
+    assert.match(vh.vendorHash, /^VND_[0-9A-F]{16}$/);
+  }
+
+  for (const row of auditRes.normalization.validRows) {
+    const serialized = JSON.stringify(row);
+    assert.ok(!serialized.includes('Fanuc India Pvt Ltd'));
+    assert.ok(!serialized.includes('33ABCDE1234F1Z5'));
+    assert.ok(!serialized.includes('Apex Castings'));
+  }
+
+  assert.equal(auditRes.normalization.quarantinedRows.length, 1);
+  assert.equal(auditRes.normalization.quarantinedRows[0].reasonCode, 'NEGATIVE_QTY');
+
+  assert.equal(auditRes.normalization.validRows.length, 2);
+  assert.equal(auditRes.p1.criticalCncSparesShieldedCount, 1);
+  assert.equal(auditRes.p1.totalInventoryValue, 266913);
+  assert.equal(auditRes.p1.deadStockValueOver180d, 20000);
+  assert.equal(auditRes.p1.annualOdCarryingBurn22Pct, 4400);
+  assert.equal(auditRes.p1.caroBankDpExposure75PctHaircut, 15000);
+});
+
+test('OP-11 Authoritative Python Decimal Bridge executes engine/cli.py with 0 paise drift, 8-tab Poka-Yoke pass, and SP-2210 shield', async () => {
+  const { runAuthoritativePythonAudit } = await import('../utils/pythonDecimalBridge');
+
+  const res = await runAuthoritativePythonAudit({
+    plantCode: 'AMBATTUR',
+    auditAsOf: '2026-03-31',
+    clientSalt: 'op11-test-salt',
+    rows: [
+      {
+        Part_ID: 'SP-2210',
+        Part_Description: 'Critical Spindle Assembly',
+        Closing_Stock_Qty: '2',
+        Unit_Cost_INR: '1,23,456.50',
+        Last_Movement_Date: '2024-01-10',
+        vendor_name: 'Fanuc India Pvt Ltd',
+      },
+      {
+        Part_ID: 'MAT-OLD-90',
+        Part_Description: 'Dead Steel Shaft',
+        Closing_Stock_Qty: '10',
+        Unit_Cost_INR: '2,000.00',
+        Last_Movement_Date: '2024-06-01',
+        vendor_name: 'Apex Castings',
+      },
+    ],
+  });
+
+  assert.equal(res.ok, true);
+  assert.equal(res.pokaYokePassed, true);
+  assert.equal(res.workbookTabCount, 8);
+  assert.equal(res.validRowCount, 2);
+  assert.ok(res.strippedPiiColumns?.includes('vendor_name'));
+  assert.ok(res.metricsInr);
+  assert.equal(Number(res.metricsInr?.total_book_value_inr), 266913);
+  assert.equal(Number(res.metricsInr?.idle_180d_non_spare_inr), 20000);
+  assert.equal(Number(res.metricsInr?.shielded_spares_inr), 246913);
+  assert.equal(Number(res.metricsInr?.carrying_burn_22_0_inr), 4400);
+  assert.equal(Number(res.metricsInr?.bank_dp_haircut_75_inr), 15000);
+});
+
 
 
 

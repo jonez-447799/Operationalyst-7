@@ -253,7 +253,7 @@ export const WarehouseReliabilityEngineV2: React.FC<WarehouseReliabilityEngineV2
 
   const healthLabel =
     v2Analytics.healthScore >= 85
-      ? { text: 'Excellent Trust', cls: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' }
+      ? { text: 'Excellent Trust', cls: 'bg-amber-500/20 text-amber-300 border-amber-500/40' }
       : v2Analytics.healthScore >= 65
       ? { text: 'Moderate Risk', cls: 'bg-amber-500/20 text-amber-300 border-amber-500/40' }
       : { text: 'Critical Mismatch Risk', cls: 'bg-rose-500/20 text-rose-300 border-rose-500/40' };
@@ -323,7 +323,7 @@ export const WarehouseReliabilityEngineV2: React.FC<WarehouseReliabilityEngineV2
           </button>
           <button
             onClick={() => setIsMorningCheckModalOpen(true)}
-            className="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 shadow-sm"
+            className="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1.5 shadow-sm"
           >
             <Smartphone className="w-3.5 h-3.5" />
             <span>Morning Shutter Gate-Check (8:30 AM)</span>
@@ -369,11 +369,11 @@ export const WarehouseReliabilityEngineV2: React.FC<WarehouseReliabilityEngineV2
           </div>
         </div>
 
-        <div className="bg-slate-950 border border-emerald-500/30 rounded-xl p-4">
-          <div className="text-[10px] font-mono uppercase text-emerald-300 font-bold">
+        <div className="bg-slate-950 border border-amber-500/30 rounded-xl p-4">
+          <div className="text-[10px] font-mono uppercase text-amber-300 font-bold">
             Inventory Health Score (`0–100`)
           </div>
-          <div className="text-2xl font-black font-mono text-emerald-400 mt-1">
+          <div className="text-2xl font-black font-mono text-amber-400 mt-1">
             {v2Analytics.healthScore} / 100
           </div>
           <div className="text-[11px] text-slate-400 mt-1">
@@ -452,7 +452,7 @@ export const WarehouseReliabilityEngineV2: React.FC<WarehouseReliabilityEngineV2
                   <span>Configurable Machine-Hour Rate &amp; Line Stoppage Formula</span>
                 </span>
                 <span className="text-slate-300 text-[11px]">
-                  Stoppage Cost: <strong className="text-indigo-400 font-bold">{formatINR(machineHourlyRate)}/hr</strong> × <strong className="text-white font-bold">{downtimeHours} hrs</strong> = <strong className="text-emerald-400 font-bold">{formatINR(simProdDelay)}</strong>
+                  Stoppage Cost: <strong className="text-indigo-400 font-bold">{formatINR(machineHourlyRate)}/hr</strong> × <strong className="text-white font-bold">{downtimeHours} hrs</strong> = <strong className="text-amber-400 font-bold">{formatINR(simProdDelay)}</strong>
                 </span>
               </div>
 
@@ -518,7 +518,7 @@ export const WarehouseReliabilityEngineV2: React.FC<WarehouseReliabilityEngineV2
                 <BarChart3 className="w-4 h-4 text-fuchsia-400" />
                 <span>6-Month Inventory Accuracy Trend</span>
               </h3>
-              <span className="text-[10px] font-mono text-emerald-400">Monthly Movement</span>
+              <span className="text-[10px] font-mono text-amber-400">Monthly Movement</span>
             </div>
             <div className="space-y-2">
               {v2Analytics.accuracyTrend.map((m) => (
@@ -531,14 +531,14 @@ export const WarehouseReliabilityEngineV2: React.FC<WarehouseReliabilityEngineV2
                     <div className="w-32 h-1.5 bg-slate-800 rounded-full mt-1 overflow-hidden">
                       <div
                         className={`h-full rounded-full ${
-                          m.acc >= 85 ? 'bg-emerald-500' : m.acc >= 70 ? 'bg-amber-500' : 'bg-rose-500'
+                          m.acc >= 85 ? 'bg-amber-500' : m.acc >= 70 ? 'bg-amber-500' : 'bg-rose-500'
                         }`}
                         style={{ width: `${m.acc}%` }}
                       />
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="font-bold text-emerald-300">{m.acc}% Accuracy</div>
+                    <div className="font-bold text-amber-300">{m.acc}% Accuracy</div>
                     <div className="text-[10px] text-rose-400">Short: {formatINR(m.shortRupees)}</div>
                   </div>
                 </div>
@@ -596,7 +596,7 @@ export const WarehouseReliabilityEngineV2: React.FC<WarehouseReliabilityEngineV2
                     </td>
                     <td
                       className={`py-2.5 px-3 text-right font-bold ${
-                        item.varianceRupees < 0 ? 'text-rose-400' : 'text-emerald-400'
+                        item.varianceRupees < 0 ? 'text-rose-400' : 'text-amber-400'
                       }`}
                     >
                       {item.varianceRupees > 0
@@ -643,17 +643,17 @@ export const WarehouseReliabilityEngineV2: React.FC<WarehouseReliabilityEngineV2
               Warehouse Reliability Score by Category &amp; Rack Zone (`0–100`)
             </h3>
             <div className="grid grid-cols-3 gap-2 text-center text-xs font-mono">
-              <div className="p-2 rounded-lg bg-slate-900 border border-emerald-500/30">
+              <div className="p-2 rounded-lg bg-slate-900 border border-amber-500/30">
                 <div className="text-[10px] text-slate-400 font-sans">Spare Parts</div>
-                <div className="text-sm font-black text-emerald-400">94 / 100</div>
+                <div className="text-sm font-black text-amber-400">94 / 100</div>
               </div>
               <div className="p-2 rounded-lg bg-slate-900 border border-amber-500/30">
                 <div className="text-[10px] text-slate-400 font-sans">Consumables</div>
                 <div className="text-sm font-black text-amber-400">70 / 100</div>
               </div>
-              <div className="p-2 rounded-lg bg-slate-900 border border-emerald-500/30">
+              <div className="p-2 rounded-lg bg-slate-900 border border-amber-500/30">
                 <div className="text-[10px] text-slate-400 font-sans">Finished Goods</div>
-                <div className="text-sm font-black text-emerald-400">98 / 100</div>
+                <div className="text-sm font-black text-amber-400">98 / 100</div>
               </div>
             </div>
             <div className="space-y-2.5">
@@ -678,7 +678,7 @@ export const WarehouseReliabilityEngineV2: React.FC<WarehouseReliabilityEngineV2
                       <span
                         className={`px-2.5 py-1 rounded font-black text-xs ${
                           z.reliabilityScore >= 85
-                            ? 'bg-emerald-500/20 text-emerald-300'
+                            ? 'bg-amber-500/20 text-amber-300'
                             : z.reliabilityScore >= 65
                             ? 'bg-amber-500/20 text-amber-300'
                             : 'bg-rose-500/20 text-rose-300'
@@ -746,10 +746,10 @@ export const WarehouseReliabilityEngineV2: React.FC<WarehouseReliabilityEngineV2
           <div className="lg:col-span-7 bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-bold text-white flex items-center gap-1.5">
-                <CalendarClock className="w-4 h-4 text-emerald-400" />
+                <CalendarClock className="w-4 h-4 text-amber-400" />
                 <span>Cycle Count Intelligence (Labor-Saving Audit Schedule)</span>
               </h3>
-              <span className="text-[10px] font-mono text-emerald-400">Stop Counting Nuts Weekly</span>
+              <span className="text-[10px] font-mono text-amber-400">Stop Counting Nuts Weekly</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               {(['Count Weekly', 'Count Monthly', 'Count Quarterly'] as const).map((tier) => {
@@ -789,7 +789,7 @@ export const WarehouseReliabilityEngineV2: React.FC<WarehouseReliabilityEngineV2
               </div>
               <div className="p-3 rounded-lg bg-slate-900 border border-slate-800">
                 <div className="text-[10px] text-slate-400">Bins Verified</div>
-                <div className="text-lg font-black text-emerald-400 mt-0.5">
+                <div className="text-lg font-black text-amber-400 mt-0.5">
                   {v2Analytics.cycleCompletionPct}% Done
                 </div>
               </div>

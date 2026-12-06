@@ -74,7 +74,7 @@ export const FourPillarSensitivitySimulatorPanel: React.FC<
   p4WarehouseBins,
   p4Rules,
   workspaceId,
-  adminKey = 'operationalyst-local-dev-key',
+  adminKey = '',
   initialExcludeReserveSpares = true,
   onSnapshotUpdated,
 }) => {
@@ -168,9 +168,10 @@ export const FourPillarSensitivitySimulatorPanel: React.FC<
     try {
       const savedKey =
         (typeof window !== 'undefined' &&
-          sessionStorage.getItem('operationalyst_founder_admin_key')) ||
+          (sessionStorage.getItem('operationalyst_founder_admin_key_v1') ||
+            sessionStorage.getItem('operationalyst_founder_admin_key'))) ||
         adminKey ||
-        'operationalyst-local-dev-key';
+        '';
 
       const res = await fetch(
         `/api/admin/pilot-workspaces/${encodeURIComponent(workspaceId)}/rules`,
@@ -452,7 +453,7 @@ export const FourPillarSensitivitySimulatorPanel: React.FC<
         {/* P3 Freight & Detention Controls */}
         <div className="bg-slate-950/90 border border-slate-800/90 rounded-lg p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-emerald-400 flex items-center gap-1.5">
+            <span className="text-xs font-semibold text-amber-400 flex items-center gap-1.5">
               <Scale className="w-3.5 h-3.5" />
               P3 Freight Audit Rules
             </span>
@@ -476,7 +477,7 @@ export const FourPillarSensitivitySimulatorPanel: React.FC<
               step={5}
               value={scenarioConfig.maxOverchargePercent}
               onChange={(e) => updateParam('maxOverchargePercent', Number(e.target.value))}
-              className="w-full accent-emerald-500 cursor-pointer"
+              className="w-full accent-amber-500 cursor-pointer"
             />
           </div>
 
@@ -495,7 +496,7 @@ export const FourPillarSensitivitySimulatorPanel: React.FC<
               step={1000}
               value={scenarioConfig.detentionThreshold}
               onChange={(e) => updateParam('detentionThreshold', Number(e.target.value))}
-              className="w-full accent-emerald-500 cursor-pointer"
+              className="w-full accent-amber-500 cursor-pointer"
             />
           </div>
 
@@ -514,7 +515,7 @@ export const FourPillarSensitivitySimulatorPanel: React.FC<
               step={0.05}
               value={scenarioConfig.maxAdvanceRatio}
               onChange={(e) => updateParam('maxAdvanceRatio', Number(e.target.value))}
-              className="w-full accent-emerald-500 cursor-pointer"
+              className="w-full accent-amber-500 cursor-pointer"
             />
           </div>
         </div>
@@ -605,7 +606,7 @@ export const FourPillarSensitivitySimulatorPanel: React.FC<
                 {formatINR(sensitivityResult.liquidatableDeadStockInr)}
               </span>
             </div>
-            <div className="flex justify-between text-emerald-400">
+            <div className="flex justify-between text-amber-400">
               <span>Item 07 Reserve Protected:</span>
               <span className="font-semibold">
                 {formatINR(sensitivityResult.reserveSparesProtectedInr)} (
@@ -647,7 +648,7 @@ export const FourPillarSensitivitySimulatorPanel: React.FC<
         <div className="bg-slate-950 border border-slate-800 rounded-lg p-4 space-y-2">
           <div className="text-xs text-slate-400 flex items-center justify-between">
             <span>P3 Audited Freight Leakage</span>
-            <span className="font-mono text-[11px] text-emerald-400">
+            <span className="font-mono text-[11px] text-amber-400">
               {sensitivityResult.reclassifiedFreightTrips.length} LRs Reclassified
             </span>
           </div>
@@ -660,7 +661,7 @@ export const FourPillarSensitivitySimulatorPanel: React.FC<
               {formatINR(sensitivityResult.scenarioLeakInr)}
             </span>
           </div>
-          <div className="text-xs font-mono text-emerald-400 tabular-nums">
+          <div className="text-xs font-mono text-amber-400 tabular-nums">
             Delta: {formatSignedINR(sensitivityResult.leakDeltaInr)} (
             {sensitivityResult.scenarioFlaggedTripsCount} Flagged LRs)
           </div>
@@ -775,7 +776,7 @@ export const FourPillarSensitivitySimulatorPanel: React.FC<
                         <td className="py-2 pr-3 font-sans text-slate-300">
                           {r.description}
                           {r.isReserveSpare && (
-                            <span className="ml-2 text-[11px] font-mono text-emerald-400">
+                            <span className="ml-2 text-[11px] font-mono text-amber-400">
                               · ITEM 07 RESERVE SPARE
                             </span>
                           )}
@@ -823,7 +824,7 @@ export const FourPillarSensitivitySimulatorPanel: React.FC<
                         <td className="py-2 pr-3 text-right text-slate-300">{d.rawDelayDays}d</td>
                         <td className="py-2 pr-3 text-right text-slate-300">{d.shortagePct}%</td>
                         <td className="py-2 pr-3 text-rose-400">{d.fromStatus}</td>
-                        <td className="py-2 text-emerald-400 font-semibold">{d.toStatus}</td>
+                        <td className="py-2 text-amber-400 font-semibold">{d.toStatus}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -865,7 +866,7 @@ export const FourPillarSensitivitySimulatorPanel: React.FC<
                           {formatINR(t.detentionInr)}
                         </td>
                         <td className="py-2 pr-3 text-slate-400">{t.fromFlags.join(', ')}</td>
-                        <td className="py-2 text-emerald-400 font-semibold">
+                        <td className="py-2 text-amber-400 font-semibold">
                           {t.toFlags.join(', ')}
                         </td>
                       </tr>
@@ -921,7 +922,7 @@ export const FourPillarSensitivitySimulatorPanel: React.FC<
       {workspaceId && (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-slate-800">
           <div className="text-xs text-slate-400 flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+            <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
             <span>
               Bound to Client Snapshot <strong className="font-mono text-white">{workspaceId}</strong>
               . Locking updates server snapshot rules, Item 07 exclusions, and logs{' '}
@@ -933,7 +934,7 @@ export const FourPillarSensitivitySimulatorPanel: React.FC<
             type="button"
             disabled={isLocking}
             onClick={handleLockScenarioToServer}
-            className="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="px-4 py-2.5 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Lock className="w-3.5 h-3.5" />
             {isLocking
@@ -944,8 +945,8 @@ export const FourPillarSensitivitySimulatorPanel: React.FC<
       )}
 
       {lockSuccessMsg && (
-        <div className="p-3 rounded-lg bg-emerald-950/60 border border-emerald-700/60 text-emerald-200 text-xs flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="p-3 rounded-lg bg-amber-950/60 border border-amber-700/60 text-amber-200 text-xs flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
           <span>{lockSuccessMsg}</span>
         </div>
       )}
