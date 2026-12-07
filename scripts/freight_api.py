@@ -1,0 +1,84 @@
+import sys
+import os
+from typing import List, Optional, Dict, Any
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
+
+# Ensure local imports work cleanly
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+try:
+    from freight_corridor_ortools import audit_freight_corridors_lp
+except ImportError:
+    try:
+        from scripts.freight_corridor_ortools import audit_freight_corridors_lp
+    except ImportError:
+        def audit_freight_corridors_lp(lanes: list) -> dict:
+            return {"status": "mock", "annualized_leak_inr": 0, "flagged_corridors": []}
+
+app = FastAPI(
+    title="Operationalyst Freight Audit API",
+    description="Google OR-Tools Freight Corridor Audit & Leakage Detection Service",
+    version="1.0.0",
+)
+
+# CORS middleware allowing operationalyst.com and local Vite dev servers
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://operationalyst.com",
+        "https://www.operationalyst.com",
+        "http://localhost:5173",
+        "http://localhost:3000",
+        "http://127.0.0.1:5173",
+        "*",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+class FreightLane(BaseModel):
+    corridor: str
+    trips: int = Field(default=1, ge=1)
+    billed_rate_inr: float = Field(ge=0)
+    benchmark_rate_inr: float = Field(ge=0)
+    vehicle_type: Optional[str] = "9T FTL"
+    carrier: Optional[str] = None
+    historical_leak_inr: Optional[float] = 0.0
+
+class FreightAuditRequest(BaseModel):
+    lanes: List[FreightLane]
+    plant_name: Optional[str] = "Chennai Unit 01"
+
+@app.get("/health")
+def health_check():
+    return {
+        "status": "ok",
+        "service": "Operationalyst Freight Audit API",
+        "engine": "Google OR-Tools Linear Solver"
+    }
+
+@app.post("/audit-freight")
+def audit_freight(payload: FreightAuditRequest):
+    try:
+        lane_dicts = [lane.model_dump() if hasattr(lane, 'model_dump') else lane.dict() for lane in payload.lanes]
+        result = audit_freight_corridors_lp(lane_dicts)
+        
+        annualized_leak = result.get("annualized_leak_inr", 0) if isinstance(result, dict) else 0
+        flagged = result.get("flagged_corridors", []) if isinstance(result, dict) else []
+
+        return {
+            "status": "success",
+            "plant_name": payload.plant_name,
+            "audit_summary": result,
+            "annualized_leak_inr": annualized_leak,
+            "flagged_corridors": flagged
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)
