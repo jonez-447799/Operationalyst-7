@@ -4874,7 +4874,222 @@ test('OP-11 Authoritative Python Decimal Bridge executes engine/cli.py with 0 pa
   assert.equal(Number(res.metricsInr?.bank_dp_haircut_75_inr), 15000);
 });
 
+test('OP-07 Rs. (dot + space) parsing, exact integer-paise parity, and SP-2210 + 18 CNC/VMC spares shield in csvDiagnosticEngine', async () => {
+  const fs = await import('fs/promises');
+  const path = await import('path');
+  const {
+    CRITICAL_PROTECTED_SPARE_SKUS,
+    parseIndianNumber: parseCanonicalIndianNumber,
+    parseIndianDecimalMicro,
+    multiplyMicroToPaise,
+    parseAndNormalizeDirtyErpCsv,
+  } = await import('../engines/operationalystCanonicalEngines');
+  const { parseIndianNumber: parseLegacyLibIndianNumber } = await import(
+    '../lib/operationalystEngine'
+  );
+  const {
+    parseAndAnonymizeCsv,
+    evaluateInventoryDiagnosticExactPaise,
+  } = await import('../engines/csvDiagnosticEngine');
+  const { runAuthoritativePythonAudit } = await import('../utils/pythonDecimalBridge');
 
+  // 1. Verify Rs. (dot + space) parses cleanly as 485000 (never NaN or 0.485)
+  for (const parser of [parseCanonicalIndianNumber, parseLegacyLibIndianNumber]) {
+    assert.equal(parser('Rs. 4,85,000/-'), 485000);
+    assert.equal(parser('Rs.4,85,000/-'), 485000);
+    assert.equal(parser('Rs 4,85,000/-'), 485000);
+    assert.equal(parser('INR. 4,85,000/-'), 485000);
+    assert.equal(parser('(Rs. 4,85,000/-)'), -485000);
+    assert.equal(parser('Rs. (4,85,000/-)'), -485000);
+    assert.equal(parser('-Rs. 4,85,000/-'), -485000);
+    assert.equal(parser('100Nos'), 100);
+    assert.equal(parser('12.5KG'), 12.5);
+  }
+  assert.ok(Number.isNaN(parseCanonicalIndianNumber('100abc')));
+  assert.equal(parseLegacyLibIndianNumber('100abc'), 0);
 
+  // 2. Verify exact BigInt micro/paise math has zero IEEE-754 drift (e.g. 0.1 + 0.2 / fractional qty)
+  const qtyMicro = parseIndianDecimalMicro('3');
+  const costMicro = parseIndianDecimalMicro('Rs. 4,85,000.33/-');
+  assert.ok(qtyMicro !== null && costMicro !== null);
+  assert.equal(multiplyMicroToPaise(qtyMicro!, costMicro!), 145500099n);
 
+  // 3. Verify 0 paise drift between TypeScript canonical engine and Python Decimal engine on Rs. 4,85,000/-
+  const csvWithRsDotSpace = [
+    'Part_ID,Part_Description,Closing_Stock_Qty,Unit_Cost_INR,Last_Movement_Date,vendor_name',
+    'MRO-FANUC-SRV-09,"CNC Alpha Spindle Drive Module",1,"Rs. 4,85,000/-",2024-01-10,"Fanuc India"',
+    'RM-DEAD-101,"Dormant Mild Steel Rod",2,"Rs. 60,000/-",2024-02-01,"Apex Steel"',
+  ].join('\n');
 
+  const tsAudit = await parseAndNormalizeDirtyErpCsv(csvWithRsDotSpace, '2026-03-31');
+  const pyAudit = await runAuthoritativePythonAudit({
+    plantCode: 'HOSUR',
+    auditAsOf: '2026-03-31',
+    rows: [
+      {
+        Part_ID: 'MRO-FANUC-SRV-09',
+        Part_Description: 'CNC Alpha Spindle Drive Module',
+        Closing_Stock_Qty: '1',
+        Unit_Cost_INR: 'Rs. 4,85,000/-',
+        Last_Movement_Date: '2024-01-10',
+        vendor_name: 'Fanuc India',
+      },
+      {
+        Part_ID: 'RM-DEAD-101',
+        Part_Description: 'Dormant Mild Steel Rod',
+        Closing_Stock_Qty: '2',
+        Unit_Cost_INR: 'Rs. 60,000/-',
+        Last_Movement_Date: '2024-02-01',
+        vendor_name: 'Apex Steel',
+      },
+    ],
+  });
+  assert.equal(pyAudit.ok, true);
+  assert.equal(tsAudit.p1.totalInventoryValue, Number(pyAudit.metricsInr?.total_book_value_inr));
+  assert.equal(tsAudit.p1.deadStockValueOver180d, Number(pyAudit.metricsInr?.idle_180d_non_spare_inr));
+  assert.equal(tsAudit.p1.totalInventoryValue, 605000);
+  assert.equal(tsAudit.p1.deadStockValueOver180d, 120000);
+
+  // 4. Verify SP-2210 + all 18 CNC/VMC critical spares shield in csvDiagnosticEngine.ts even if IsCriticalSpare=false & DaysIdle=450
+  const EXPECTED_CRITICAL_SPARE_SKUS = [
+    'SP-2210',
+    'MRO-SIEM-PLC-840D',
+    'MRO-FANUC-SRV-09',
+    'MRO-INDUCT-SCR-12',
+    'MRO-NSK-7018-CTY',
+    'MRO-REX-PV7-HYD',
+    'MRO-MAZAK-SPN-01',
+    'MRO-HAAS-ENC-02',
+    'MRO-DMG-ATC-03',
+    'MRO-MITS-DRV-04',
+    'MRO-HEID-SCL-05',
+    'MRO-THK-BLS-06',
+    'MRO-BOSCH-PROP-07',
+    'MRO-FAG-7214-08',
+    'MRO-OMRON-SAF-10',
+    'MRO-ABB-VFD-11',
+    'MRO-SMC-PNEU-13',
+    'MRO-REN-PRB-14',
+    'MRO-SCHUNK-CHK-15',
+  ] as const;
+  assert.deepEqual(
+    new Set(CRITICAL_PROTECTED_SPARE_SKUS),
+    new Set(EXPECTED_CRITICAL_SPARE_SKUS)
+  );
+  const spareRows = EXPECTED_CRITICAL_SPARE_SKUS.map(
+    (sku) => `${sku},"Fanuc India Pvt Ltd",1,"Rs. 4,85,000/-",450,false`
+  );
+  const diagCsv = [
+    'SKU,Vendor,Qty,UnitCost,DaysIdle,IsCriticalSpare',
+    ...spareRows,
+    'DEAD-RM-999,"Apex Castings",2,"Rs. 50,000/-",240,false',
+    'EDGE-179,"Apex Castings",1,"Rs. 100/-",179,false',
+    'EDGE-180,"Apex Castings",1,"Rs. 100/-",180,false',
+    'EDGE-181,"Apex Castings",1,"Rs. 100/-",181,false',
+  ].join('\n');
+
+  const records = await parseAndAnonymizeCsv(diagCsv);
+  assert.equal(records.length, 23);
+  for (const r of records.slice(0, 19)) {
+    assert.equal(r.isCriticalSpare, true, `${r.sku} must be shielded`);
+    assert.equal(r.unitCost, 485000);
+    assert.match(r.vendor, /^VND_[0-9A-F]{16}$/);
+  }
+
+  const diagResult = evaluateInventoryDiagnosticExactPaise(records);
+  assert.equal(diagResult.total_skus, 23);
+  assert.equal(diagResult.shielded_spares_count, 19);
+  assert.equal(diagResult.shielded_spares_value, 19 * 485000);
+  assert.equal(diagResult.dead_stock_inr, 100100);
+  assert.equal(diagResult.totalLeakValue, 100100);
+  assert.equal(diagResult.slowMovingItems.length, 2);
+  assert.equal(diagResult.slowMovingItems[0].sku, 'DEAD-RM-999');
+  assert.equal(diagResult.slowMovingItems[1].sku, 'EDGE-181');
+
+  // Reject CSV missing UnitCost required column cleanly instead of silently defaulting to 0
+  await assert.rejects(
+    parseAndAnonymizeCsv('SKU,Qty,DaysIdle\nRM-DEAD-101,5,210'),
+    /Missing required CSV column/
+  );
+
+  // 5. Source audit: zero parseFloat and zero DuckDB DOUBLE in csvDiagnosticEngine.ts; canonical wiring in App.tsx
+  const diagSrc = await fs.readFile(
+    path.join(process.cwd(), 'src/engines/csvDiagnosticEngine.ts'),
+    'utf-8'
+  );
+  assert.equal(/\bparseFloat\b/.test(diagSrc), false);
+  assert.equal(/\bDOUBLE\b/.test(diagSrc), false);
+
+  const appSrc = await fs.readFile(path.join(process.cwd(), 'src/App.tsx'), 'utf-8');
+  assert.ok(appSrc.includes('CanonicalCsvSandboxPanel'));
+  assert.equal(appSrc.includes('processCSVUpload'), false);
+  assert.equal(/\bparseFloat\b/.test(appSrc), false);
+});
+
+test('Monday Founder Digest Compliance Defaults: UDYAM-TN-02-0444630, 8-Sheet .XLSX line item, 0% GST Bill of Supply GSTIN lockout, and generate-assets.js pricing alignment', async () => {
+  const fs = await import('fs/promises');
+  const path = await import('path');
+  const {
+    DEFAULT_FOUNDER_BILLING_CONFIG,
+    normalizeFounderBillingConfig,
+    generateProformaInvoice,
+    generatePaidReceipt,
+  } = await import('../utils/founderBillingStore');
+
+  assert.equal(DEFAULT_FOUNDER_BILLING_CONFIG.udyamMsmeNumber, 'UDYAM-TN-02-0444630');
+  assert.equal(DEFAULT_FOUNDER_BILLING_CONFIG.gstinOptional, '');
+
+  const migrated = normalizeFounderBillingConfig({
+    udyamMsmeNumber: 'UDYAM-TN-02-XXXXXXX (Configure in Billing Settings)',
+    gstinOptional: '33ABCDE1234F1Z5',
+  });
+  assert.equal(migrated.udyamMsmeNumber, 'UDYAM-TN-02-0444630');
+  assert.equal(migrated.gstinOptional, '');
+
+  const mockSnap = {
+    workspaceId: 'AUDIT-20261207-0001',
+    leadId: 'PILOT-20261207-0001',
+    companyName: 'Chennai Precision Gears Pvt Ltd',
+    plantLocation: 'Ambattur, Chennai',
+    createdAt: '2026-12-07T08:00:00.000Z',
+    commercialAccessMode: 'TEASER_LOCKED' as const,
+  };
+  const proforma = generateProformaInvoice(mockSnap, null, {
+    ...DEFAULT_FOUNDER_BILLING_CONFIG,
+    gstinOptional: '33SHOULD_BE_LOCKED',
+  });
+  assert.equal(proforma.udyamMsmeNumber, 'UDYAM-TN-02-0444630');
+  assert.equal(proforma.gstinOptional, '');
+  assert.ok(proforma.lineItems[0].description.includes('8-Sheet .XLSX Action Plan'));
+  assert.equal(proforma.lineItems[0].description.includes('6-Sheet'), false);
+
+  const receipt = generatePaidReceipt(mockSnap, null, {
+    ...DEFAULT_FOUNDER_BILLING_CONFIG,
+    gstinOptional: '33SHOULD_BE_LOCKED',
+  });
+  assert.equal(receipt.gstinOptional, '');
+  assert.equal(receipt.udyamMsmeNumber, 'UDYAM-TN-02-0444630');
+
+  const dashSrc = await fs.readFile(
+    path.join(process.cwd(), 'src/commercial/AgentWorkforceDashboard.tsx'),
+    'utf-8'
+  );
+  assert.ok(dashSrc.includes('0% GST Bill of Supply (No GSTIN'));
+  assert.equal(dashSrc.includes('UDYAM-TN-02-XXXXXXX'), false);
+
+  const walkthroughSrc = await fs.readFile(
+    path.join(process.cwd(), 'src/commercial/PilotFindingsWalkthroughView.tsx'),
+    'utf-8'
+  );
+  assert.ok(walkthroughSrc.includes('0% GST Bill of Supply (No GSTIN'));
+  assert.equal(walkthroughSrc.includes('`GSTIN: ${proformaInvoice.gstinOptional}`'), false);
+
+  const genAssetsSrc = await fs.readFile(
+    path.join(process.cwd(), 'scripts/generate-assets.js'),
+    'utf-8'
+  );
+  assert.ok(genAssetsSrc.includes('Rs 14,999 Fixed 48-Hr Audit'));
+  assert.ok(genAssetsSrc.includes('Rs 24,999/mo'));
+  assert.equal(genAssetsSrc.includes('Rs 45,000'), false);
+  assert.equal(genAssetsSrc.includes('Rs 18,000/Qtr'), false);
+});

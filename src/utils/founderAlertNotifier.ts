@@ -90,16 +90,11 @@ function getEnvString(key: string): string {
   return '';
 }
 
+let browserFounderAlertLogsSessionCache: FounderAlertDeliveryLog[] = [];
+
 export function readFounderAlertLogsFromBrowser(): FounderAlertDeliveryLog[] {
   if (!isBrowserEnv) return [];
-  try {
-    const raw = window.localStorage.getItem(BROWSER_FOUNDER_ALERT_LOGS_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as FounderAlertDeliveryLog[]).slice(0, MAX_ALERT_LOGS) : [];
-  } catch {
-    return [];
-  }
+  return browserFounderAlertLogsSessionCache.slice(0, MAX_ALERT_LOGS);
 }
 
 export function saveFounderAlertLogsToBrowser(
@@ -107,9 +102,7 @@ export function saveFounderAlertLogsToBrowser(
 ): FounderAlertDeliveryLog[] {
   const trimmed = logs.slice(0, MAX_ALERT_LOGS);
   if (isBrowserEnv) {
-    try {
-      window.localStorage.setItem(BROWSER_FOUNDER_ALERT_LOGS_KEY, JSON.stringify(trimmed));
-    } catch {}
+    browserFounderAlertLogsSessionCache = trimmed;
   }
   return trimmed;
 }

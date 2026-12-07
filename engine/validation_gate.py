@@ -91,7 +91,7 @@ INTERNAL_QA_BATCH_OP_2026_001 = {
 
 _OWASP_LEADING_TRIGGER_RE = re.compile(r"^[\s\x00-\x1f]*[=+\-@\t\r|]+")
 _TRAILING_PAISE_SLASH_RE = re.compile(r"/-\s*$")
-_CURRENCY_RE = re.compile(r"(?:₹|\bINR\b|\bRS\.?\b)", re.IGNORECASE)
+_CURRENCY_RE = re.compile(r"(?:₹|\bINR(?:\.|\b)|\bRS(?:\.|\b))", re.IGNORECASE)
 
 
 def quantize_paise(val: Decimal) -> Decimal:
@@ -151,11 +151,19 @@ def parse_strict_decimal(val: object) -> Decimal:
         return Decimal(val)
     if isinstance(val, str):
         cleaned = val.strip()
-        cleaned = _CURRENCY_RE.sub("", cleaned)
+        is_neg_paren = False
+        if cleaned.startswith("(") and cleaned.endswith(")"):
+            is_neg_paren = True
+            cleaned = cleaned[1:-1].strip()
+        cleaned = _CURRENCY_RE.sub("", cleaned).strip()
+        if cleaned.startswith("(") and cleaned.endswith(")"):
+            is_neg_paren = True
+            cleaned = cleaned[1:-1].strip()
         cleaned = _TRAILING_PAISE_SLASH_RE.sub("", cleaned)
         cleaned = cleaned.replace(",", "").strip()
-        if cleaned.startswith("(") and cleaned.endswith(")"):
-            cleaned = "-" + cleaned[1:-1].strip()
+        cleaned = re.sub(r"^([+-])\s+", r"\1", cleaned)
+        if is_neg_paren and not cleaned.startswith("-"):
+            cleaned = "-" + cleaned.lstrip("+").strip()
         if not cleaned or cleaned.lower() in {"nan", "inf", "-inf", "+inf", "null", "none", "tbd"}:
             raise ValueError(f"Invalid numeric string: {val!r}")
         try:

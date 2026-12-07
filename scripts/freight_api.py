@@ -1,6 +1,7 @@
-import sys
+from decimal import Decimal
 import os
-from typing import List, Optional, Dict, Any
+import sys
+from typing import Any, Dict, List, Optional
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -8,14 +9,15 @@ from pydantic import BaseModel, Field
 # Ensure local imports work cleanly
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+_SOLVER_IMPORT_ERROR: Optional[str] = None
 try:
     from freight_corridor_ortools import audit_freight_corridors_lp
 except ImportError:
     try:
         from scripts.freight_corridor_ortools import audit_freight_corridors_lp
-    except ImportError:
-        def audit_freight_corridors_lp(lanes: list) -> dict:
-            return {"status": "mock", "annualized_leak_inr": 0, "flagged_corridors": []}
+    except ImportError as exc:
+        audit_freight_corridors_lp = None
+        _SOLVER_IMPORT_ERROR = str(exc)
 
 app = FastAPI(
     title="Operationalyst Freight Audit API",
@@ -42,11 +44,11 @@ app.add_middleware(
 class FreightLane(BaseModel):
     corridor: str
     trips: int = Field(default=1, ge=1)
-    billed_rate_inr: float = Field(ge=0)
-    benchmark_rate_inr: float = Field(ge=0)
+    billed_rate_inr: Decimal = Field(ge=Decimal("0"))
+    benchmark_rate_inr: Decimal = Field(ge=Decimal("0"))
     vehicle_type: Optional[str] = "9T FTL"
     carrier: Optional[str] = None
-    historical_leak_inr: Optional[float] = 0.0
+    historical_leak_inr: Optional[Decimal] = Decimal("0")
 
 class FreightAuditRequest(BaseModel):
     lanes: List[FreightLane]
@@ -62,20 +64,28 @@ def health_check():
 
 @app.post("/audit-freight")
 def audit_freight(payload: FreightAuditRequest):
+    if audit_freight_corridors_lp is None:
+        raise HTTPException(status_code=503, detail="Freight OR-Tools solver module unavailable")
+    if not payload.lanes:
+        raise HTTPException(status_code=422, detail="At least 1 freight lane is required")
+    if len(payload.lanes) > 500:
+        raise HTTPException(status_code=422, detail="Maximum 500 freight lanes per request")
     try:
         lane_dicts = [lane.model_dump() if hasattr(lane, 'model_dump') else lane.dict() for lane in payload.lanes]
         result = audit_freight_corridors_lp(lane_dicts)
         
-        annualized_leak = result.get("annualized_leak_inr", 0) if isinstance(result, dict) else 0
+        annualized_leak = result.get("annualized_leak_inr", "0.00") if isinstance(result, dict) else "0.00"
         flagged = result.get("flagged_corridors", []) if isinstance(result, dict) else []
 
         return {
             "status": "success",
             "plant_name": payload.plant_name,
             "audit_summary": result,
-            "annualized_leak_inr": annualized_leak,
+            "annualized_leak_inr": str(annualized_leak),
             "flagged_corridors": flagged
         }
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 

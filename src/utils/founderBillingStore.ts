@@ -162,13 +162,15 @@ function getEnvString(key: string): string {
 export const LEGACY_FOUNDER_UPI_ID = 'cjonessnowin@okaxis';
 export const LIVE_FOUNDER_UPI_ID = '9080540047@yespop';
 
+export const CANONICAL_UDYAM_MSME_NUMBER = 'UDYAM-TN-02-0444630';
+
 export const DEFAULT_FOUNDER_BILLING_CONFIG: FounderBillingConfig = {
   beneficiaryName: 'C. Jones Snowin (Operationalyst / Snowin Ventures)',
   upiId: LIVE_FOUNDER_UPI_ID,
   bankName: 'HDFC / ICICI / Indian Bank (Configure in Agent Workforce Billing Settings)',
   accountNumber: '00001234567890 (Configure in Billing Settings)',
   ifscCode: 'HDFC0000123 (Configure in Billing Settings)',
-  udyamMsmeNumber: 'UDYAM-TN-02-XXXXXXX (Configure in Billing Settings)',
+  udyamMsmeNumber: CANONICAL_UDYAM_MSME_NUMBER,
   gstinOptional: '',
   razorpayPaymentLinkTier2: 'https://razorpay.me/@operationalyst',
   razorpayPaymentLinkTier3: 'https://razorpay.me/@operationalyst',
@@ -218,6 +220,7 @@ export function normalizeFounderBillingConfig(
   if (!raw || typeof raw !== 'object') {
     return {
       ...DEFAULT_FOUNDER_BILLING_CONFIG,
+      gstinOptional: '',
       founderAlertEmail:
         getEnvString('FOUNDER_ALERT_EMAIL') ||
         DEFAULT_FOUNDER_BILLING_CONFIG.founderAlertEmail,
@@ -241,6 +244,12 @@ export function normalizeFounderBillingConfig(
       ? LIVE_FOUNDER_UPI_ID
       : rawUpi.slice(0, 100);
 
+  const rawUdyam = typeof raw.udyamMsmeNumber === 'string' ? raw.udyamMsmeNumber.trim() : '';
+  const migratedUdyam =
+    !rawUdyam || /XXXXXXX|Configure in Billing Settings/i.test(rawUdyam)
+      ? CANONICAL_UDYAM_MSME_NUMBER
+      : rawUdyam.slice(0, 100);
+
   return {
     beneficiaryName: sanitizeText(
       raw.beneficiaryName,
@@ -255,18 +264,8 @@ export function normalizeFounderBillingConfig(
       80
     ),
     ifscCode: sanitizeText(raw.ifscCode, DEFAULT_FOUNDER_BILLING_CONFIG.ifscCode, 40),
-    udyamMsmeNumber: sanitizeText(
-      raw.udyamMsmeNumber,
-      DEFAULT_FOUNDER_BILLING_CONFIG.udyamMsmeNumber,
-      100
-    ),
-    gstinOptional: sanitizeOptionalSecret(
-      raw.gstinOptional !== undefined
-        ? raw.gstinOptional
-        : DEFAULT_FOUNDER_BILLING_CONFIG.gstinOptional,
-      '',
-      40
-    ),
+    udyamMsmeNumber: migratedUdyam,
+    gstinOptional: '',
     razorpayPaymentLinkTier2: sanitizeText(
       raw.razorpayPaymentLinkTier2,
       DEFAULT_FOUNDER_BILLING_CONFIG.razorpayPaymentLinkTier2,
@@ -365,28 +364,23 @@ export function sanitizePublicFounderBillingConfig(
   };
 }
 
+let browserFounderBillingSessionCache: FounderBillingConfig | null = null;
+
 /**
- * Browser-safe reader/writer for Vercel static fallback
+ * Browser-safe in-memory reader/writer (avoids clear-text localStorage of sensitive config)
  */
 export function readFounderBillingFromBrowser(): FounderBillingConfig {
   if (!isBrowserEnv) {
     return normalizeFounderBillingConfig(null);
   }
-  try {
-    const raw = window.localStorage.getItem(BROWSER_FOUNDER_BILLING_STORAGE_KEY);
-    if (!raw) return normalizeFounderBillingConfig(null);
-    const parsed = JSON.parse(raw) as Partial<FounderBillingConfig>;
-    const normalized = normalizeFounderBillingConfig(parsed);
-    if (!parsed.upiId || parsed.upiId.trim().toLowerCase() === LEGACY_FOUNDER_UPI_ID) {
-      window.localStorage.setItem(
-        BROWSER_FOUNDER_BILLING_STORAGE_KEY,
-        JSON.stringify(normalized)
-      );
-    }
-    return normalized;
-  } catch {
-    return normalizeFounderBillingConfig(null);
+  if (!browserFounderBillingSessionCache) {
+    browserFounderBillingSessionCache = normalizeFounderBillingConfig(null);
   }
+  return {
+    ...browserFounderBillingSessionCache,
+    resendApiKey: '',
+    supabaseServiceKey: '',
+  };
 }
 
 export function saveFounderBillingToBrowser(
@@ -396,17 +390,12 @@ export function saveFounderBillingToBrowser(
   const merged = normalizeFounderBillingConfig({
     ...current,
     ...partial,
+    resendApiKey: '',
+    supabaseServiceKey: '',
     updatedAt: new Date().toISOString(),
   });
   if (isBrowserEnv) {
-    try {
-      window.localStorage.setItem(
-        BROWSER_FOUNDER_BILLING_STORAGE_KEY,
-        JSON.stringify(merged)
-      );
-    } catch {
-      // Ignore storage quota errors
-    }
+    browserFounderBillingSessionCache = merged;
   }
   return merged;
 }
@@ -666,7 +655,7 @@ export function generateProformaInvoice(
           {
             itemNo: 1,
             description:
-              'Complete 4-Pillar Factory Inventory Audit: Full Ranked SKU Priority Schedule, P1–P4 Leakage Quantification & 6-Sheet .XLSX Action Plan',
+              'Complete 4-Pillar Factory Inventory Audit: Full Ranked SKU Priority Schedule, P1–P4 Leakage Quantification & 8-Sheet .XLSX Action Plan',
             hsnSacCode: '998311',
             sacCode: '998311',
             qty: 1,
@@ -710,7 +699,7 @@ export function generateProformaInvoice(
     sellerLocation: 'Chennai, Tamil Nadu, India',
     sellerEmail: 'joneszz2004@gmail.com',
     udyamMsmeNumber: normalizedConfig.udyamMsmeNumber,
-    gstinOptional: normalizedConfig.gstinOptional,
+    gstinOptional: '',
     beneficiaryName: normalizedConfig.beneficiaryName,
     upiId: normalizedConfig.upiId,
     upiPaymentUri,
@@ -785,7 +774,7 @@ export function generatePaidReceipt(
     beneficiaryName: proforma.beneficiaryName,
     upiId: proforma.upiId,
     udyamMsmeNumber: proforma.udyamMsmeNumber,
-    gstinOptional: proforma.gstinOptional,
+    gstinOptional: '',
     sellerBrand: proforma.sellerBrand,
     sellerLocation: proforma.sellerLocation,
     sellerEmail: proforma.sellerEmail,
