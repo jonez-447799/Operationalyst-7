@@ -108,7 +108,26 @@ export async function parseAndAnonymizeCsv(
   });
 
   const rawRows = Array.isArray(parseResult.data) ? parseResult.data : [];
+  const lowerHeaders = new Set(
+    (parseResult.meta?.fields || []).map((h) => String(h).trim().toLowerCase())
+  );
   const resolved = resolveP1InventoryColumns(rawRows);
+  if (lowerHeaders.size > 0) {
+    const hasSkuCol =
+      Boolean(resolved.columnMappingUsed.Part_ID) ||
+      ['sku', 'part_id', 'sku_code'].some((h) => lowerHeaders.has(h));
+    const hasQtyCol =
+      Boolean(resolved.columnMappingUsed.Closing_Stock_Qty) ||
+      ['qty', 'quantity', 'closing_stock_qty', 'qty_on_hand'].some((h) => lowerHeaders.has(h));
+    const hasCostCol =
+      Boolean(resolved.columnMappingUsed.Unit_Cost_INR) ||
+      ['unitcost', 'unit_cost', 'unit_cost_inr'].some((h) => lowerHeaders.has(h));
+    if (!hasSkuCol || !hasQtyCol || !hasCostCol) {
+      throw new Error(
+        'Missing required CSV column(s): SKU/Part_ID, Qty/Closing_Stock_Qty, and UnitCost/Unit_Cost_INR are required.'
+      );
+    }
+  }
   const processed: InventoryRecord[] = [];
 
   for (let i = 0; i < rawRows.length; i++) {
@@ -261,7 +280,7 @@ export function evaluateInventoryDiagnosticExactPaise(records: InventoryRecord[]
     if (r.isCriticalSpare) {
       shieldedSparesCount += 1;
       shieldedSparesPaise += r.holdingPaise;
-    } else if (r.daysInactive >= 180) {
+    } else if (r.daysInactive > 180) {
       deadStockPaise += r.holdingPaise;
       slowMovingItems.push({
         sku: r.sku,
@@ -292,7 +311,7 @@ export function evaluateInventoryDiagnosticExactPaise(records: InventoryRecord[]
 
 /**
  * DuckDB-Wasm SQL Query Helper using exact BIGINT micro/paise columns (zero binary floating-point columns)
- * to aggregate dead stock (180+ days idle & not critical) and shielded critical spares.
+ * to aggregate dead stock (>180 days idle & not critical) and shielded critical spares.
  */
 export async function runDuckDbDiagnostic(records: InventoryRecord[]): Promise<DiagnosticResult> {
   const JSDELIVR_BUNDLES = duckdb.getJsDelivrBundles();
@@ -372,7 +391,7 @@ export async function runDuckDbDiagnostic(records: InventoryRecord[]): Promise<D
       if (isCrit) {
         shieldedSparesCount += 1;
         shieldedSparesPaise += holdingPaise;
-      } else if (daysIdle >= 180) {
+      } else if (daysIdle > 180) {
         deadStockPaise += holdingPaise;
         slowMovingItems.push({
           sku,

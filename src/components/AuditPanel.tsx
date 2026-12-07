@@ -9,7 +9,7 @@ import {
 
 export const AuditPanel: React.FC = () => {
   const [plantName, setPlantName] = useState<string>('Chennai Plant 01');
-  const [freightLeak, setFreightLeak] = useState<number>(1250000);
+  const [freightLeak, setFreightLeak] = useState<number>(0);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [diagnosticResult, setDiagnosticResult] = useState<DiagnosticResult | null>(null);
@@ -39,6 +39,7 @@ export const AuditPanel: React.FC = () => {
 
     setLoading(true);
     setError(null);
+    setDiagnosticResult(null);
 
     try {
       const text = await file.text();

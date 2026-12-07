@@ -364,28 +364,23 @@ export function sanitizePublicFounderBillingConfig(
   };
 }
 
+let browserFounderBillingSessionCache: FounderBillingConfig | null = null;
+
 /**
- * Browser-safe reader/writer for Vercel static fallback
+ * Browser-safe in-memory reader/writer (avoids clear-text localStorage of sensitive config)
  */
 export function readFounderBillingFromBrowser(): FounderBillingConfig {
   if (!isBrowserEnv) {
     return normalizeFounderBillingConfig(null);
   }
-  try {
-    const raw = window.localStorage.getItem(BROWSER_FOUNDER_BILLING_STORAGE_KEY);
-    if (!raw) return normalizeFounderBillingConfig(null);
-    const parsed = JSON.parse(raw) as Partial<FounderBillingConfig>;
-    const normalized = normalizeFounderBillingConfig(parsed);
-    if (!parsed.upiId || parsed.upiId.trim().toLowerCase() === LEGACY_FOUNDER_UPI_ID) {
-      window.localStorage.setItem(
-        BROWSER_FOUNDER_BILLING_STORAGE_KEY,
-        JSON.stringify(normalized)
-      );
-    }
-    return normalized;
-  } catch {
-    return normalizeFounderBillingConfig(null);
+  if (!browserFounderBillingSessionCache) {
+    browserFounderBillingSessionCache = normalizeFounderBillingConfig(null);
   }
+  return {
+    ...browserFounderBillingSessionCache,
+    resendApiKey: '',
+    supabaseServiceKey: '',
+  };
 }
 
 export function saveFounderBillingToBrowser(
@@ -395,17 +390,12 @@ export function saveFounderBillingToBrowser(
   const merged = normalizeFounderBillingConfig({
     ...current,
     ...partial,
+    resendApiKey: '',
+    supabaseServiceKey: '',
     updatedAt: new Date().toISOString(),
   });
   if (isBrowserEnv) {
-    try {
-      window.localStorage.setItem(
-        BROWSER_FOUNDER_BILLING_STORAGE_KEY,
-        JSON.stringify(merged)
-      );
-    } catch {
-      // Ignore storage quota errors
-    }
+    browserFounderBillingSessionCache = merged;
   }
   return merged;
 }

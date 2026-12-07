@@ -34,7 +34,7 @@ export function parseIndianNumber(raw: any): number {
     if (match.toUpperCase().startsWith('CR')) isNegative = true;
     return '';
   });
-  str = str.replace(/\b(NOS|PCS|EA|KG|KGS|MTR|MTRS|SET|SETS|LTR|LTRS)\b\.?/gi, '');
+  str = str.replace(/\s*(NOS|PCS|EA|KG|KGS|MT|MTR|MTRS|SET|SETS|LTR|LTRS|BOXES|UNITS)\b\.?$/gi, '');
   str = str.replace(/,/g, '').replace(/\s+/g, '');
   if (!/^[+-]?(\d+(\.\d+)?|\.\d+)$/.test(str)) return 0;
   const val = Number(str);

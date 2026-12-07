@@ -4902,7 +4902,11 @@ test('OP-07 Rs. (dot + space) parsing, exact integer-paise parity, and SP-2210 +
     assert.equal(parser('(Rs. 4,85,000/-)'), -485000);
     assert.equal(parser('Rs. (4,85,000/-)'), -485000);
     assert.equal(parser('-Rs. 4,85,000/-'), -485000);
+    assert.equal(parser('100Nos'), 100);
+    assert.equal(parser('12.5KG'), 12.5);
   }
+  assert.ok(Number.isNaN(parseCanonicalIndianNumber('100abc')));
+  assert.equal(parseLegacyLibIndianNumber('100abc'), 0);
 
   // 2. Verify exact BigInt micro/paise math has zero IEEE-754 drift (e.g. 0.1 + 0.2 / fractional qty)
   const qtyMicro = parseIndianDecimalMicro('3');
@@ -4947,18 +4951,45 @@ test('OP-07 Rs. (dot + space) parsing, exact integer-paise parity, and SP-2210 +
   assert.equal(tsAudit.p1.deadStockValueOver180d, 120000);
 
   // 4. Verify SP-2210 + all 18 CNC/VMC critical spares shield in csvDiagnosticEngine.ts even if IsCriticalSpare=false & DaysIdle=450
-  assert.equal(CRITICAL_PROTECTED_SPARE_SKUS.size, 19);
-  const spareRows = Array.from(CRITICAL_PROTECTED_SPARE_SKUS).map(
+  const EXPECTED_CRITICAL_SPARE_SKUS = [
+    'SP-2210',
+    'MRO-SIEM-PLC-840D',
+    'MRO-FANUC-SRV-09',
+    'MRO-INDUCT-SCR-12',
+    'MRO-NSK-7018-CTY',
+    'MRO-REX-PV7-HYD',
+    'MRO-MAZAK-SPN-01',
+    'MRO-HAAS-ENC-02',
+    'MRO-DMG-ATC-03',
+    'MRO-MITS-DRV-04',
+    'MRO-HEID-SCL-05',
+    'MRO-THK-BLS-06',
+    'MRO-BOSCH-PROP-07',
+    'MRO-FAG-7214-08',
+    'MRO-OMRON-SAF-10',
+    'MRO-ABB-VFD-11',
+    'MRO-SMC-PNEU-13',
+    'MRO-REN-PRB-14',
+    'MRO-SCHUNK-CHK-15',
+  ] as const;
+  assert.deepEqual(
+    new Set(CRITICAL_PROTECTED_SPARE_SKUS),
+    new Set(EXPECTED_CRITICAL_SPARE_SKUS)
+  );
+  const spareRows = EXPECTED_CRITICAL_SPARE_SKUS.map(
     (sku) => `${sku},"Fanuc India Pvt Ltd",1,"Rs. 4,85,000/-",450,false`
   );
   const diagCsv = [
     'SKU,Vendor,Qty,UnitCost,DaysIdle,IsCriticalSpare',
     ...spareRows,
     'DEAD-RM-999,"Apex Castings",2,"Rs. 50,000/-",240,false',
+    'EDGE-179,"Apex Castings",1,"Rs. 100/-",179,false',
+    'EDGE-180,"Apex Castings",1,"Rs. 100/-",180,false',
+    'EDGE-181,"Apex Castings",1,"Rs. 100/-",181,false',
   ].join('\n');
 
   const records = await parseAndAnonymizeCsv(diagCsv);
-  assert.equal(records.length, 20);
+  assert.equal(records.length, 23);
   for (const r of records.slice(0, 19)) {
     assert.equal(r.isCriticalSpare, true, `${r.sku} must be shielded`);
     assert.equal(r.unitCost, 485000);
@@ -4966,13 +4997,20 @@ test('OP-07 Rs. (dot + space) parsing, exact integer-paise parity, and SP-2210 +
   }
 
   const diagResult = evaluateInventoryDiagnosticExactPaise(records);
-  assert.equal(diagResult.total_skus, 20);
+  assert.equal(diagResult.total_skus, 23);
   assert.equal(diagResult.shielded_spares_count, 19);
   assert.equal(diagResult.shielded_spares_value, 19 * 485000);
-  assert.equal(diagResult.dead_stock_inr, 100000);
-  assert.equal(diagResult.totalLeakValue, 100000);
-  assert.equal(diagResult.slowMovingItems.length, 1);
+  assert.equal(diagResult.dead_stock_inr, 100100);
+  assert.equal(diagResult.totalLeakValue, 100100);
+  assert.equal(diagResult.slowMovingItems.length, 2);
   assert.equal(diagResult.slowMovingItems[0].sku, 'DEAD-RM-999');
+  assert.equal(diagResult.slowMovingItems[1].sku, 'EDGE-181');
+
+  // Reject CSV missing UnitCost required column cleanly instead of silently defaulting to 0
+  await assert.rejects(
+    parseAndAnonymizeCsv('SKU,Qty,DaysIdle\nRM-DEAD-101,5,210'),
+    /Missing required CSV column/
+  );
 
   // 5. Source audit: zero parseFloat and zero DuckDB DOUBLE in csvDiagnosticEngine.ts; canonical wiring in App.tsx
   const diagSrc = await fs.readFile(

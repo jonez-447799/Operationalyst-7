@@ -82,6 +82,13 @@ jobs:
             echo "FOUNDER_WEBHOOK_URL is unset; skipping outbound notification cleanly."
             exit 0
           fi
+          case "$FOUNDER_WEBHOOK_URL" in
+            https://*) ;;
+            *)
+              echo "FOUNDER_WEBHOOK_URL must start with https://; skipping so webhook secret is never sent over cleartext."
+              exit 0
+              ;;
+          esac
           PAYLOAD=$(jq -n \
             --arg repo "$REPO_NAME" \
             --arg workflow "$WORKFLOW_NAME" \

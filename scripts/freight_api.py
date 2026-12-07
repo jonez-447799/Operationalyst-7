@@ -9,14 +9,15 @@ from pydantic import BaseModel, Field
 # Ensure local imports work cleanly
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+_SOLVER_IMPORT_ERROR: Optional[str] = None
 try:
     from freight_corridor_ortools import audit_freight_corridors_lp
 except ImportError:
     try:
         from scripts.freight_corridor_ortools import audit_freight_corridors_lp
-    except ImportError:
-        def audit_freight_corridors_lp(lanes: Optional[list] = None) -> dict:
-            return {"status": "mock", "annualized_leak_inr": "0.00", "flagged_corridors": []}
+    except ImportError as exc:
+        audit_freight_corridors_lp = None
+        _SOLVER_IMPORT_ERROR = str(exc)
 
 app = FastAPI(
     title="Operationalyst Freight Audit API",
@@ -63,6 +64,12 @@ def health_check():
 
 @app.post("/audit-freight")
 def audit_freight(payload: FreightAuditRequest):
+    if audit_freight_corridors_lp is None:
+        raise HTTPException(status_code=503, detail="Freight OR-Tools solver module unavailable")
+    if not payload.lanes:
+        raise HTTPException(status_code=422, detail="At least 1 freight lane is required")
+    if len(payload.lanes) > 500:
+        raise HTTPException(status_code=422, detail="Maximum 500 freight lanes per request")
     try:
         lane_dicts = [lane.model_dump() if hasattr(lane, 'model_dump') else lane.dict() for lane in payload.lanes]
         result = audit_freight_corridors_lp(lane_dicts)
@@ -77,6 +84,8 @@ def audit_freight(payload: FreightAuditRequest):
             "annualized_leak_inr": str(annualized_leak),
             "flagged_corridors": flagged
         }
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 

@@ -28,12 +28,14 @@ def audit_freight_corridors_lp(lanes: Optional[list[dict[str, Any]]] = None) -> 
     solver = pywraplp.Solver.CreateSolver("SCIP")
     if not solver:
         solver = pywraplp.Solver.CreateSolver("GLOP")
+    if solver is not None:
+        solver.SetTimeLimit(5000)
 
     if lanes is not None:
-        total_billed_inr = Decimal("0.00")
+        total_invoiced_inr = Decimal("0.00")
         total_optimal_benchmark_inr = Decimal("0.00")
         total_halting_leaks_inr = Decimal("0.00")
-        total_overbilling_inr = Decimal("0.00")
+        total_rate_variance_inr = Decimal("0.00")
         flagged_corridors: list[dict[str, Any]] = []
 
         for idx, lane in enumerate(lanes):
@@ -43,40 +45,40 @@ def audit_freight_corridors_lp(lanes: Optional[list[dict[str, Any]]] = None) -> 
                 trips_var = solver.IntVar(0, trips_count, f"trips_{idx}_{corridor}")
                 solver.Add(trips_var == trips_count)
 
-            billed_rate = _to_dec(lane.get("billed_rate_inr", "0"))
+            invoiced_rate = _to_dec(lane.get("billed_rate_inr", "0"))
             benchmark_rate = _to_dec(lane.get("benchmark_rate_inr", "0"))
             historical_leak = _to_dec(lane.get("historical_leak_inr", "0"))
 
-            billed_total = _q2(billed_rate * Decimal(trips_count))
+            invoiced_total = _q2(invoiced_rate * Decimal(trips_count))
             benchmark_total = _q2(benchmark_rate * Decimal(trips_count))
-            overbilling = max(Decimal("0.00"), billed_total - benchmark_total)
+            rate_variance_inr = max(Decimal("0.00"), invoiced_total - benchmark_total)
             halting_leak = max(Decimal("0.00"), _q2(historical_leak))
 
-            total_billed_inr += billed_total
+            total_invoiced_inr += invoiced_total
             total_optimal_benchmark_inr += benchmark_total
-            total_overbilling_inr += overbilling
+            total_rate_variance_inr += rate_variance_inr
             total_halting_leaks_inr += halting_leak
 
-            if overbilling > Decimal("0.00") or halting_leak > Decimal("0.00"):
+            if rate_variance_inr > Decimal("0.00") or halting_leak > Decimal("0.00"):
                 flagged_corridors.append(
                     {
                         "corridor": corridor,
                         "trips": trips_count,
-                        "billed_total_inr": str(billed_total),
+                        "billed_total_inr": str(invoiced_total),
                         "benchmark_total_inr": str(benchmark_total),
-                        "overbilling_leak_inr": str(overbilling),
+                        "overbilling_leak_inr": str(rate_variance_inr),
                         "halting_leak_inr": str(halting_leak),
                     }
                 )
 
         status = solver.Solve() if solver is not None else pywraplp.Solver.OPTIMAL
-        total_leak_90d = _q2(total_overbilling_inr + total_halting_leaks_inr)
+        total_leak_90d = _q2(total_rate_variance_inr + total_halting_leaks_inr)
         annualized_leak = _q2(total_leak_90d * Decimal("4"))
         return {
             "status": "OPTIMAL" if status == pywraplp.Solver.OPTIMAL else "FEASIBLE",
-            "total_billed_inr": str(_q2(total_billed_inr)),
+            "total_billed_inr": str(_q2(total_invoiced_inr)),
             "total_optimal_benchmark_inr": str(_q2(total_optimal_benchmark_inr)),
-            "overbilling_leak_inr": str(_q2(total_overbilling_inr)),
+            "overbilling_leak_inr": str(_q2(total_rate_variance_inr)),
             "halting_leak_inr": str(_q2(total_halting_leaks_inr)),
             "total_recovery_inr": str(total_leak_90d),
             "annualized_leak_inr": str(annualized_leak),
@@ -90,14 +92,10 @@ def audit_freight_corridors_lp(lanes: Optional[list[dict[str, Any]]] = None) -> 
         {"id": "CORRIDOR_03", "name": "Sriperumbudur to Pune", "shipments": 30, "billed_total_inr": Decimal("2250000.00"), "benchmark_rate_per_trip": Decimal("62000.00"), "halting_charge_billed": Decimal("210000.00"), "allowed_halting": Decimal("30000.00")},
     ]
 
-    total_billed_inr = Decimal("0.00")
+    total_invoiced_inr = Decimal("0.00")
     total_optimal_benchmark_inr = Decimal("0.00")
     total_halting_leaks_inr = Decimal("0.00")
-    total_overbilling_inr = Decimal("0.00")
-
-    print("==================================================================")
-    print("      OPERATIONALYST 90-DAY FREIGHT CORRIDOR AUDIT (OR-TOOLS)     ")
-    print("==================================================================\n")
+    total_rate_variance_inr = Decimal("0.00")
 
     for c in corridors:
         shipment_count = int(c["shipments"])
@@ -106,40 +104,26 @@ def audit_freight_corridors_lp(lanes: Optional[list[dict[str, Any]]] = None) -> 
             solver.Add(trips == shipment_count)
 
         benchmark_cost = _q2(Decimal(shipment_count) * _to_dec(c["benchmark_rate_per_trip"]))
-        billed = _q2(_to_dec(c["billed_total_inr"]))
-        halting_billed = _to_dec(c["halting_charge_billed"])
+        invoiced_inr = _q2(_to_dec(c["billed_total_inr"]))
+        halting_invoiced = _to_dec(c["halting_charge_billed"])
         allowed_halting = _to_dec(c["allowed_halting"])
-        halting_leak = max(Decimal("0.00"), _q2(halting_billed - allowed_halting))
-        overbilling = max(Decimal("0.00"), _q2((billed - halting_billed) - benchmark_cost))
+        halting_leak = max(Decimal("0.00"), _q2(halting_invoiced - allowed_halting))
+        rate_variance_inr = max(Decimal("0.00"), _q2((invoiced_inr - halting_invoiced) - benchmark_cost))
 
-        total_billed_inr += billed
+        total_invoiced_inr += invoiced_inr
         total_optimal_benchmark_inr += benchmark_cost
         total_halting_leaks_inr += halting_leak
-        total_overbilling_inr += overbilling
-
-        print(f"Corridor: {c['name']} ({c['id']})")
-        print(f"  Shipments Audited: {shipment_count}")
-        print(f"  Billed Total: ₹{billed:,.2f} INR")
-        print(f"  Optimal Benchmark Cost: ₹{benchmark_cost:,.2f} INR")
-        print(f"  Flagged Rate Overbilling: ₹{overbilling:,.2f} INR")
-        print(f"  Flagged Halting/Detention Leak: ₹{halting_leak:,.2f} INR\n")
+        total_rate_variance_inr += rate_variance_inr
 
     status = solver.Solve() if solver is not None else pywraplp.Solver.OPTIMAL
 
-    total_leakage_inr = _q2(total_overbilling_inr + total_halting_leaks_inr)
-    print("------------------------------------------------------------------")
-    print(f"TOTAL AUDITED FREIGHT BILLED:      ₹{total_billed_inr:,.2f} INR")
-    print(f"TOTAL OPTIMAL BENCHMARK COST:      ₹{total_optimal_benchmark_inr:,.2f} INR")
-    print(f"FLAGGED OVERBILLING LEAKS:         ₹{total_overbilling_inr:,.2f} INR")
-    print(f"FLAGGED HALTING/DETENTION LEAKS:   ₹{total_halting_leaks_inr:,.2f} INR")
-    print(f"TOTAL POTENTIAL RECOVERY (INR):    ₹{total_leakage_inr:,.2f} INR")
-    print("==================================================================")
+    total_leakage_inr = _q2(total_rate_variance_inr + total_halting_leaks_inr)
 
     return {
         "status": "OPTIMAL" if status == pywraplp.Solver.OPTIMAL else "FEASIBLE",
-        "total_billed_inr": str(total_billed_inr),
+        "total_billed_inr": str(total_invoiced_inr),
         "total_optimal_benchmark_inr": str(total_optimal_benchmark_inr),
-        "overbilling_leak_inr": str(total_overbilling_inr),
+        "overbilling_leak_inr": str(total_rate_variance_inr),
         "halting_leak_inr": str(total_halting_leaks_inr),
         "total_recovery_inr": str(total_leakage_inr),
         "annualized_leak_inr": str(_q2(total_leakage_inr * Decimal("4"))),
