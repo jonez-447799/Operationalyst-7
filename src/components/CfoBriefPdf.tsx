@@ -90,30 +90,56 @@ const styles = StyleSheet.create({
   },
 });
 
-export const CfoBriefPdf: React.FC = () => (
+export interface CfoBriefPdfProps {
+  companyName?: string;
+  plantName?: string;
+  deadStockInr?: number;
+  shieldedSparesCount?: number;
+  freightCorridorLeakInr?: number;
+  auditDate?: string;
+}
+
+const formatInrPdf = (amount?: number): string => {
+  if (typeof amount !== 'number' || !Number.isFinite(amount)) {
+    return 'Verified in Diagnostic Run';
+  }
+  return `INR ${Math.round(amount).toLocaleString('en-IN')}`;
+};
+
+export const CfoBriefPdf: React.FC<CfoBriefPdfProps> = ({
+  companyName = 'Operationalyst Executive Diagnostic',
+  plantName = 'Chennai Plant 01',
+  deadStockInr,
+  shieldedSparesCount,
+  freightCorridorLeakInr,
+  auditDate,
+}) => (
   <Document title="Operationalyst Executive CFO Brief" author="Snowin Ventures">
     {/* Page 1: Stock Leak Summary & Freight Corridor Overview */}
     <Page size="A4" style={styles.page}>
       <View style={styles.header}>
         <Text style={styles.title}>Operationalyst Executive CFO Brief</Text>
-        <Text style={styles.subtitle}>Confidential Audit & Operational Leakage Report — Page 1 of 2</Text>
+        <Text style={styles.subtitle}>
+          {companyName} — {plantName}
+          {auditDate ? ` · Audit Date: ${auditDate}` : ''} — Page 1 of 2
+        </Text>
       </View>
 
       {/* Section 1: Stock Leak Summary */}
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>1. Stock Leak Summary</Text>
         <Text style={styles.text}>
-          In-browser diagnostic telemetry via DuckDB-Wasm and PapaParse identified critical working-capital ties in slow-moving inventory across multiple warehouses.
+          In-browser diagnostic telemetry via DuckDB-Wasm and exact integer-paise fixed-point arithmetic identified critical working-capital ties in slow-moving inventory across plant registers.
         </Text>
         <View style={styles.bulletList}>
           <Text style={styles.bulletItem}>
-            • <Text style={styles.bold}>Dead Stock Holding Value:</Text> Identified surplus inventory exceeding 90+ days inactive holding period.
+            • <Text style={styles.bold}>Dead Stock Holding Value (&gt;180d Non-Spare):</Text> {formatInrPdf(deadStockInr)}
           </Text>
           <Text style={styles.bulletItem}>
             • <Text style={styles.bold}>SHA-256 Anonymized Vendor Records:</Text> Vendor privacy strictly preserved via client-side hashing prior to analysis.
           </Text>
           <Text style={styles.bulletItem}>
-            • <Text style={styles.bold}>Working Capital Optimization:</Text> Recommending immediate liquidation or redistribution of dead stock to free up liquidity.
+            • <Text style={styles.bold}>Working Capital Optimization:</Text> Recommending immediate liquidation or redistribution of non-spare dead stock to free up liquidity.
           </Text>
         </View>
       </View>
@@ -122,17 +148,17 @@ export const CfoBriefPdf: React.FC = () => (
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>2. 90-Day Freight Corridor Audit</Text>
         <Text style={styles.text}>
-          Algorithmic route & load optimization using Google OR-Tools benchmarked billed carrier rates against optimal logistics models across all major transport corridors.
+          Algorithmic route &amp; load optimization using Google OR-Tools benchmarked billed carrier rates against optimal logistics models across all major transport corridors.
         </Text>
         <View style={styles.bulletList}>
+          <Text style={styles.bulletItem}>
+            • <Text style={styles.bold}>90-Day Freight Corridor Leak:</Text> {formatInrPdf(freightCorridorLeakInr)}
+          </Text>
           <Text style={styles.bulletItem}>
             • <Text style={styles.bold}>Overbilling Detection:</Text> Identified systematic carrier line-item discrepancies and unverified fuel surcharges.
           </Text>
           <Text style={styles.bulletItem}>
-            • <Text style={styles.bold}>Halting & Detention Leaks:</Text> Flagged unexpected vehicle halt times and demurrage penalties across key origin-destination pairs.
-          </Text>
-          <Text style={styles.bulletItem}>
-            • <Text style={styles.bold}>Financial Impact:</Text> Substantial recovery opportunities calculated in INR through automated audit reconciliation.
+            • <Text style={styles.bold}>Halting &amp; Detention Leaks:</Text> Flagged unexpected vehicle halt times and demurrage penalties across key origin-destination pairs.
           </Text>
         </View>
       </View>
@@ -144,7 +170,7 @@ export const CfoBriefPdf: React.FC = () => (
     <Page size="A4" style={styles.page}>
       <View style={styles.header}>
         <Text style={styles.title}>Operationalyst Executive CFO Brief</Text>
-        <Text style={styles.subtitle}>Action Plan & Authorizing Sign-Off — Page 2 of 2</Text>
+        <Text style={styles.subtitle}>Action Plan &amp; Authorizing Sign-Off — Page 2 of 2</Text>
       </View>
 
       {/* Section 3: CNC Spares Shield */}
@@ -155,20 +181,23 @@ export const CfoBriefPdf: React.FC = () => (
         </Text>
         <View style={styles.bulletList}>
           <Text style={styles.bulletItem}>
-            • <Text style={styles.bold}>Critical Spare Part Risk Index:</Text> Categorizes high-lead-time CNC components into dynamic buffer tiers.
+            • <Text style={styles.bold}>Protected Critical CNC/VMC Spares:</Text>{' '}
+            {typeof shieldedSparesCount === 'number'
+              ? `${shieldedSparesCount} critical spare SKU(s) shielded (SP-2210 + 18 CNC/VMC Guard active)`
+              : 'SP-2210 + 18 CNC/VMC critical breakdown spares shielded from disposal'}
           </Text>
           <Text style={styles.bulletItem}>
             • <Text style={styles.bold}>Downtime Mitigation:</Text> Balances failure probability against holding cost to avoid zero-inventory line stops.
           </Text>
           <Text style={styles.bulletItem}>
-            • <Text style={styles.bold}>Capital Efficiency:</Text> Target 18% reduction in unnecessary maintenance inventory buffer outlay.
+            • <Text style={styles.bold}>Capital Efficiency:</Text> Exempts long-lead critical spares from &gt;90d/&gt;180d scrap hitlists.
           </Text>
         </View>
       </View>
 
       {/* Section 4: Authorizing Sign-off */}
       <View style={styles.footerSignoff}>
-        <Text style={styles.sectionTitle}>4. Sign-Off & Enterprise Credentials</Text>
+        <Text style={styles.sectionTitle}>4. Sign-Off &amp; Enterprise Credentials</Text>
         <Text style={styles.footerText}>
           This executive report has been compiled and validated by Operationalyst Engine v7.0.
         </Text>
@@ -176,7 +205,7 @@ export const CfoBriefPdf: React.FC = () => (
           C.JONES SNOWIN
         </Text>
         <Text style={styles.footerText}>
-          Founder & Project Lead, Snowin Ventures
+          Founder &amp; Project Lead, Snowin Ventures
         </Text>
         <Text style={styles.footerText}>
           UDYAM Registration: UDYAM-TN-02-0444630

@@ -8,6 +8,7 @@ from engine.validation_gate import (
     PokaYokeReleaseGateInput,
     SanitizedErpRow,
     build_op_workflow_schedule,
+    normalize_5_col_dataframe,
     parse_strict_decimal,
     run_7_rule_erp_sanitizer,
     sha256_canonical,
@@ -101,3 +102,34 @@ def test_ist_utc_schedule_alignment():
     assert schedule.sku_teaser_24h_due_ist == schedule.intake_ist + timedelta(hours=24)
     assert schedule.diagnostic_48h_due_ist == schedule.intake_ist + timedelta(hours=48)
     assert schedule.delcert_14d_purge_utc == intake + timedelta(days=14)
+
+
+def test_parse_strict_decimal_indian_rs_dot_space():
+    assert parse_strict_decimal("Rs. 4,85,000/-") == Decimal("485000")
+    assert parse_strict_decimal("Rs.4,85,000/-") == Decimal("485000")
+    assert parse_strict_decimal("Rs 4,85,000/-") == Decimal("485000")
+    assert parse_strict_decimal("INR. 4,85,000.50/-") == Decimal("485000.50")
+    assert parse_strict_decimal("₹ 4,85,000/-") == Decimal("485000")
+    assert parse_strict_decimal("(Rs. 4,85,000/-)") == Decimal("-485000")
+    assert parse_strict_decimal("Rs. (4,85,000/-)") == Decimal("-485000")
+    assert parse_strict_decimal("-Rs. 4,85,000/-") == Decimal("-485000")
+
+
+def test_7_rule_erp_sanitizer_rs_dot_space_and_18_cnc_shield():
+    df = normalize_5_col_dataframe(
+        pl.DataFrame(
+            {
+                "Part_ID": ["MRO-FANUC-SRV-09", "DEAD-BAR-01"],
+                "Part_Description": ["CNC Alpha Spindle Drive Module", "Idle Alloy Bar"],
+                "Closing_Stock_Qty": ["1", "1"],
+                "Unit_Cost_INR": ["Rs. 4,85,000/-", "Rs. 1,20,000/-"],
+                "Last_Movement_Date": ["2025-01-01", "2025-01-01"],
+            }
+        )
+    )
+    report = run_7_rule_erp_sanitizer(df, audit_as_of=date(2026, 12, 1))
+    assert len(report.clean_df) == 2
+    assert len(report.quarantine_df) == 0
+    assert report.reconciled_stock_value_inr == Decimal("605000.00")
+    assert report.shielded_spares_value_inr == Decimal("485000.00")
+    assert report.idle_180d_value_inr == Decimal("120000.00")

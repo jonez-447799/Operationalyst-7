@@ -15,23 +15,30 @@ export function normalizeUom(raw: string): string {
 }
 
 export function parseIndianNumber(raw: any): number {
-  if (typeof raw === 'number') return isNaN(raw) ? 0 : raw;
-  if (!raw) return 0;
+  if (typeof raw === 'number') return Number.isFinite(raw) ? raw : 0;
+  if (raw === undefined || raw === null || raw === '') return 0;
   let str = String(raw).trim();
+  if (!str) return 0;
   let isNegative = false;
   if (str.startsWith('(') && str.endsWith(')')) {
     isNegative = true;
     str = str.slice(1, -1).trim();
   }
-  str = str.replace(/[₹]|Rs\.?|INR/gi, '');
+  str = str.replace(/₹|\bINR(?:\.|\b)|\bRS(?:\.|\b)/gi, '').trim();
+  if (str.startsWith('(') && str.endsWith(')')) {
+    isNegative = true;
+    str = str.slice(1, -1).trim();
+  }
+  str = str.replace(/\/-\s*$/, '').trim();
   str = str.replace(/(Dr|Cr)\.?$/gi, (match) => {
     if (match.toUpperCase().startsWith('CR')) isNegative = true;
     return '';
   });
-  str = str.replace(/\b(NOS|PCS|EA|KG|KGS|MTR|MTRS|SET|SETS|LTR|LTRS)\b/gi, '');
-  str = str.replace(/,/g, '').trim();
-  const val = parseFloat(str);
-  if (isNaN(val)) return 0;
+  str = str.replace(/\b(NOS|PCS|EA|KG|KGS|MTR|MTRS|SET|SETS|LTR|LTRS)\b\.?/gi, '');
+  str = str.replace(/,/g, '').replace(/\s+/g, '');
+  if (!/^[+-]?(\d+(\.\d+)?|\.\d+)$/.test(str)) return 0;
+  const val = Number(str);
+  if (!Number.isFinite(val)) return 0;
   return isNegative ? -Math.abs(val) : val;
 }
 

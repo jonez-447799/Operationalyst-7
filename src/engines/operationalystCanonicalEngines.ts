@@ -81,6 +81,7 @@ export interface NormalizedErpRow {
   minSafetyQty: number;
   totalBookValue: number;
   totalValue: number;
+  totalBookValuePaise?: number;
   vendorHash?: string;
 }
 
@@ -101,6 +102,11 @@ export interface EngineP1Result {
   slowMovingValue91to180d: number;
   annualOdCarryingBurn22Pct: number;
   caroBankDpExposure75PctHaircut: number;
+  totalInventoryValuePaise?: number;
+  deadStockValueOver180dPaise?: number;
+  slowMovingValue91to180dPaise?: number;
+  annualOdCarryingBurn22PctPaise?: number;
+  caroBankDpExposure75PctHaircutPaise?: number;
   as2Buckets: {
     b0to90: number;
     b91to180: number;
@@ -175,8 +181,131 @@ export interface EngineP4Result {
   netRupeeVariance: number;
 }
 
-function roundPaise(val: number): number {
-  return Math.round(val * 100) / 100;
+const MICRO_SCALE_DIGITS = 6;
+const MICRO_SCALE_FACTOR = 1_000_000n;
+const PAISE_SCALE_DIGITS = 2;
+const MICRO_PRODUCT_TO_PAISE_DIVISOR = 10_000_000_000n;
+
+function roundHalfUpDivBigInt(numerator: bigint, denominator: bigint): bigint {
+  const negative = numerator < 0n;
+  const absNum = negative ? -numerator : numerator;
+  const quotient = (absNum + denominator / 2n) / denominator;
+  return negative && quotient > 0n ? -quotient : quotient;
+}
+
+function parseDecimalStringToScaledBigInt(clean: string, scaleDigits: number): bigint {
+  const negative = clean.startsWith('-');
+  const unsigned = clean.replace(/^[+-]/, '');
+  const [intPartRaw = '0', fracPartRaw = ''] = unsigned.split('.');
+  const intPart = intPartRaw || '0';
+  const padded = fracPartRaw.padEnd(scaleDigits + 1, '0');
+  const keptFrac = padded.slice(0, scaleDigits);
+  const nextDigit = Number(padded[scaleDigits] ?? '0');
+  const scaleFactor = 10n ** BigInt(scaleDigits);
+  let mag = BigInt(intPart) * scaleFactor + (keptFrac ? BigInt(keptFrac) : 0n);
+  if (nextDigit >= 5) {
+    mag += 1n;
+  }
+  return negative && mag > 0n ? -mag : mag;
+}
+
+function scaledBigIntToString(scaled: bigint, scaleDigits: number, trimTrailingZeros: boolean): string {
+  const negative = scaled < 0n;
+  const absVal = negative ? -scaled : scaled;
+  const scaleFactor = 10n ** BigInt(scaleDigits);
+  const intPart = absVal / scaleFactor;
+  const fracPart = absVal % scaleFactor;
+  let fracStr = fracPart.toString().padStart(scaleDigits, '0');
+  if (trimTrailingZeros) {
+    fracStr = fracStr.replace(/0+$/, '');
+  }
+  const sign = negative && absVal > 0n ? '-' : '';
+  return fracStr.length > 0 ? `${sign}${intPart.toString()}.${fracStr}` : `${sign}${intPart.toString()}`;
+}
+
+export function isProtectedCriticalSpareSku(skuId: string, explicitFlag?: unknown): boolean {
+  const normSku = stripOwaspFormulaPrefixes(skuId).trim().toUpperCase();
+  if (CRITICAL_PROTECTED_SPARE_SKUS.has(normSku)) {
+    return true;
+  }
+  if (explicitFlag === true) {
+    return true;
+  }
+  if (
+    typeof explicitFlag === 'string' &&
+    ['true', '1', 'yes', 'y'].includes(explicitFlag.trim().toLowerCase())
+  ) {
+    return true;
+  }
+  return false;
+}
+
+export function cleanIndianNumericString(val: string | number | undefined | null): string | null {
+  if (val === undefined || val === null || val === '') return null;
+  if (typeof val === 'number') {
+    if (!Number.isFinite(val)) return null;
+    const rawStr = val.toString();
+    if (!/[eE]/.test(rawStr)) return rawStr;
+    return val.toFixed(12).replace(/\.?0+$/, '') || '0';
+  }
+
+  let clean = val.toString().trim();
+  if (!clean) return null;
+
+  let isNegativeParen = false;
+  if (/^\(.*\)$/.test(clean)) {
+    isNegativeParen = true;
+    clean = clean.slice(1, -1).trim();
+  }
+
+  clean = clean.replace(/₹|\bINR(?:\.|\b)|\bRS(?:\.|\b)/gi, '').trim();
+  if (/^\(.*\)$/.test(clean)) {
+    isNegativeParen = true;
+    clean = clean.slice(1, -1).trim();
+  }
+  clean = clean.replace(/\/-\s*$/, '').trim();
+  clean = clean.replace(/\s*(Nos|Kg|Kgs|Mtr|Mtrs|Pcs|Boxes|Units|Ltr|Ltrs)\b\.?/gi, '');
+  clean = clean.replace(/\s*(Cr|Dr)\b/gi, '');
+  clean = clean.replace(/,/g, '');
+  clean = clean.replace(/\s+/g, '');
+
+  if (isNegativeParen && !clean.startsWith('-')) {
+    clean = '-' + clean.replace(/^\+/, '');
+  }
+
+  if (!/^[+-]?(\d+(\.\d+)?|\.\d+)$/.test(clean)) {
+    return null;
+  }
+
+  return clean;
+}
+
+export function parseIndianDecimalMicro(val: string | number | undefined | null): bigint | null {
+  const clean = cleanIndianNumericString(val);
+  if (clean === null) return null;
+  return parseDecimalStringToScaledBigInt(clean, MICRO_SCALE_DIGITS);
+}
+
+export function parseIndianAmountPaise(val: string | number | undefined | null): bigint | null {
+  const clean = cleanIndianNumericString(val);
+  if (clean === null) return null;
+  return parseDecimalStringToScaledBigInt(clean, PAISE_SCALE_DIGITS);
+}
+
+export function multiplyMicroToPaise(qtyMicro: bigint, costMicro: bigint): bigint {
+  return roundHalfUpDivBigInt(qtyMicro * costMicro, MICRO_PRODUCT_TO_PAISE_DIVISOR);
+}
+
+export function paiseToInrString(paise: bigint): string {
+  return scaledBigIntToString(paise, PAISE_SCALE_DIGITS, false);
+}
+
+export function paiseToInrNumber(paise: bigint): number {
+  return Number(scaledBigIntToString(paise, PAISE_SCALE_DIGITS, true));
+}
+
+export function microToQuantityNumber(micro: bigint): number {
+  return Number(scaledBigIntToString(micro, MICRO_SCALE_DIGITS, true));
 }
 
 /**
@@ -335,34 +464,9 @@ export async function stripVendorColumnsClientSideSha256(
  * so negative stock or unit costs are quarantined instead of flipped positive.
  */
 export function parseIndianNumber(val: string | number | undefined | null): number {
-  if (val === undefined || val === null || val === '') return NaN;
   if (typeof val === 'number') return Number.isFinite(val) ? val : NaN;
-
-  let clean = val.toString().trim();
-  if (!clean) return NaN;
-
-  // Handle accounting negative parentheses e.g. (₹1,250.00) -> -1250.00
-  let isNegativeParen = false;
-  if (/^\(.*\)$/.test(clean)) {
-    isNegativeParen = true;
-    clean = clean.slice(1, -1).trim();
-  }
-
-  clean = clean.replace(/₹|\bINR\b|\bRS\.?\b/gi, '');
-  clean = clean.replace(/\/-\s*$/, '');
-  clean = clean.replace(/\s*(Nos|Kg|Kgs|Mtr|Mtrs|Pcs|Boxes|Units|Ltr|Ltrs)\b\.?/gi, '');
-  clean = clean.replace(/\s*(Cr|Dr)\b/gi, '');
-  clean = clean.replace(/,/g, '');
-  clean = clean.replace(/\s+/g, '');
-
-  if (isNegativeParen && !clean.startsWith('-')) {
-    clean = '-' + clean;
-  }
-
-  if (!/^[+-]?(\d+(\.\d+)?|\.\d+)$/.test(clean)) {
-    return NaN;
-  }
-
+  const clean = cleanIndianNumericString(val);
+  if (clean === null) return NaN;
   const num = Number(clean);
   return Number.isFinite(num) ? num : NaN;
 }
@@ -474,8 +578,10 @@ export function normalizeErpStockRegister(
 
     const rawQtyCandidate =
       raw.stockQty ?? mapped.Closing_Stock_Qty ?? raw.Closing_Stock_Qty ?? raw.qty_on_hand;
-    const stockQty = parseIndianNumber(rawQtyCandidate as string | number | undefined);
-    if (isNaN(stockQty)) {
+    const stockQtyMicro = parseIndianDecimalMicro(
+      rawQtyCandidate as string | number | undefined
+    );
+    if (stockQtyMicro === null) {
       quarantinedRows.push({
         rawRow: raw,
         reasonCode: 'NAN_FIELD',
@@ -483,7 +589,8 @@ export function normalizeErpStockRegister(
       });
       continue;
     }
-    if (stockQty < 0) {
+    const stockQty = microToQuantityNumber(stockQtyMicro);
+    if (stockQtyMicro < 0n) {
       quarantinedRows.push({
         rawRow: raw,
         reasonCode: 'NEGATIVE_QTY',
@@ -494,8 +601,10 @@ export function normalizeErpStockRegister(
 
     const rawCostCandidate =
       raw.unitCost ?? mapped.Unit_Cost_INR ?? raw.Unit_Cost_INR ?? raw.unit_cost_inr;
-    const unitCost = parseIndianNumber(rawCostCandidate as string | number | undefined);
-    if (isNaN(unitCost) || unitCost < 0) {
+    const unitCostMicro = parseIndianDecimalMicro(
+      rawCostCandidate as string | number | undefined
+    );
+    if (unitCostMicro === null || unitCostMicro < 0n) {
       quarantinedRows.push({
         rawRow: raw,
         reasonCode: 'INVALID_COST',
@@ -503,9 +612,12 @@ export function normalizeErpStockRegister(
       });
       continue;
     }
+    const unitCost = microToQuantityNumber(unitCostMicro);
 
-    const rawNrv = parseIndianNumber(raw.nrvFloorPrice);
-    const nrvFloorPrice = isNaN(rawNrv) || rawNrv < 0 ? unitCost : rawNrv;
+    const rawNrvMicro = parseIndianDecimalMicro(raw.nrvFloorPrice);
+    const nrvMicro =
+      rawNrvMicro === null || rawNrvMicro < 0n ? unitCostMicro : rawNrvMicro;
+    const nrvFloorPrice = microToQuantityNumber(nrvMicro);
 
     const rawMoveCandidate =
       raw.lastMovementDate ??
@@ -530,11 +642,7 @@ export function normalizeErpStockRegister(
       raw.isCriticalCncSpare ??
       mapped.Is_Reserve_Spare ??
       raw.Is_Reserve_Spare;
-    const isCriticalSpare =
-      CRITICAL_PROTECTED_SPARE_SKUS.has(skuId.toUpperCase()) ||
-      criticalValue === true ||
-      (typeof criticalValue === 'string' &&
-        ['true', '1', 'yes', 'y'].includes(criticalValue.trim().toLowerCase()));
+    const isCriticalSpare = isProtectedCriticalSpareSku(skuId, criticalValue);
 
     const rawDescCandidate =
       raw.itemDescription ??
@@ -545,7 +653,8 @@ export function normalizeErpStockRegister(
     const itemDescription = stripOwaspFormulaPrefixes(rawDescCandidate) || skuId;
     const category =
       stripOwaspFormulaPrefixes(raw.category ?? mapped.Category ?? raw.Category) || 'GENERAL';
-    const totalBookValue = roundPaise(stockQty * unitCost);
+    const totalBookValuePaise = multiplyMicroToPaise(stockQtyMicro, unitCostMicro);
+    const totalBookValue = paiseToInrNumber(totalBookValuePaise);
 
     validRows.push({
       skuId,
@@ -564,6 +673,7 @@ export function normalizeErpStockRegister(
       minSafetyQty,
       totalBookValue,
       totalValue: totalBookValue,
+      totalBookValuePaise: Number(totalBookValuePaise),
       ...(typeof raw.vendorHash === 'string' ? { vendorHash: raw.vendorHash } : {}),
     });
   }
@@ -599,24 +709,35 @@ export function runEngineP1DeadStockCaroAndAs2(
   rows: NormalizedErpRow[],
   auditDate?: string
 ): EngineP1Result {
-  let totalInventoryValue = 0;
-  let deadStockValueOver180d = 0;
-  let slowMovingValue91to180d = 0;
-  let scrapRecoveryPotential = 0;
+  let totalInventoryPaise = 0n;
+  let deadStockPaise = 0n;
+  let slowMovingPaise = 0n;
+  let scrapRecoveryPaise = 0n;
 
-  const as2Buckets = {
-    b0to90: 0,
-    b91to180: 0,
-    b181to365: 0,
-    bOver365: 0,
-  };
+  let b0to90Paise = 0n;
+  let b91to180Paise = 0n;
+  let b181to365Paise = 0n;
+  let bOver365Paise = 0n;
 
   const criticalSpareRestockAlerts: EngineP1Result['criticalSpareRestockAlerts'] = [];
   let criticalCncSparesShieldedCount = 0;
 
   for (const item of rows) {
-    const val = roundPaise(item.totalBookValue);
-    totalInventoryValue = roundPaise(totalInventoryValue + val);
+    const qtyMicro = parseIndianDecimalMicro(item.stockQty) ?? 0n;
+    const costMicro = parseIndianDecimalMicro(item.unitCost) ?? 0n;
+    const valPaise =
+      typeof item.totalBookValuePaise === 'number' &&
+      Number.isSafeInteger(item.totalBookValuePaise)
+        ? BigInt(item.totalBookValuePaise)
+        : (parseIndianAmountPaise(item.totalBookValue) ??
+            multiplyMicroToPaise(qtyMicro, costMicro));
+
+    totalInventoryPaise += valPaise;
+
+    const isProtected = isProtectedCriticalSpareSku(
+      item.skuId,
+      item.isCriticalSpare || item.isCriticalCncSpare
+    );
 
     const dynamicAge =
       auditDate && item.lastMovementDate
@@ -625,30 +746,31 @@ export function runEngineP1DeadStockCaroAndAs2(
     const effectiveAgeDays = dynamicAge !== null ? dynamicAge : item.ageDays;
 
     if (effectiveAgeDays <= 90) {
-      as2Buckets.b0to90 = roundPaise(as2Buckets.b0to90 + val);
+      b0to90Paise += valPaise;
     } else if (effectiveAgeDays <= 180) {
-      as2Buckets.b91to180 = roundPaise(as2Buckets.b91to180 + val);
-      slowMovingValue91to180d = roundPaise(slowMovingValue91to180d + val);
+      b91to180Paise += valPaise;
+      slowMovingPaise += valPaise;
     } else if (effectiveAgeDays <= 365) {
-      as2Buckets.b181to365 = roundPaise(as2Buckets.b181to365 + val);
-      if (!item.isCriticalSpare) {
-        deadStockValueOver180d = roundPaise(deadStockValueOver180d + val);
+      b181to365Paise += valPaise;
+      if (!isProtected) {
+        deadStockPaise += valPaise;
       }
     } else {
-      as2Buckets.bOver365 = roundPaise(as2Buckets.bOver365 + val);
-      if (!item.isCriticalSpare) {
-        deadStockValueOver180d = roundPaise(deadStockValueOver180d + val);
+      bOver365Paise += valPaise;
+      if (!isProtected) {
+        deadStockPaise += valPaise;
       }
     }
 
-    if (effectiveAgeDays > 180 && !item.isCriticalSpare) {
-      scrapRecoveryPotential = roundPaise(scrapRecoveryPotential + item.stockQty * item.nrvFloorPrice);
-    } else if (item.isCriticalSpare) {
+    if (effectiveAgeDays > 180 && !isProtected) {
+      const nrvMicro = parseIndianDecimalMicro(item.nrvFloorPrice) ?? costMicro;
+      scrapRecoveryPaise += multiplyMicroToPaise(qtyMicro, nrvMicro);
+    } else if (isProtected) {
       criticalCncSparesShieldedCount++;
     }
 
     const needsRestock = item.stockQty < item.minSafetyQty;
-    const isLongLeadCritical = item.isCriticalSpare || item.leadTimeDays >= 60;
+    const isLongLeadCritical = isProtected || item.leadTimeDays >= 60;
     if (isLongLeadCritical && needsRestock) {
       criticalSpareRestockAlerts.push({
         skuId: item.skuId,
@@ -660,17 +782,27 @@ export function runEngineP1DeadStockCaroAndAs2(
     }
   }
 
-  const annualOdCarryingBurn22Pct = roundPaise(deadStockValueOver180d * 0.22);
-  const caroBankDpExposure75PctHaircut = roundPaise(deadStockValueOver180d * 0.75);
+  const annualBurnPaise = roundHalfUpDivBigInt(deadStockPaise * 22n, 100n);
+  const dpExposurePaise = roundHalfUpDivBigInt(deadStockPaise * 75n, 100n);
 
   return {
-    totalInventoryValue,
-    deadStockValueOver180d,
-    slowMovingValue91to180d,
-    annualOdCarryingBurn22Pct,
-    caroBankDpExposure75PctHaircut,
-    as2Buckets,
-    scrapRecoveryPotential,
+    totalInventoryValue: paiseToInrNumber(totalInventoryPaise),
+    deadStockValueOver180d: paiseToInrNumber(deadStockPaise),
+    slowMovingValue91to180d: paiseToInrNumber(slowMovingPaise),
+    annualOdCarryingBurn22Pct: paiseToInrNumber(annualBurnPaise),
+    caroBankDpExposure75PctHaircut: paiseToInrNumber(dpExposurePaise),
+    totalInventoryValuePaise: Number(totalInventoryPaise),
+    deadStockValueOver180dPaise: Number(deadStockPaise),
+    slowMovingValue91to180dPaise: Number(slowMovingPaise),
+    annualOdCarryingBurn22PctPaise: Number(annualBurnPaise),
+    caroBankDpExposure75PctHaircutPaise: Number(dpExposurePaise),
+    as2Buckets: {
+      b0to90: paiseToInrNumber(b0to90Paise),
+      b91to180: paiseToInrNumber(b91to180Paise),
+      b181to365: paiseToInrNumber(b181to365Paise),
+      bOver365: paiseToInrNumber(bOver365Paise),
+    },
+    scrapRecoveryPotential: paiseToInrNumber(scrapRecoveryPaise),
     criticalCncSparesShieldedCount,
     criticalSpareRestockAlerts,
   };
@@ -714,10 +846,10 @@ export function runEngineP2DualGateOtif(orders: OtifDispatchRow[]): EngineP2Resu
 }
 
 export function runEngineP3FreightAndDetentionAudit(shipments: FreightShipmentRow[]): EngineP3Result {
-  let totalBilledFreight = 0;
-  let totalContractedFreight = 0;
-  let overbillingAmount = 0;
-  let detentionChargesAllowed = 0;
+  let totalBilledPaise = 0n;
+  let totalContractedPaise = 0n;
+  let overbillingPaise = 0n;
+  let detentionAllowedPaise = 0n;
   const seenLrKeys = new Set<string>();
   const duplicateLrs: string[] = [];
 
@@ -729,29 +861,36 @@ export function runEngineP3FreightAndDetentionAudit(shipments: FreightShipmentRo
       seenLrKeys.add(compositeKey);
     }
 
-    totalBilledFreight += s.billedRate;
-    totalContractedFreight += s.contractedRate;
+    const billedPaise = parseIndianAmountPaise(s.billedRate) ?? 0n;
+    const contractedPaise = parseIndianAmountPaise(s.contractedRate) ?? 0n;
 
-    if (s.billedRate > s.contractedRate) {
-      overbillingAmount += s.billedRate - s.contractedRate;
+    totalBilledPaise += billedPaise;
+    totalContractedPaise += contractedPaise;
+
+    if (billedPaise > contractedPaise) {
+      overbillingPaise += billedPaise - contractedPaise;
     }
 
-    const freeWindow = s.freeWindowHours ?? 24;
-    const hourlyRate = s.detentionRatePerHour ?? 200;
-    if (s.detentionHours > freeWindow) {
-      detentionChargesAllowed += (s.detentionHours - freeWindow) * hourlyRate;
+    const freeWindowMicro = parseIndianDecimalMicro(s.freeWindowHours ?? 24) ?? 24n * MICRO_SCALE_FACTOR;
+    const detentionHoursMicro = parseIndianDecimalMicro(s.detentionHours) ?? 0n;
+    const hourlyRateMicro = parseIndianDecimalMicro(s.detentionRatePerHour ?? 200) ?? 200n * MICRO_SCALE_FACTOR;
+    if (detentionHoursMicro > freeWindowMicro) {
+      detentionAllowedPaise += multiplyMicroToPaise(
+        detentionHoursMicro - freeWindowMicro,
+        hourlyRateMicro
+      );
     }
   }
 
-  const auditedPayableFreight = totalContractedFreight + detentionChargesAllowed;
+  const auditedPayablePaise = totalContractedPaise + detentionAllowedPaise;
 
   return {
-    totalBilledFreight,
-    totalContractedFreight,
-    overbillingAmount,
-    detentionChargesAllowed,
+    totalBilledFreight: paiseToInrNumber(totalBilledPaise),
+    totalContractedFreight: paiseToInrNumber(totalContractedPaise),
+    overbillingAmount: paiseToInrNumber(overbillingPaise),
+    detentionChargesAllowed: paiseToInrNumber(detentionAllowedPaise),
     duplicateLrs,
-    auditedPayableFreight,
+    auditedPayableFreight: paiseToInrNumber(auditedPayablePaise),
   };
 }
 
@@ -759,42 +898,45 @@ export function runEngineP4BlindBinVariance(items: BlindBinRow[]): EngineP4Resul
   const totalItems = items.length;
   let matchedCount = 0;
   let recountRequiredCount = 0;
-  let totalShrinkageQty = 0;
-  let totalShrinkageValue = 0;
-  let totalSurplusQty = 0;
-  let totalSurplusValue = 0;
+  let totalShrinkageQtyMicro = 0n;
+  let totalShrinkagePaise = 0n;
+  let totalSurplusQtyMicro = 0n;
+  let totalSurplusPaise = 0n;
 
   for (const item of items) {
-    if (item.pass1Count !== item.pass2Count) {
+    const pass1Micro = parseIndianDecimalMicro(item.pass1Count) ?? 0n;
+    const pass2Micro = parseIndianDecimalMicro(item.pass2Count) ?? 0n;
+    if (pass1Micro !== pass2Micro) {
       recountRequiredCount++;
       continue;
     }
 
-    const physicalCount = item.pass1Count;
-    const diff = physicalCount - item.bookQty;
+    const bookMicro = parseIndianDecimalMicro(item.bookQty) ?? 0n;
+    const costMicro = parseIndianDecimalMicro(item.unitCost) ?? 0n;
+    const diffMicro = pass1Micro - bookMicro;
 
-    if (diff === 0) {
+    if (diffMicro === 0n) {
       matchedCount++;
-    } else if (diff < 0) {
-      const shrinkQty = Math.abs(diff);
-      totalShrinkageQty += shrinkQty;
-      totalShrinkageValue += shrinkQty * item.unitCost;
+    } else if (diffMicro < 0n) {
+      const shrinkMicro = -diffMicro;
+      totalShrinkageQtyMicro += shrinkMicro;
+      totalShrinkagePaise += multiplyMicroToPaise(shrinkMicro, costMicro);
     } else {
-      totalSurplusQty += diff;
-      totalSurplusValue += diff * item.unitCost;
+      totalSurplusQtyMicro += diffMicro;
+      totalSurplusPaise += multiplyMicroToPaise(diffMicro, costMicro);
     }
   }
 
-  const netRupeeVariance = totalSurplusValue - totalShrinkageValue;
+  const netRupeeVariancePaise = totalSurplusPaise - totalShrinkagePaise;
 
   return {
     totalItems,
     matchedCount,
     recountRequiredCount,
-    totalShrinkageQty,
-    totalShrinkageValue,
-    totalSurplusQty,
-    totalSurplusValue,
-    netRupeeVariance,
+    totalShrinkageQty: microToQuantityNumber(totalShrinkageQtyMicro),
+    totalShrinkageValue: paiseToInrNumber(totalShrinkagePaise),
+    totalSurplusQty: microToQuantityNumber(totalSurplusQtyMicro),
+    totalSurplusValue: paiseToInrNumber(totalSurplusPaise),
+    netRupeeVariance: paiseToInrNumber(netRupeeVariancePaise),
   };
 }

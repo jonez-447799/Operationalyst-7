@@ -2557,9 +2557,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                   <div>
                     GST Status:{' '}
                     <strong className="text-slate-200">
-                      {proformaInvoice.gstinOptional
-                        ? `GSTIN: ${proformaInvoice.gstinOptional}`
-                        : 'MSME Exempt / SAC 998311'}
+                      0% GST Bill of Supply (No GSTIN · MSME Exempt / SAC 998311)
                     </strong>
                   </div>
                 </div>
@@ -2601,7 +2599,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                   {paidReceipt.sellerBrand} ({paidReceipt.sellerLocation})
                 </h3>
                 <p className="text-slate-400">
-                  Beneficiary: <strong className="text-white">{paidReceipt.beneficiaryName}</strong> · Udyam MSME: <strong className="text-sky-300">{paidReceipt.udyamMsmeNumber}</strong>
+                  Beneficiary: <strong className="text-white">{paidReceipt.beneficiaryName}</strong> · Udyam MSME: <strong className="text-sky-300">{paidReceipt.udyamMsmeNumber}</strong> · <strong className="text-amber-300">0% GST Bill of Supply (No GSTIN)</strong>
                 </p>
               </div>
 

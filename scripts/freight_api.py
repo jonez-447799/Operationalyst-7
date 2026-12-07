@@ -1,6 +1,7 @@
-import sys
+from decimal import Decimal
 import os
-from typing import List, Optional, Dict, Any
+import sys
+from typing import Any, Dict, List, Optional
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -14,8 +15,8 @@ except ImportError:
     try:
         from scripts.freight_corridor_ortools import audit_freight_corridors_lp
     except ImportError:
-        def audit_freight_corridors_lp(lanes: list) -> dict:
-            return {"status": "mock", "annualized_leak_inr": 0, "flagged_corridors": []}
+        def audit_freight_corridors_lp(lanes: Optional[list] = None) -> dict:
+            return {"status": "mock", "annualized_leak_inr": "0.00", "flagged_corridors": []}
 
 app = FastAPI(
     title="Operationalyst Freight Audit API",
@@ -42,11 +43,11 @@ app.add_middleware(
 class FreightLane(BaseModel):
     corridor: str
     trips: int = Field(default=1, ge=1)
-    billed_rate_inr: float = Field(ge=0)
-    benchmark_rate_inr: float = Field(ge=0)
+    billed_rate_inr: Decimal = Field(ge=Decimal("0"))
+    benchmark_rate_inr: Decimal = Field(ge=Decimal("0"))
     vehicle_type: Optional[str] = "9T FTL"
     carrier: Optional[str] = None
-    historical_leak_inr: Optional[float] = 0.0
+    historical_leak_inr: Optional[Decimal] = Decimal("0")
 
 class FreightAuditRequest(BaseModel):
     lanes: List[FreightLane]
@@ -66,14 +67,14 @@ def audit_freight(payload: FreightAuditRequest):
         lane_dicts = [lane.model_dump() if hasattr(lane, 'model_dump') else lane.dict() for lane in payload.lanes]
         result = audit_freight_corridors_lp(lane_dicts)
         
-        annualized_leak = result.get("annualized_leak_inr", 0) if isinstance(result, dict) else 0
+        annualized_leak = result.get("annualized_leak_inr", "0.00") if isinstance(result, dict) else "0.00"
         flagged = result.get("flagged_corridors", []) if isinstance(result, dict) else []
 
         return {
             "status": "success",
             "plant_name": payload.plant_name,
             "audit_summary": result,
-            "annualized_leak_inr": annualized_leak,
+            "annualized_leak_inr": str(annualized_leak),
             "flagged_corridors": flagged
         }
     except Exception as e:

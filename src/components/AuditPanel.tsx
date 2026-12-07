@@ -15,7 +15,10 @@ export const AuditPanel: React.FC = () => {
   const [diagnosticResult, setDiagnosticResult] = useState<DiagnosticResult | null>(null);
 
   useEffect(() => {
-    const apiUrl = import.meta.env.VITE_FREIGHT_API_URL;
+    const envObj = (
+      import.meta as unknown as { env?: Record<string, string | undefined> }
+    ).env;
+    const apiUrl = envObj?.VITE_FREIGHT_API_URL;
     if (apiUrl) {
       fetch(`${apiUrl}/health`)
         .then((res) => res.json())
@@ -54,10 +57,10 @@ export const AuditPanel: React.FC = () => {
     <div className="w-full max-w-4xl mx-auto p-6 bg-black text-[#F8FAFC] border border-[#F59E0B]/30 rounded-xl shadow-2xl space-y-6">
       <div className="border-b border-[#F59E0B]/20 pb-4">
         <h2 className="text-2xl font-bold tracking-tight text-[#F59E0B]">
-          In-Browser CSV Diagnostic & Freight Corridor Audit
+          In-Browser CSV Diagnostic &amp; Freight Corridor Audit
         </h2>
         <p className="text-sm text-[#F8FAFC]/70 mt-1">
-          SHA-256 Client-Side Anonymization & DuckDB-Wasm Dead Stock Engine
+          SHA-256 Client-Side Anonymization &amp; DuckDB-Wasm Exact-Paise Dead Stock Engine
         </p>
       </div>
 
@@ -91,10 +94,10 @@ export const AuditPanel: React.FC = () => {
       <div className="border border-dashed border-[#F59E0B]/50 rounded-lg p-6 text-center bg-[#121212]/50">
         <label className="cursor-pointer inline-flex flex-col items-center justify-center space-y-2">
           <span className="text-sm font-medium text-[#F59E0B]">
-            {loading ? 'Processing CSV with DuckDB-Wasm...' : 'Upload 6-Column Inventory CSV'}
+            {loading ? 'Processing CSV with DuckDB-Wasm...' : 'Upload 5-Column or 6-Column Inventory CSV'}
           </span>
           <span className="text-xs text-[#F8FAFC]/60">
-            Columns: SKU, Vendor, Qty, UnitCost, DaysIdle, IsCriticalSpare
+            Canonical 5-col (Part_ID, Part_Description, Closing_Stock_Qty, Unit_Cost_INR, Last_Movement_Date) or 6-col (SKU, Vendor, Qty, UnitCost, DaysIdle, IsCriticalSpare)
           </span>
           <input
             type="file"

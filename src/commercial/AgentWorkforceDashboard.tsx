@@ -389,7 +389,11 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
     setNoticeMsg(null);
     setErrorMsg(null);
 
-    const savedLocal = saveFounderBillingToBrowser(billingConfig);
+    const payloadToSave: FounderBillingConfig = {
+      ...billingConfig,
+      gstinOptional: '',
+    };
+    const savedLocal = saveFounderBillingToBrowser(payloadToSave);
     setBillingConfig(savedLocal);
 
     try {
@@ -399,7 +403,7 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
           'Content-Type': 'application/json',
           'x-admin-key': adminKey.trim(),
         },
-        body: JSON.stringify(billingConfig),
+        body: JSON.stringify(payloadToSave),
       });
       const data = await res.json().catch(() => null);
       if (res.ok && data?.ok && data.config) {
@@ -1021,27 +1025,23 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
                       udyamMsmeNumber: e.target.value,
                     }))
                   }
-                  placeholder="UDYAM-TN-02-XXXXXXX"
+                  placeholder="UDYAM-TN-02-0444630"
                   className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white"
                 />
               </div>
 
               <div className="space-y-1">
                 <label className="text-slate-300 font-bold block">
-                  GSTIN (Optional — Blank = Exempt / Below Threshold)
+                  Tax Status (Locked — 0% GST Bill of Supply)
                 </label>
                 <input
                   type="text"
                   data-testid="billing-gstin-input"
-                  value={billingConfig.gstinOptional || ''}
-                  onChange={(e) =>
-                    setBillingConfig((prev) => ({
-                      ...prev,
-                      gstinOptional: e.target.value,
-                    }))
-                  }
-                  placeholder="Optional 15-Digit GSTIN (or leave blank)"
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white"
+                  value="0% GST Bill of Supply (No GSTIN — MSME Exempt)"
+                  readOnly
+                  disabled
+                  aria-readonly="true"
+                  className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-amber-300 cursor-not-allowed opacity-90"
                 />
               </div>
 
