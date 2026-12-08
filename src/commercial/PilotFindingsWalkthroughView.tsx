@@ -45,6 +45,7 @@ import {
 } from '../utils/founderBillingStore';
 import { formatCurrency, formatIndianLakhsCrores } from '../project1/utils/calculations';
 import { sanitizeSpreadsheetCell } from '../utils/importValidation';
+import { buildStatutoryWorkbookSheets } from '../utils/statutoryWorkbookBuilder';
 import { FourPillarSensitivitySimulatorPanel } from '../components/FourPillarSensitivitySimulatorPanel';
 
 interface PilotFindingsWalkthroughViewProps {
@@ -367,187 +368,35 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
     if (!snapshot) return;
     const wb = XLSX.utils.book_new();
 
-    const p2Summary = snapshot.multiModuleSummary?.p2;
-    const p3Summary = snapshot.multiModuleSummary?.p3;
-    const p4Summary = snapshot.multiModuleSummary?.p4;
-
-    const summaryRows: Array<{ Field: string; Value: string | number }> = [
-      {
-        Field: 'Workspace Reference ID',
-        Value: String(sanitizeSpreadsheetCell(snapshot.workspaceId)),
-      },
-      {
-        Field: 'Company / Factory Name',
-        Value: String(sanitizeSpreadsheetCell(snapshot.companyName)),
-      },
-      {
-        Field: 'Plant Location',
-        Value: String(sanitizeSpreadsheetCell(snapshot.plantLocation)),
-      },
-      {
-        Field: 'Prepared By',
-        Value: String(sanitizeSpreadsheetCell(snapshot.preparedBy || 'C. Jones Snowin')),
-      },
-      {
-        Field: 'Audit As-Of Date',
-        Value: String(sanitizeSpreadsheetCell(snapshot.rules.asOfDate)),
-      },
-      {
-        Field: 'P1: Total SKUs Evaluated',
-        Value: snapshot.summaryMetrics.totalSkus,
-      },
-      {
-        Field: 'P1: Total Inventory Valuation (INR)',
-        Value: snapshot.summaryMetrics.totalStockValue,
-      },
-      {
-        Field: `P1: Non-Moving Dead Stock (>=${snapshot.rules.deadThresholdDays}d, INR)`,
-        Value: snapshot.summaryMetrics.deadStockValue,
-      },
-      {
-        Field: `P1: Slow-Moving Stock (${snapshot.rules.slowThresholdDays}–${snapshot.rules.deadThresholdDays - 1}d, INR)`,
-        Value: snapshot.summaryMetrics.slowMovingValue,
-      },
-      {
-        Field: `P1: Annual Holding Cost Drain (@${snapshot.rules.holdingCostPercent}%, INR)`,
-        Value: snapshot.summaryMetrics.annualCarryingCostDrain,
-      },
-      {
-        Field: 'P1: Monthly Carrying Burn (INR)',
-        Value: snapshot.summaryMetrics.monthlyBurn,
-      },
-      {
-        Field: 'P1: Target Working Capital Release (INR)',
-        Value: snapshot.summaryMetrics.targetCashRelease,
-      },
-    ];
-
-    if (p2Summary) {
-      summaryRows.push(
-        {
-          Field: 'P2: Gate OTIF Pass Rate (%)',
-          Value: `${p2Summary.otifPercent}% (${p2Summary.passes}/${p2Summary.totalDispatches})`,
-        },
-        {
-          Field: 'P2: Failed Dispatches Breakdown',
-          Value: `${p2Summary.failsLateOnly} Late Only, ${p2Summary.failsShortOnly} Short Only, ${p2Summary.failsLateAndShort} Late & Short`,
+    // G2 Poka-Yoke: always emit the exact ordered 8-tab statutory workbook promised by the
+    // Tier 2 invoice ("8-Sheet .XLSX Action Plan"). Values come straight from the engine snapshot.
+    for (const sheet of buildStatutoryWorkbookSheets(snapshot)) {
+      const ws = XLSX.utils.aoa_to_sheet([]);
+      let rowCursor = 0;
+      sheet.blocks.forEach((block, blockIndex) => {
+        if (blockIndex > 0) rowCursor += 1;
+        if (block.title) {
+          XLSX.utils.sheet_add_aoa(ws, [[String(sanitizeSpreadsheetCell(block.title))]], {
+            origin: rowCursor,
+          });
+          rowCursor += 1;
         }
-      );
-    }
-
-    if (p3Summary) {
-      summaryRows.push(
-        {
-          Field: 'P3: Total Billed Freight Spend (INR)',
-          Value: p3Summary.freightPaid,
-        },
-        {
-          Field: 'P3: Total Freight & Detention Leakage (INR)',
-          Value: p3Summary.totalLeak,
+        if (block.rows.length > 0) {
+          XLSX.utils.sheet_add_json(ws, block.rows, { origin: rowCursor });
+          rowCursor += block.rows.length + 1;
+        } else {
+          XLSX.utils.sheet_add_aoa(
+            ws,
+            [[String(sanitizeSpreadsheetCell(block.emptyNote || 'No records.'))]],
+            { origin: rowCursor }
+          );
+          rowCursor += 1;
         }
-      );
-    }
-
-    if (p4Summary) {
-      summaryRows.push(
-        {
-          Field: 'P4: Warehouse Bin Match Accuracy (%)',
-          Value: `${p4Summary.binAccuracyPercent}% (${p4Summary.linesMatched}/${p4Summary.skusCounted} matched)`,
-        },
-        {
-          Field: 'P4: Ghost Stock Shortage Exposure (INR)',
-          Value: p4Summary.shelfShortRupees,
-        }
-      );
-    }
-
-    const wsSummary = XLSX.utils.json_to_sheet(summaryRows);
-    wsSummary['!cols'] = [{ wch: 46 }, { wch: 42 }];
-    XLSX.utils.book_append_sheet(wb, wsSummary, 'Executive_Findings_Summary');
-
-    const skuRows = [...snapshot.evaluatedSkus]
-      .sort((a, b) => (b.closingValue || 0) - (a.closingValue || 0))
-      .map((item) => ({
-        Rank: item.valueRank || 0,
-        Part_ID: String(sanitizeSpreadsheetCell(item.itemCode)),
-        Part_Description: String(sanitizeSpreadsheetCell(item.itemName)),
-        Category: String(sanitizeSpreadsheetCell(item.category)),
-        ABC_Class: String(sanitizeSpreadsheetCell(item.abcClass || 'C')),
-        Status: String(sanitizeSpreadsheetCell(item.status || 'Moving')),
-        Days_Idle: Number(item.daysIdle || 0),
-        Closing_Qty: Number(item.qtyOnHand),
-        Unit_Cost_INR: Number(item.costRate),
-        Closing_Value_INR: Number(item.closingValue || 0),
-        Last_Movement_Date: String(sanitizeSpreadsheetCell(item.lastMovement)),
-        Recommended_Action: String(sanitizeSpreadsheetCell(item.action || '')),
-      }));
-
-    const wsSkus = XLSX.utils.json_to_sheet(skuRows);
-    wsSkus['!cols'] = [
-      { wch: 8 },
-      { wch: 18 },
-      { wch: 34 },
-      { wch: 18 },
-      { wch: 10 },
-      { wch: 12 },
-      { wch: 12 },
-      { wch: 14 },
-      { wch: 16 },
-      { wch: 18 },
-      { wch: 18 },
-      { wch: 38 },
-    ];
-    XLSX.utils.book_append_sheet(wb, wsSkus, 'P1_SKU_Priority_List');
-
-    if (snapshot.evaluatedP2Dispatches && snapshot.evaluatedP2Dispatches.length > 0) {
-      const p2Rows = snapshot.evaluatedP2Dispatches.map((r) => ({
-        Dispatch_ID: String(sanitizeSpreadsheetCell(r.id)),
-        Customer: String(sanitizeSpreadsheetCell(r.customer)),
-        PO_Number: String(sanitizeSpreadsheetCell(r.po)),
-        Part: String(sanitizeSpreadsheetCell(r.part)),
-        Ordered_Qty: Number(r.orderedQty),
-        Shipped_Qty: Number(r.shippedQty),
-        Promised_Date: String(sanitizeSpreadsheetCell(r.promisedDate)),
-        Actual_Gate_Out: String(sanitizeSpreadsheetCell(r.actualOut)),
-        OTIF_Result: r.otif ? 'PASS' : 'FAIL',
-        Fail_Type: String(sanitizeSpreadsheetCell(r.failType || 'On-Time In-Full')),
-        Delay_Reason: String(sanitizeSpreadsheetCell(r.delayReason || '')),
-      }));
-      const wsP2 = XLSX.utils.json_to_sheet(p2Rows);
-      XLSX.utils.book_append_sheet(wb, wsP2, 'P2_OTIF_Dispatch_Audit');
-    }
-
-    if (snapshot.evaluatedP3Trips && snapshot.evaluatedP3Trips.length > 0) {
-      const p3Rows = snapshot.evaluatedP3Trips.map((t) => ({
-        Trip_ID: String(sanitizeSpreadsheetCell(t.id)),
-        Date: String(sanitizeSpreadsheetCell(t.date)),
-        Lane: String(sanitizeSpreadsheetCell(t.lane)),
-        Transporter: String(sanitizeSpreadsheetCell(t.transporter)),
-        Weight_Kg: Number(t.weightKg),
-        Billed_INR: Number(t.bill),
-        Rate_Leak_INR: Number(t.rateLeak),
-        Wait_Hours: Number(t.waitHours),
-        Detention_INR: Number(t.detention),
-        Total_Leak_INR: Number(t.totalLeak),
-      }));
-      const wsP3 = XLSX.utils.json_to_sheet(p3Rows);
-      XLSX.utils.book_append_sheet(wb, wsP3, 'P3_Freight_Leakage_Audit');
-    }
-
-    if (snapshot.evaluatedP4Bins && snapshot.evaluatedP4Bins.length > 0) {
-      const p4Rows = snapshot.evaluatedP4Bins.map((b) => ({
-        Part_Code: String(sanitizeSpreadsheetCell(b.code)),
-        Part_Description: String(sanitizeSpreadsheetCell(b.part)),
-        Bin_Location: String(sanitizeSpreadsheetCell(b.spot)),
-        System_Qty: Number(b.systemQty),
-        Physical_Qty: Number(b.physicalQty),
-        Variance_Qty: Number(b.gapQty || 0),
-        Unit_Cost_INR: Number(b.cost),
-        Variance_Value_INR: Number(b.gapRupees || 0),
-        Recommended_Action: String(sanitizeSpreadsheetCell(b.action || '')),
-      }));
-      const wsP4 = XLSX.utils.json_to_sheet(p4Rows);
-      XLSX.utils.book_append_sheet(wb, wsP4, 'P4_Warehouse_Bin_Audit');
+      });
+      if (sheet.colWidths) {
+        ws['!cols'] = sheet.colWidths.map((wch) => ({ wch }));
+      }
+      XLSX.utils.book_append_sheet(wb, ws, sheet.name);
     }
 
     XLSX.writeFile(
@@ -680,7 +529,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                   >
                     <Lock className="w-3.5 h-3.5" />
                     <span>
-                      Unlock 6-Sheet .XLSX (₹
+                      Unlock 8-Sheet .XLSX (₹
                       {(proformaInvoice?.amountInr || 14999).toLocaleString('en-IN')})
                     </span>
                   </button>
@@ -796,7 +645,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                   </strong>{' '}
                   upfront, with an optional{' '}
                   <strong className="text-white">
-                    ₹{(billingConfig.tier2FullAuditPriceInr || 14999).toLocaleString('en-IN')} Full Plant Audit &amp; 6-Sheet Action Workbook
+                    ₹{(billingConfig.tier2FullAuditPriceInr || 14999).toLocaleString('en-IN')} Full Plant Audit &amp; 8-Sheet Action Workbook
                   </strong>{' '}
                   unlock via 0%-fee UPI (<code className="text-amber-300">{billingConfig.upiId || '9080540047@yespop'}</code>) or NEFT/IMPS.
                 </p>
@@ -1574,7 +1423,7 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                       </h3>
                       <p className="text-xs text-slate-400">
                         {isPaywallLocked
-                          ? `Showing Top 3 Dormant SKUs in Free Executive Teaser Mode. Rows #4–#${snapshot.evaluatedSkus.length} and the 6-Sheet .XLSX Action Workbook are locked behind the ₹${(
+                          ? `Showing Top 3 Dormant SKUs in Free Executive Teaser Mode. Rows #4–#${snapshot.evaluatedSkus.length} and the 8-Sheet .XLSX Action Workbook are locked behind the ₹${(
                               proformaInvoice?.amountInr || 14999
                             ).toLocaleString('en-IN')} Direct Bank/UPI Paywall.`
                           : 'Sorted by Dead/Slow status and Rupee exposure so shop-floor and procurement teams can act on the highest-impact lines first.'}
@@ -1697,14 +1546,14 @@ export const PilotFindingsWalkthroughView: React.FC<PilotFindingsWalkthroughView
                             </span>
                           </div>
                           <h4 className="text-lg sm:text-2xl font-black text-white">
-                            Unlock Complete 4-Pillar Plant Audit &amp; 6-Sheet Excel Action Plan — ₹
+                            Unlock Complete 4-Pillar Plant Audit &amp; 8-Sheet Excel Action Plan — ₹
                             {proformaInvoice.amountInr.toLocaleString('en-IN')}
                           </h4>
                           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                             Your Top 3 Dormant SKUs above represent only the initial sample slice. Unlock all{' '}
                             <strong className="text-white">{snapshot.evaluatedSkus.length} evaluated SKUs</strong>,
                             the complete P2 Gate OTIF &amp; P3 Freight Leakage schedules, and the downloadable{' '}
-                            <strong className="text-amber-300">6-Sheet .XLSX Action Workbook</strong> via direct
+                            <strong className="text-amber-300">8-Sheet .XLSX Action Workbook</strong> via direct
                             0%-fee UPI or NEFT/IMPS transfer to founder{' '}
                             <strong className="text-white">{billingConfig.beneficiaryName}</strong>.
                           </p>

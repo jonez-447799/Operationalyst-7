@@ -5093,3 +5093,247 @@ test('Monday Founder Digest Compliance Defaults: UDYAM-TN-02-0444630, 8-Sheet .X
   assert.equal(genAssetsSrc.includes('Rs 45,000'), false);
   assert.equal(genAssetsSrc.includes('Rs 18,000/Qtr'), false);
 });
+
+test('CodeRabbit PR #53 follow-up: parseIndianNumber keeps quantity + unit before trailing Dr/Cr suffix', async () => {
+  const { parseIndianNumber } = await import('../lib/operationalystEngine');
+  assert.equal(parseIndianNumber('100 KG Dr'), 100);
+  assert.equal(parseIndianNumber('12.5 KG Cr'), -12.5);
+  assert.equal(parseIndianNumber('12.5KG Cr.'), -12.5);
+  assert.equal(parseIndianNumber('₹1,23,456.50 Dr'), 123456.5);
+  assert.equal(parseIndianNumber('100Nos'), 100);
+});
+
+test('CodeRabbit PR #53 follow-up: csvDiagnosticEngine rejects missing columns, skips ragged rows, and aggregates sub-paise exactly', async () => {
+  const { parseAndAnonymizeCsv, evaluateInventoryDiagnosticExactPaise } = await import(
+    '../engines/csvDiagnosticEngine'
+  );
+
+  // Missing Qty column rejects (never defaults to '0').
+  await assert.rejects(
+    parseAndAnonymizeCsv('SKU,UnitCost,DaysIdle\nRM-DEAD-101,500,210'),
+    /Missing required CSV column/
+  );
+
+  // Header case variants resolve to the same required columns.
+  const caseVariant = await parseAndAnonymizeCsv(
+    'PART_ID,CLOSING_STOCK_QTY,UNIT_COST_INR,DaysIdle\nRM-CASE-1,2,150,200'
+  );
+  assert.equal(caseVariant.length, 1);
+  assert.equal(caseVariant[0].holdingValuePaise, 30000n);
+
+  // A ragged row missing its UnitCost cell is skipped, not zero-valued.
+  const ragged = await parseAndAnonymizeCsv(
+    'SKU,Qty,UnitCost,DaysIdle\nRM-OK-1,1,100,200\nRM-SHORT-2,5'
+  );
+  assert.deepEqual(
+    ragged.map((r) => r.sku),
+    ['RM-OK-1']
+  );
+
+  // 1000 rows × qty 0.001 × ₹4 = ₹4 exactly (per-row paise rounding would yield ₹0).
+  const subPaiseRows = Array.from(
+    { length: 1000 },
+    (_, i) => `RM-MICRO-${String(i).padStart(4, '0')},0.001,4,200`
+  );
+  const subPaise = await parseAndAnonymizeCsv(['SKU,Qty,UnitCost,DaysIdle', ...subPaiseRows].join('\n'));
+  assert.equal(subPaise.length, 1000);
+  const subPaiseResult = evaluateInventoryDiagnosticExactPaise(subPaise);
+  assert.equal(subPaiseResult.dead_stock_inr, 4);
+  assert.equal(subPaiseResult.totalLeakValue, 4);
+});
+
+test('CodeRabbit PR #53 follow-up: founder billing masked/blank credentials are preserved; deletion requires explicit clear flags', async () => {
+  const fs = await import('fs/promises');
+  const path = await import('path');
+  const os = await import('os');
+  const {
+    updateFounderBillingConfig,
+    buildFounderBillingUpdatePayload,
+    founderBillingSaveIsReflected,
+    maskSecretValue,
+  } = await import('../utils/founderBillingStore');
+
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'op-pr53-billing-'));
+  const billingFile = path.join(tmpDir, 'founder_billing.json');
+  const resendKey = 're_live_secret_998877665544';
+  const supabaseKey = 'eyJhbGciOiJIUzI1NiJ9.service_role_secret';
+  const webhook = 'https://hooks.slack.com/services/T00/B00/SECRET_HOOK';
+
+  try {
+    await updateFounderBillingConfig(
+      { resendApiKey: resendKey, supabaseServiceKey: supabaseKey, founderWebhookUrl: webhook },
+      billingFile
+    );
+
+    // Masked markers and blanks are "unchanged", never deletions.
+    const preserved = await updateFounderBillingConfig(
+      {
+        bankName: 'Yes Bank',
+        resendApiKey: maskSecretValue(resendKey),
+        supabaseServiceKey: '',
+        founderWebhookUrl: '   ',
+      },
+      billingFile
+    );
+    assert.equal(preserved.bankName, 'Yes Bank');
+    assert.equal(preserved.resendApiKey, resendKey);
+    assert.equal(preserved.supabaseServiceKey, supabaseKey);
+    assert.equal(preserved.founderWebhookUrl, webhook);
+
+    // Explicit clear flags are the only deletion path.
+    const cleared = await updateFounderBillingConfig(
+      { clearResendApiKey: true, clearFounderWebhookUrl: true },
+      billingFile
+    );
+    assert.equal(cleared.resendApiKey, '');
+    assert.equal(cleared.founderWebhookUrl, '');
+    assert.equal(cleared.supabaseServiceKey, supabaseKey);
+    assert.equal('clearResendApiKey' in cleared, false);
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true });
+  }
+
+  // Client payload builder omits masked/blank secrets and maps clears to flags.
+  const payload = buildFounderBillingUpdatePayload(
+    {
+      bankName: 'Yes Bank',
+      resendApiKey: maskSecretValue(resendKey),
+      supabaseServiceKey: '',
+      founderWebhookUrl: webhook,
+      gstinOptional: '29ABCDE1234F1Z5',
+    },
+    { supabaseServiceKey: true }
+  );
+  assert.equal('resendApiKey' in payload, false);
+  assert.equal('supabaseServiceKey' in payload, false);
+  assert.equal(payload.clearSupabaseServiceKey, true);
+  assert.equal(payload.founderWebhookUrl, webhook);
+  assert.equal(payload.gstinOptional, '');
+
+  // Unacknowledged-save verification: reflected only when the server shows every edit.
+  assert.equal(
+    founderBillingSaveIsReflected(
+      { bankName: 'Yes Bank', supabaseServiceKey: '', founderWebhookUrl: webhook },
+      payload
+    ),
+    true
+  );
+  assert.equal(
+    founderBillingSaveIsReflected(
+      { bankName: 'Old Bank', supabaseServiceKey: '', founderWebhookUrl: webhook },
+      payload
+    ),
+    false
+  );
+  assert.equal(
+    founderBillingSaveIsReflected(
+      { bankName: 'Yes Bank', supabaseServiceKey: maskSecretValue(supabaseKey), founderWebhookUrl: webhook },
+      payload
+    ),
+    false
+  );
+  assert.equal(
+    founderBillingSaveIsReflected(
+      { resendApiKey: maskSecretValue('re_new_key_1234567890') },
+      buildFounderBillingUpdatePayload({ resendApiKey: 're_new_key_1234567890' })
+    ),
+    true
+  );
+});
+
+test('CodeRabbit PR #53 follow-up: CFO brief never publishes a default/manual freight figure as an audited leak', async () => {
+  const fs = await import('fs/promises');
+  const path = await import('path');
+  const {
+    NOT_AUDITED_FREIGHT,
+    manualFreightEstimateFromInput,
+    describeFreightLeakForBrief,
+  } = await import('../utils/freightLeakEvidence');
+
+  assert.deepEqual(manualFreightEstimateFromInput(''), NOT_AUDITED_FREIGHT);
+  assert.deepEqual(manualFreightEstimateFromInput('0'), NOT_AUDITED_FREIGHT);
+  assert.deepEqual(manualFreightEstimateFromInput('abc'), NOT_AUDITED_FREIGHT);
+
+  const notAudited = describeFreightLeakForBrief(NOT_AUDITED_FREIGHT);
+  assert.equal(notAudited.amountText, null);
+
+  const manual = manualFreightEstimateFromInput('₹9,40,000');
+  assert.equal(manual.status, 'UNVERIFIED_MANUAL_ESTIMATE');
+  const manualCopy = describeFreightLeakForBrief(manual);
+  assert.match(manualCopy.amountLabel ?? '', /unverified/i);
+
+  const pdfSrc = await fs.readFile(path.join(process.cwd(), 'src/components/CfoBriefPdf.tsx'), 'utf-8');
+  assert.equal(pdfSrc.includes('freightCorridorLeakInr'), false);
+  const panelSrc = await fs.readFile(path.join(process.cwd(), 'src/components/AuditPanel.tsx'), 'utf-8');
+  assert.equal(panelSrc.includes('940000'), false);
+});
+
+test('CodeRabbit PR #53 follow-up: paid walkthrough export emits the exact 8-tab statutory workbook with SP-2210 shielded', async () => {
+  const fs = await import('fs/promises');
+  const path = await import('path');
+  const { STATUTORY_WORKBOOK_TABS, buildStatutoryWorkbookSheets } = await import(
+    '../utils/statutoryWorkbookBuilder'
+  );
+
+  assert.deepEqual(
+    [...STATUTORY_WORKBOOK_TABS],
+    [
+      '01_Exec_Health',
+      '02_Idle_180d_Hitlist',
+      '03_CARO_Bank_DP',
+      '04_AS2_NRV_Ageing',
+      '05_Freight_Audit',
+      '06_Spares_Guard',
+      '07_Reorder_Cap',
+      '08_Audit_Trail',
+    ]
+  );
+
+  const sku = (itemCode: string, daysIdle: number, closingValue: number) => ({
+    itemCode,
+    itemName: `${itemCode} item`,
+    category: 'General',
+    qtyOnHand: 1,
+    costRate: closingValue,
+    lastMovement: '2025-01-01',
+    closingValue,
+    daysIdle,
+    status: 'Dead',
+    valueRank: 1,
+    abcClass: 'A',
+    action: 'Liquidate',
+    isReserveSpare: false,
+  });
+
+  const sheets = buildStatutoryWorkbookSheets({
+    workspaceId: 'WS-TEST',
+    companyName: 'Test Plant',
+    plantLocation: 'Chennai',
+    preparedBy: 'C. Jones Snowin',
+    rules: { asOfDate: '2026-03-31', deadThresholdDays: 180, slowThresholdDays: 90, holdingCostPercent: 22 },
+    summaryMetrics: {},
+    evaluatedSkus: [sku('SP-2210', 900, 50000), sku('RM-DEAD-1', 400, 1000), sku('RM-SLOW-2', 150, 500)],
+  } as unknown as Parameters<typeof buildStatutoryWorkbookSheets>[0]);
+
+  assert.deepEqual(
+    sheets.map((s) => s.name),
+    [...STATUTORY_WORKBOOK_TABS]
+  );
+  const partIds = (name: string) =>
+    sheets
+      .find((s) => s.name === name)!
+      .blocks.flatMap((b) => b.rows.map((r) => r.Part_ID));
+  assert.deepEqual(partIds('02_Idle_180d_Hitlist'), ['RM-DEAD-1']);
+  assert.deepEqual(partIds('06_Spares_Guard'), ['SP-2210']);
+  assert.deepEqual(partIds('07_Reorder_Cap'), ['RM-DEAD-1', 'RM-SLOW-2']);
+  const auditTrail = JSON.stringify(sheets.find((s) => s.name === '08_Audit_Trail'));
+  assert.ok(auditTrail.includes('UDYAM-TN-02-0444630'));
+  assert.ok(auditTrail.includes('0% GST Bill of Supply'));
+
+  const walkthroughSrc = await fs.readFile(
+    path.join(process.cwd(), 'src/commercial/PilotFindingsWalkthroughView.tsx'),
+    'utf-8'
+  );
+  assert.ok(walkthroughSrc.includes('buildStatutoryWorkbookSheets(snapshot)'));
+  assert.equal(walkthroughSrc.includes('6-Sheet'), false);
+});

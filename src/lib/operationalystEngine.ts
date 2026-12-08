@@ -30,11 +30,13 @@ export function parseIndianNumber(raw: any): number {
     str = str.slice(1, -1).trim();
   }
   str = str.replace(/\/-\s*$/, '').trim();
-  str = str.replace(/(Dr|Cr)\.?$/gi, (match) => {
-    if (match.toUpperCase().startsWith('CR')) isNegative = true;
-    return '';
-  });
-  str = str.replace(/\s*(NOS|PCS|EA|KG|KGS|MT|MTR|MTRS|SET|SETS|LTR|LTRS|BOXES|UNITS)\b\.?$/gi, '');
+  str = str
+    .replace(/(Dr|Cr)\.?\s*$/gi, (match) => {
+      if (match.toUpperCase().startsWith('CR')) isNegative = true;
+      return '';
+    })
+    .trim();
+  str = str.replace(/\s*(NOS|PCS|EA|KG|KGS|MT|MTR|MTRS|SET|SETS|LTR|LTRS|BOXES|UNITS)\b\.?\s*$/gi, '');
   str = str.replace(/,/g, '').replace(/\s+/g, '');
   if (!/^[+-]?(\d+(\.\d+)?|\.\d+)$/.test(str)) return 0;
   const val = Number(str);

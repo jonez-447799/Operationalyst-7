@@ -6,10 +6,12 @@ import {
   runDuckDbDiagnostic,
   DiagnosticResult
 } from '../engines/csvDiagnosticEngine';
+import { manualFreightEstimateFromInput } from '../utils/freightLeakEvidence';
 
 export const AuditPanel: React.FC = () => {
   const [plantName, setPlantName] = useState<string>('Chennai Plant 01');
-  const [freightLeak, setFreightLeak] = useState<number>(0);
+  // Free-text manual estimate; never a default amount. Only ever labelled UNVERIFIED in the brief.
+  const [manualFreightEstimate, setManualFreightEstimate] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [diagnosticResult, setDiagnosticResult] = useState<DiagnosticResult | null>(null);
@@ -28,7 +30,7 @@ export const AuditPanel: React.FC = () => {
           }
         })
         .catch((err) => {
-          console.warn('Freight API fetch skipped/failed, using fallback:', err);
+          console.warn('Freight API health check failed (no freight audit is run from this panel):', err);
         });
     }
   }, []);
@@ -80,15 +82,20 @@ export const AuditPanel: React.FC = () => {
         </div>
         <div>
           <label className="block text-xs font-semibold uppercase tracking-wider text-[#F8FAFC]/80 mb-2">
-            90-Day Freight Corridor Leak (INR)
+            Manual Freight Leak Estimate (Optional · Unverified, INR)
           </label>
           <input
-            type="number"
-            value={freightLeak}
-            onChange={(e) => setFreightLeak(Number(e.target.value) || 0)}
+            type="text"
+            inputMode="decimal"
+            value={manualFreightEstimate}
+            onChange={(e) => setManualFreightEstimate(e.target.value)}
             className="w-full bg-[#121212] border border-[#F59E0B]/40 rounded px-3 py-2 text-[#F8FAFC] focus:outline-none focus:border-[#F59E0B]"
-            placeholder="1250000"
+            placeholder="Leave blank if no freight ledger was audited"
           />
+          <p className="text-[11px] text-[#F8FAFC]/60 mt-1">
+            Inventory uploads do not audit freight. Any figure entered here is printed in the CFO Brief as an
+            unverified manual estimate, never as an audited P3 leak.
+          </p>
         </div>
       </div>
 
@@ -146,7 +153,7 @@ export const AuditPanel: React.FC = () => {
                   plantName={plantName}
                   deadStockInr={diagnosticResult.dead_stock_inr}
                   shieldedSparesCount={diagnosticResult.shielded_spares_count}
-                  freightCorridorLeakInr={freightLeak}
+                  freightLeak={manualFreightEstimateFromInput(manualFreightEstimate)}
                   auditDate={new Date().toLocaleDateString('en-IN')}
                 />
               }

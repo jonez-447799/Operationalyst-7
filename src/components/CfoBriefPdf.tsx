@@ -1,5 +1,10 @@
 import React from 'react';
 import { Document, Page, Text, View, StyleSheet } from '@react-pdf/renderer';
+import {
+  type FreightLeakEvidence,
+  NOT_AUDITED_FREIGHT,
+  describeFreightLeakForBrief,
+} from '../utils/freightLeakEvidence';
 
 const styles = StyleSheet.create({
   page: {
@@ -95,7 +100,11 @@ export interface CfoBriefPdfProps {
   plantName?: string;
   deadStockInr?: number;
   shieldedSparesCount?: number;
-  freightCorridorLeakInr?: number;
+  /**
+   * Freight-leak provenance. Defaults to NOT_AUDITED so an inventory-only run can
+   * never print a default or manual figure as an audited leak.
+   */
+  freightLeak?: FreightLeakEvidence;
   auditDate?: string;
 }
 
@@ -111,9 +120,11 @@ export const CfoBriefPdf: React.FC<CfoBriefPdfProps> = ({
   plantName = 'Chennai Plant 01',
   deadStockInr,
   shieldedSparesCount,
-  freightCorridorLeakInr,
+  freightLeak = NOT_AUDITED_FREIGHT,
   auditDate,
-}) => (
+}) => {
+  const freightCopy = describeFreightLeakForBrief(freightLeak);
+  return (
   <Document title="Operationalyst Executive CFO Brief" author="Snowin Ventures">
     {/* Page 1: Stock Leak Summary & Freight Corridor Overview */}
     <Page size="A4" style={styles.page}>
@@ -144,22 +155,21 @@ export const CfoBriefPdf: React.FC<CfoBriefPdfProps> = ({
         </View>
       </View>
 
-      {/* Section 2: 90-Day Freight Corridor Audit */}
+      {/* Section 2: 90-Day Freight Corridor Audit (evidence-gated) */}
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>2. 90-Day Freight Corridor Audit</Text>
-        <Text style={styles.text}>
-          Algorithmic route &amp; load optimization using Google OR-Tools benchmarked billed carrier rates against optimal logistics models across all major transport corridors.
-        </Text>
+        <Text style={styles.text}>{freightCopy.intro}</Text>
         <View style={styles.bulletList}>
-          <Text style={styles.bulletItem}>
-            • <Text style={styles.bold}>90-Day Freight Corridor Leak:</Text> {formatInrPdf(freightCorridorLeakInr)}
-          </Text>
-          <Text style={styles.bulletItem}>
-            • <Text style={styles.bold}>Overbilling Detection:</Text> Identified systematic carrier line-item discrepancies and unverified fuel surcharges.
-          </Text>
-          <Text style={styles.bulletItem}>
-            • <Text style={styles.bold}>Halting &amp; Detention Leaks:</Text> Flagged unexpected vehicle halt times and demurrage penalties across key origin-destination pairs.
-          </Text>
+          {freightCopy.amountLabel && freightCopy.amountText ? (
+            <Text style={styles.bulletItem}>
+              • <Text style={styles.bold}>{freightCopy.amountLabel}</Text> {freightCopy.amountText}
+            </Text>
+          ) : null}
+          {freightCopy.bullets.map((b) => (
+            <Text key={b.label} style={styles.bulletItem}>
+              • <Text style={styles.bold}>{b.label}</Text> {b.text}
+            </Text>
+          ))}
         </View>
       </View>
 
@@ -218,6 +228,7 @@ export const CfoBriefPdf: React.FC<CfoBriefPdfProps> = ({
       <Text style={styles.pageNumber}>Page 2 of 2 — Operationalyst Executive CFO Brief</Text>
     </Page>
   </Document>
-);
+  );
+};
 
 export default CfoBriefPdf;

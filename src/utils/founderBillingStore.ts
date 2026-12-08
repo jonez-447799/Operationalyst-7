@@ -364,25 +364,173 @@ export function sanitizePublicFounderBillingConfig(
   };
 }
 
-let browserFounderBillingSessionCache: FounderBillingConfig | null = null;
+/**
+ * Sensitive fields that are never written to browser storage and are only ever
+ * changed on the server by an explicit non-masked replacement or an explicit clear flag.
+ */
+export const FOUNDER_BILLING_SENSITIVE_FIELDS = [
+  'resendApiKey',
+  'supabaseServiceKey',
+  'founderWebhookUrl',
+] as const;
+export type FounderBillingSensitiveField = (typeof FOUNDER_BILLING_SENSITIVE_FIELDS)[number];
+
+const SENSITIVE_FIELD_CLEAR_FLAGS: Record<
+  FounderBillingSensitiveField,
+  'clearResendApiKey' | 'clearSupabaseServiceKey' | 'clearFounderWebhookUrl'
+> = {
+  resendApiKey: 'clearResendApiKey',
+  supabaseServiceKey: 'clearSupabaseServiceKey',
+  founderWebhookUrl: 'clearFounderWebhookUrl',
+};
 
 /**
- * Browser-safe in-memory reader/writer (avoids clear-text localStorage of sensitive config)
+ * Settings PUT payload. Sensitive fields are omitted when unchanged; explicit
+ * deletion is requested via the matching `clear*` flag (never via an empty string).
+ */
+export type FounderBillingConfigPatch = Partial<FounderBillingConfig> & {
+  clearResendApiKey?: boolean;
+  clearSupabaseServiceKey?: boolean;
+  clearFounderWebhookUrl?: boolean;
+};
+
+export type FounderBillingCredentialClears = Partial<Record<FounderBillingSensitiveField, boolean>>;
+
+export function isMaskedCredentialValue(val: unknown): boolean {
+  return typeof val === 'string' && val.includes('••••');
+}
+
+/**
+ * Builds the admin settings PUT body from dashboard form state. Masked or blank
+ * sensitive values are treated as "unchanged" and omitted, so a refresh fallback that
+ * loaded blanks can never erase stored credentials. Deletion requires `clears[field]`.
+ */
+export function buildFounderBillingUpdatePayload(
+  form: Partial<FounderBillingConfig>,
+  clears: FounderBillingCredentialClears = {}
+): FounderBillingConfigPatch {
+  const payload: FounderBillingConfigPatch = { ...form, gstinOptional: '' };
+  for (const field of FOUNDER_BILLING_SENSITIVE_FIELDS) {
+    const value = payload[field];
+    if (clears[field]) {
+      delete payload[field];
+      payload[SENSITIVE_FIELD_CLEAR_FLAGS[field]] = true;
+      continue;
+    }
+    if (typeof value !== 'string' || !value.trim() || isMaskedCredentialValue(value)) {
+      delete payload[field];
+    }
+  }
+  return payload;
+}
+
+const NON_SECRET_VERIFIABLE_FIELDS = [
+  'beneficiaryName',
+  'upiId',
+  'bankName',
+  'accountNumber',
+  'ifscCode',
+  'udyamMsmeNumber',
+  'razorpayPaymentLinkTier2',
+  'razorpayPaymentLinkTier3',
+  'tier2FullAuditPriceInr',
+  'tier3MonthlyRetainerInr',
+  'founderAlertEmail',
+  'supabaseUrl',
+] as const;
+
+/**
+ * Returns true when a server-returned admin config already reflects every edit in
+ * `payload` (non-secret fields by normalized value; credential replacements by mask;
+ * explicit clears by blank). Used to verify an unacknowledged write before a retry.
+ */
+export function founderBillingSaveIsReflected(
+  serverConfig: Partial<FounderBillingConfig>,
+  payload: FounderBillingConfigPatch
+): boolean {
+  const serverNorm = normalizeFounderBillingConfig(serverConfig);
+  const expectedNorm = normalizeFounderBillingConfig({ ...serverConfig, ...payload });
+  for (const field of NON_SECRET_VERIFIABLE_FIELDS) {
+    if (payload[field] === undefined) continue;
+    if (serverNorm[field] !== expectedNorm[field]) return false;
+  }
+  for (const field of FOUNDER_BILLING_SENSITIVE_FIELDS) {
+    const serverVal = typeof serverConfig[field] === 'string' ? serverConfig[field]!.trim() : '';
+    if (payload[SENSITIVE_FIELD_CLEAR_FLAGS[field]]) {
+      if (serverVal !== '') return false;
+      continue;
+    }
+    const replacement = payload[field];
+    if (typeof replacement === 'string' && replacement.trim()) {
+      const trimmed = replacement.trim();
+      if (serverVal !== trimmed && serverVal !== maskSecretValue(trimmed)) return false;
+    }
+  }
+  return true;
+}
+
+let browserFounderBillingSessionCache: FounderBillingConfig | null = null;
+
+function toBrowserDisplayMask(val: unknown): string {
+  if (typeof val !== 'string' || !val.trim()) return '';
+  return isMaskedCredentialValue(val) ? val.trim() : maskSecretValue(val);
+}
+
+function loadPersistedBrowserFounderBilling(): Partial<FounderBillingConfig> | null {
+  if (!isBrowserEnv) return null;
+  try {
+    const raw = window.localStorage?.getItem(BROWSER_FOUNDER_BILLING_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<FounderBillingConfig> | null;
+    if (!parsed || typeof parsed !== 'object') return null;
+    const safe: Partial<FounderBillingConfig> = { ...parsed };
+    for (const field of FOUNDER_BILLING_SENSITIVE_FIELDS) {
+      delete safe[field];
+    }
+    return safe;
+  } catch {
+    return null;
+  }
+}
+
+function persistBrowserFounderBilling(config: FounderBillingConfig): void {
+  if (!isBrowserEnv) return;
+  try {
+    const nonSecret: Partial<FounderBillingConfig> = { ...config };
+    for (const field of FOUNDER_BILLING_SENSITIVE_FIELDS) {
+      delete nonSecret[field];
+    }
+    window.localStorage?.setItem(BROWSER_FOUNDER_BILLING_STORAGE_KEY, JSON.stringify(nonSecret));
+  } catch {
+    // Storage may be unavailable (private mode / quota); the in-memory mirror still works.
+  }
+}
+
+/**
+ * Browser reader for the last server-acknowledged billing config.
+ * Non-secret settings (bank, UPI, prices, links) are restored from localStorage across
+ * reloads; sensitive values are only ever display masks held in memory (never stored).
  */
 export function readFounderBillingFromBrowser(): FounderBillingConfig {
   if (!isBrowserEnv) {
     return normalizeFounderBillingConfig(null);
   }
   if (!browserFounderBillingSessionCache) {
-    browserFounderBillingSessionCache = normalizeFounderBillingConfig(null);
+    const persisted = loadPersistedBrowserFounderBilling();
+    browserFounderBillingSessionCache = normalizeFounderBillingConfig({
+      ...(persisted ?? {}),
+      resendApiKey: '',
+      supabaseServiceKey: '',
+      founderWebhookUrl: '',
+    });
   }
-  return {
-    ...browserFounderBillingSessionCache,
-    resendApiKey: '',
-    supabaseServiceKey: '',
-  };
+  return { ...browserFounderBillingSessionCache };
 }
 
+/**
+ * Mirrors a server-acknowledged config into the browser. Call only with configs
+ * returned by the server (GET or a successful PUT) — never before a write is acknowledged.
+ */
 export function saveFounderBillingToBrowser(
   partial: Partial<FounderBillingConfig>
 ): FounderBillingConfig {
@@ -390,14 +538,21 @@ export function saveFounderBillingToBrowser(
   const merged = normalizeFounderBillingConfig({
     ...current,
     ...partial,
-    resendApiKey: '',
-    supabaseServiceKey: '',
-    updatedAt: new Date().toISOString(),
+    updatedAt:
+      typeof partial.updatedAt === 'string' && partial.updatedAt.trim()
+        ? partial.updatedAt
+        : new Date().toISOString(),
   });
+  for (const field of FOUNDER_BILLING_SENSITIVE_FIELDS) {
+    merged[field] = toBrowserDisplayMask(
+      partial[field] !== undefined ? partial[field] : current[field]
+    );
+  }
   if (isBrowserEnv) {
     browserFounderBillingSessionCache = merged;
+    persistBrowserFounderBilling(merged);
   }
-  return merged;
+  return { ...merged };
 }
 
 interface FounderBillingStoreFileSchema {
@@ -472,20 +627,35 @@ export async function getFounderBillingConfig(
 }
 
 export async function updateFounderBillingConfig(
-  patch: Partial<FounderBillingConfig>,
+  patch: FounderBillingConfigPatch,
   filePath: string = DEFAULT_FOUNDER_BILLING_FILE_PATH
 ): Promise<FounderBillingConfig> {
   const current = await readStoreFileNode(filePath);
-  const nextPatch = { ...patch };
+  const { clearResendApiKey, clearSupabaseServiceKey, clearFounderWebhookUrl, ...rest } =
+    patch && typeof patch === 'object' ? patch : ({} as FounderBillingConfigPatch);
+  const nextPatch: Partial<FounderBillingConfig> = { ...rest };
+  const explicitClears: Record<FounderBillingSensitiveField, boolean> = {
+    resendApiKey: clearResendApiKey === true,
+    supabaseServiceKey: clearSupabaseServiceKey === true,
+    founderWebhookUrl: clearFounderWebhookUrl === true,
+  };
 
-  if (typeof nextPatch.resendApiKey === 'string' && nextPatch.resendApiKey.includes('••••')) {
-    delete nextPatch.resendApiKey;
-  }
-  if (
-    typeof nextPatch.supabaseServiceKey === 'string' &&
-    nextPatch.supabaseServiceKey.includes('••••')
-  ) {
-    delete nextPatch.supabaseServiceKey;
+  for (const field of FOUNDER_BILLING_SENSITIVE_FIELDS) {
+    if (explicitClears[field]) {
+      // Explicit deletion is the only path that may blank a stored credential.
+      nextPatch[field] = '';
+      continue;
+    }
+    const value = nextPatch[field];
+    if (
+      value === undefined ||
+      typeof value !== 'string' ||
+      !value.trim() ||
+      isMaskedCredentialValue(value)
+    ) {
+      // Masked marker or blank value means "unchanged" — never a deletion.
+      delete nextPatch[field];
+    }
   }
 
   const updated = normalizeFounderBillingConfig({
