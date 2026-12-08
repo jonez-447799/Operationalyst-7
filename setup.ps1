@@ -60,19 +60,19 @@ if (-not [string]::IsNullOrWhiteSpace($PSScriptRoot)) {
 }
 
 try {
-    Invoke-Step -Title '1/6 Installing GSD (get-shit-done-cc)' -Command {
+    Invoke-Step -Title '1/8 Installing GSD (get-shit-done-cc)' -Command {
         & npx get-shit-done-cc --antigravity --local
     }
 
-    Invoke-Step -Title '2/6 Installing Antigravity Awesome Skills' -Command {
+    Invoke-Step -Title '2/8 Installing Antigravity Awesome Skills' -Command {
         & npx antigravity-awesome-skills
     }
 
-    Invoke-Step -Title '3/6 Installing SkillX (skillx-sh)' -Command {
+    Invoke-Step -Title '3/8 Installing SkillX (skillx-sh)' -Command {
         & npm install -g skillx-sh
     }
 
-    Invoke-Step -Title '4/6 Installing UI UX Pro Max CLI & initializing Antigravity' -Command {
+    Invoke-Step -Title '4/8 Installing UI UX Pro Max CLI & initializing Antigravity' -Command {
         & npm install -g ui-ux-pro-max-cli
         if ($LASTEXITCODE -ne 0) {
             return
@@ -82,11 +82,11 @@ try {
         & uipro init --ai antigravity
     }
 
-    Invoke-Step -Title '5/6 Installing ECC (ecc-universal)' -Command {
+    Invoke-Step -Title '5/8 Installing ECC (ecc-universal)' -Command {
         & npx ecc-universal install --target antigravity
     }
 
-    Invoke-Step -Title '6/6 Installing Caveman for Antigravity' -Command {
+    Invoke-Step -Title '6/8 Installing Caveman for Antigravity' -Command {
         $npxVersion = [string](& npx --version 2>$null)
         $npxMajor = 0
         if ($npxVersion -match '^(\d+)') {
@@ -98,6 +98,21 @@ try {
         } else {
             & npx -y github:JuliusBrussee/caveman '--' --only antigravity
         }
+    }
+
+    # Impeccable (pbakaus/impeccable, Apache-2.0): UI design-quality audit skill.
+    # Pinned version, skills only (--no-hooks keeps edits fast and token-lean).
+    # Telemetry is disabled for the whole project via the committed .impeccable/config.json;
+    # DO_NOT_TRACK also covers the installer itself. Installed to .agent/skills/impeccable (gitignored).
+    Invoke-Step -Title '7/8 Installing Impeccable UI audit skill (pinned, no hooks, telemetry off)' -Command {
+        $env:DO_NOT_TRACK = '1'
+        & npx -y impeccable@4.13.2 install --providers=antigravity --project --no-hooks -y
+    }
+
+    # Sequential Thinking MCP (official modelcontextprotocol/servers) is declared in
+    # .agents/mcp_config.json and launched on demand by npx; pre-cache the pinned build.
+    Invoke-Step -Title '8/8 Pre-caching Sequential Thinking MCP (@modelcontextprotocol/server-sequential-thinking@2.2.1)' -Command {
+        & npm cache add '@modelcontextprotocol/server-sequential-thinking@2.2.1'
     }
 
     Write-Host ""
