@@ -1904,7 +1904,7 @@ async function startServer() {
         action: "PAYMENT_VERIFIED_UNLOCKED",
         details: `Verified bank credit (UTR: ${
           result.snapshot.submittedUtrNumber || "VERIFIED"
-        }) and unlocked full 4-pillar audit + 6-Sheet .XLSX workbook for ${
+        }) and unlocked full 4-pillar audit + 8-Sheet .XLSX workbook for ${
           result.snapshot.workspaceId
         } (${result.snapshot.companyName}).`,
       }).catch(() => {});

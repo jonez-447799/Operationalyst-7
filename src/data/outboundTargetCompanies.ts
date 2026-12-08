@@ -497,7 +497,7 @@ I run Operationalyst (Snowin Ventures, Chennai). We help manufacturing plants in
 You can drop a 5-column Tally Prime / SAP / Excel stock export on our sandbox to generate an *Official 3-SKU Diagnostic Teaser Workspace for ₹0 (Free)* in 60 seconds:
 ${cleanUrl}
 
-If the findings are useful for *${company.companyName}*, the full 4-Pillar Plant Audit & 6-Sheet Action Workbook unlocks for a one-time ₹14,999.
+If the findings are useful for *${company.companyName}*, the full 4-Pillar Plant Audit & 8-Sheet Action Workbook unlocks for a one-time ₹14,999.
 
 Happy to run a free 3-SKU sample check for your team today.
 — C. Jones Snowin (+91 90805 40047)`;

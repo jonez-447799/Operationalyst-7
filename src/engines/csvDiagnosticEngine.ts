@@ -1,18 +1,25 @@
 import * as duckdb from '@duckdb/duckdb-wasm';
 import Papa from 'papaparse';
-import { resolveP1InventoryColumns } from '../utils/columnAliasResolver';
+import { normalizeHeaderKey, resolveP1InventoryColumns } from '../utils/columnAliasResolver';
 import {
   CRITICAL_PROTECTED_SPARE_SKUS,
   isProtectedCriticalSpareSku,
+  microProductToPaise,
   microToQuantityNumber,
-  multiplyMicroToPaise,
+  multiplyMicroExact,
   paiseToInrNumber,
+  paiseToMicroProduct,
   parseErpDate,
   parseIndianDecimalMicro,
   stripOwaspFormulaPrefixes,
 } from './operationalystCanonicalEngines';
 
 export { CRITICAL_PROTECTED_SPARE_SKUS };
+
+/** R1 Schema: required header candidates in priority order (6-col diagnostic first, then canonical 5-col). */
+const REQUIRED_SKU_HEADERS = ['SKU', 'Part_ID', 'sku_code'] as const;
+const REQUIRED_QTY_HEADERS = ['Qty', 'Quantity', 'Closing_Stock_Qty', 'qty_on_hand'] as const;
+const REQUIRED_COST_HEADERS = ['UnitCost', 'Unit_Cost', 'Unit_Cost_INR', 'unit_cost_inr'] as const;
 
 export interface InventoryRecord {
   sku: string;
@@ -21,7 +28,10 @@ export interface InventoryRecord {
   unitCost: number;
   quantityMicro?: bigint;
   unitCostMicro?: bigint;
+  /** Per-row value rounded to paise — display only; never summed for totals. */
   holdingValuePaise?: bigint;
+  /** Exact qty × cost product at 1e-12 INR scale; totals aggregate this and round once. */
+  holdingValueMicroProduct?: bigint;
   lastMovedDaysAgo: number;
   isCriticalSpare: boolean;
   category?: string;
@@ -108,26 +118,41 @@ export async function parseAndAnonymizeCsv(
   });
 
   const rawRows = Array.isArray(parseResult.data) ? parseResult.data : [];
-  const lowerHeaders = new Set(
-    (parseResult.meta?.fields || []).map((h) => String(h).trim().toLowerCase())
-  );
-  const resolved = resolveP1InventoryColumns(rawRows);
-  if (lowerHeaders.size > 0) {
-    const hasSkuCol =
-      Boolean(resolved.columnMappingUsed.Part_ID) ||
-      ['sku', 'part_id', 'sku_code'].some((h) => lowerHeaders.has(h));
-    const hasQtyCol =
-      Boolean(resolved.columnMappingUsed.Closing_Stock_Qty) ||
-      ['qty', 'quantity', 'closing_stock_qty', 'qty_on_hand'].some((h) => lowerHeaders.has(h));
-    const hasCostCol =
-      Boolean(resolved.columnMappingUsed.Unit_Cost_INR) ||
-      ['unitcost', 'unit_cost', 'unit_cost_inr'].some((h) => lowerHeaders.has(h));
-    if (!hasSkuCol || !hasQtyCol || !hasCostCol) {
-      throw new Error(
-        'Missing required CSV column(s): SKU/Part_ID, Qty/Closing_Stock_Qty, and UnitCost/Unit_Cost_INR are required.'
-      );
-    }
+  const headerFields = (parseResult.meta?.fields || []).map((h) => String(h));
+  if (headerFields.length === 0 || rawRows.length === 0) {
+    return [];
   }
+  const resolved = resolveP1InventoryColumns(rawRows);
+
+  /**
+   * R1 Schema: resolve the exact raw header used for a required canonical field.
+   * Direct 6-col / canonical names take priority (in candidate order), then the
+   * deterministic Tally/SAP/Busy alias mapping. Returns undefined when absent.
+   */
+  const findHeaderKey = (candidates: readonly string[], canonical: string): string | undefined => {
+    for (const candidate of candidates) {
+      const norm = normalizeHeaderKey(candidate);
+      const hit = headerFields.find((f) => normalizeHeaderKey(f) === norm);
+      if (hit !== undefined) return hit;
+    }
+    const aliasRaw = resolved.columnMappingUsed[canonical];
+    return aliasRaw && headerFields.includes(aliasRaw) ? aliasRaw : undefined;
+  };
+
+  const skuKey = findHeaderKey(REQUIRED_SKU_HEADERS, 'Part_ID');
+  const qtyKey = findHeaderKey(REQUIRED_QTY_HEADERS, 'Closing_Stock_Qty');
+  const costKey = findHeaderKey(REQUIRED_COST_HEADERS, 'Unit_Cost_INR');
+  if (!skuKey || !qtyKey || !costKey) {
+    const missing = [
+      !skuKey ? 'SKU/Part_ID' : null,
+      !qtyKey ? 'Qty/Closing_Stock_Qty' : null,
+      !costKey ? 'UnitCost/Unit_Cost_INR' : null,
+    ].filter(Boolean);
+    throw new Error(
+      `Missing required CSV column(s): ${missing.join(', ')}. SKU/Part_ID, Qty/Closing_Stock_Qty, and UnitCost/Unit_Cost_INR are required.`
+    );
+  }
+
   const processed: InventoryRecord[] = [];
 
   for (let i = 0; i < rawRows.length; i++) {
@@ -145,42 +170,19 @@ export async function parseAndAnonymizeCsv(
       'Unknown';
     const anonymizedVendor = await anonymizeVendorName(String(rawVendor ?? 'Unknown'));
 
-    const sku = stripOwaspFormulaPrefixes(
-      row.SKU ??
-        row.sku ??
-        row.Sku ??
-        mapped.Part_ID ??
-        row.Part_ID ??
-        row.part_id ??
-        row.sku_code ??
-        ''
-    );
+    const sku = stripOwaspFormulaPrefixes(row[skuKey] ?? '');
     if (!sku) continue;
 
-    const rawQty =
-      row.Qty ??
-      row.qty ??
-      row.QTY ??
-      row.Quantity ??
-      row.quantity ??
-      mapped.Closing_Stock_Qty ??
-      row.Closing_Stock_Qty ??
-      row.qty_on_hand ??
-      '0';
-    const quantityMicro = parseIndianDecimalMicro(rawQty as string | number | undefined);
+    // R4 quarantine: a short/ragged row with no qty or cost cell is never defaulted to 0.
+    // An explicit "0" cell remains a valid value.
+    const rawQty = row[qtyKey];
+    if (rawQty === undefined || rawQty === null) continue;
+    const quantityMicro = parseIndianDecimalMicro(rawQty as string | number);
     if (quantityMicro === null || quantityMicro < 0n) continue;
 
-    const rawCost =
-      row.UnitCost ??
-      row.unitCost ??
-      row.UNIT_COST ??
-      row.unit_cost ??
-      row.Unit_Cost ??
-      mapped.Unit_Cost_INR ??
-      row.Unit_Cost_INR ??
-      row.unit_cost_inr ??
-      '0';
-    const unitCostMicro = parseIndianDecimalMicro(rawCost as string | number | undefined);
+    const rawCost = row[costKey];
+    if (rawCost === undefined || rawCost === null) continue;
+    const unitCostMicro = parseIndianDecimalMicro(rawCost as string | number);
     if (unitCostMicro === null || unitCostMicro < 0n) continue;
 
     const rawDays =
@@ -215,7 +217,9 @@ export async function parseAndAnonymizeCsv(
       row.Is_Reserve_Spare ??
       '';
     const isCriticalSpare = isProtectedCriticalSpareSku(sku, rawCritical);
-    const holdingValuePaise = multiplyMicroToPaise(quantityMicro, unitCostMicro);
+    // Keep the exact qty × cost product (1e-12 INR); per-row paise is display-only.
+    const holdingValueMicroProduct = multiplyMicroExact(quantityMicro, unitCostMicro);
+    const holdingValuePaise = microProductToPaise(holdingValueMicroProduct);
 
     processed.push({
       sku,
@@ -225,6 +229,7 @@ export async function parseAndAnonymizeCsv(
       quantityMicro,
       unitCostMicro,
       holdingValuePaise,
+      holdingValueMicroProduct,
       lastMovedDaysAgo,
       isCriticalSpare,
       category:
@@ -236,69 +241,86 @@ export async function parseAndAnonymizeCsv(
 }
 
 /**
- * Pure deterministic fixed-point integer-paise diagnostic evaluator.
- * Strictly enforces the SP-2210 + 18 critical CNC/VMC spares shield so protected
- * spares are never flagged in dead stock or >90d slow-moving liquidation lists.
+ * Resolves the exact qty × cost product (1e-12 INR) for a record. Precedence:
+ * explicit exact product → explicit paise (lifted losslessly) → exact qty × cost.
  */
-export function evaluateInventoryDiagnosticExactPaise(records: InventoryRecord[]): DiagnosticResult {
-  const prepared = records.map((r) => {
-    const qtyMicro =
-      typeof r.quantityMicro === 'bigint'
-        ? r.quantityMicro
-        : (parseIndianDecimalMicro(r.quantity) ?? 0n);
-    const costMicro =
-      typeof r.unitCostMicro === 'bigint'
-        ? r.unitCostMicro
-        : (parseIndianDecimalMicro(r.unitCost) ?? 0n);
-    const holdingPaise =
-      typeof r.holdingValuePaise === 'bigint'
-        ? r.holdingValuePaise
-        : multiplyMicroToPaise(qtyMicro, costMicro);
-    const isCrit = isProtectedCriticalSpareSku(r.sku, r.isCriticalSpare);
-    return {
-      sku: r.sku,
-      vendor: r.vendor,
-      quantity: microToQuantityNumber(qtyMicro),
-      holdingPaise,
-      daysInactive: Number.isFinite(r.lastMovedDaysAgo) ? Math.trunc(r.lastMovedDaysAgo) : 0,
-      isCriticalSpare: isCrit,
-    };
-  });
+function resolveExactHoldingMicroProduct(r: InventoryRecord): {
+  qtyMicro: bigint;
+  costMicro: bigint;
+  holdingMicroProduct: bigint;
+} {
+  const qtyMicro =
+    typeof r.quantityMicro === 'bigint'
+      ? r.quantityMicro
+      : (parseIndianDecimalMicro(r.quantity) ?? 0n);
+  const costMicro =
+    typeof r.unitCostMicro === 'bigint'
+      ? r.unitCostMicro
+      : (parseIndianDecimalMicro(r.unitCost) ?? 0n);
+  const holdingMicroProduct =
+    typeof r.holdingValueMicroProduct === 'bigint'
+      ? r.holdingValueMicroProduct
+      : typeof r.holdingValuePaise === 'bigint'
+        ? paiseToMicroProduct(r.holdingValuePaise)
+        : multiplyMicroExact(qtyMicro, costMicro);
+  return { qtyMicro, costMicro, holdingMicroProduct };
+}
 
-  prepared.sort((a, b) => {
-    if (b.holdingPaise > a.holdingPaise) return 1;
-    if (b.holdingPaise < a.holdingPaise) return -1;
+interface PreparedDiagnosticRow {
+  sku: string;
+  vendor: string;
+  qtyMicro: bigint;
+  holdingMicroProduct: bigint;
+  daysInactive: number;
+  isCriticalSpare: boolean;
+}
+
+/**
+ * Shared deterministic aggregation for both evaluators. Totals are summed at exact
+ * micro × micro scale and rounded to paise exactly once per total (0 paise drift);
+ * per-item paise values are rounded individually for display only.
+ */
+function aggregatePreparedDiagnostic(
+  prepared: PreparedDiagnosticRow[],
+  totalSkus: number
+): DiagnosticResult {
+  const ordered = [...prepared].sort((a, b) => {
+    if (b.holdingMicroProduct > a.holdingMicroProduct) return 1;
+    if (b.holdingMicroProduct < a.holdingMicroProduct) return -1;
     return 0;
   });
 
-  let deadStockPaise = 0n;
+  let deadStockMicroProduct = 0n;
   let shieldedSparesCount = 0;
-  let shieldedSparesPaise = 0n;
+  let shieldedSparesMicroProduct = 0n;
   const slowMovingItems: DiagnosticResult['slowMovingItems'] = [];
 
-  for (const r of prepared) {
+  for (const r of ordered) {
     if (r.isCriticalSpare) {
       shieldedSparesCount += 1;
-      shieldedSparesPaise += r.holdingPaise;
+      shieldedSparesMicroProduct += r.holdingMicroProduct;
     } else if (r.daysInactive > 180) {
-      deadStockPaise += r.holdingPaise;
+      deadStockMicroProduct += r.holdingMicroProduct;
+      const itemPaise = microProductToPaise(r.holdingMicroProduct);
       slowMovingItems.push({
         sku: r.sku,
         anonymizedVendor: r.vendor,
-        quantity: r.quantity,
-        holdingValue: paiseToInrNumber(r.holdingPaise),
-        holdingValuePaise: Number(r.holdingPaise),
+        quantity: microToQuantityNumber(r.qtyMicro),
+        holdingValue: paiseToInrNumber(itemPaise),
+        holdingValuePaise: Number(itemPaise),
         daysInactive: r.daysInactive,
         isCriticalSpare: false,
       });
     }
   }
 
+  const deadStockPaise = microProductToPaise(deadStockMicroProduct);
+  const shieldedSparesPaise = microProductToPaise(shieldedSparesMicroProduct);
   const deadStockInr = paiseToInrNumber(deadStockPaise);
   const shieldedSparesValue = paiseToInrNumber(shieldedSparesPaise);
 
   return {
-    total_skus: records.length,
+    total_skus: totalSkus,
     dead_stock_inr: deadStockInr,
     dead_stock_paise: Number(deadStockPaise),
     shielded_spares_count: shieldedSparesCount,
@@ -310,8 +332,30 @@ export function evaluateInventoryDiagnosticExactPaise(records: InventoryRecord[]
 }
 
 /**
+ * Pure deterministic fixed-point integer-paise diagnostic evaluator.
+ * Strictly enforces the SP-2210 + 18 critical CNC/VMC spares shield so protected
+ * spares are never flagged in dead stock or >90d slow-moving liquidation lists.
+ */
+export function evaluateInventoryDiagnosticExactPaise(records: InventoryRecord[]): DiagnosticResult {
+  const prepared: PreparedDiagnosticRow[] = records.map((r) => {
+    const { qtyMicro, holdingMicroProduct } = resolveExactHoldingMicroProduct(r);
+    return {
+      sku: r.sku,
+      vendor: r.vendor,
+      qtyMicro,
+      holdingMicroProduct,
+      daysInactive: Number.isFinite(r.lastMovedDaysAgo) ? Math.trunc(r.lastMovedDaysAgo) : 0,
+      isCriticalSpare: isProtectedCriticalSpareSku(r.sku, r.isCriticalSpare),
+    };
+  });
+  return aggregatePreparedDiagnostic(prepared, records.length);
+}
+
+/**
  * DuckDB-Wasm SQL Query Helper using exact BIGINT micro/paise columns (zero binary floating-point columns)
  * to aggregate dead stock (>180 days idle & not critical) and shielded critical spares.
+ * The exact micro × micro product is stored as a VARCHAR integer string because it can
+ * exceed the BIGINT range; it is parsed back into BigInt for drift-free aggregation.
  */
 export async function runDuckDbDiagnostic(records: InventoryRecord[]): Promise<DiagnosticResult> {
   const JSDELIVR_BUNDLES = duckdb.getJsDelivrBundles();
@@ -332,23 +376,14 @@ export async function runDuckDbDiagnostic(records: InventoryRecord[]): Promise<D
         unit_cost_micro BIGINT,
         last_moved_days INTEGER,
         holding_value_paise BIGINT,
+        holding_value_micro_product VARCHAR,
         is_critical BOOLEAN
       )
     `);
 
     for (const r of records) {
-      const qtyMicro =
-        typeof r.quantityMicro === 'bigint'
-          ? r.quantityMicro
-          : (parseIndianDecimalMicro(r.quantity) ?? 0n);
-      const costMicro =
-        typeof r.unitCostMicro === 'bigint'
-          ? r.unitCostMicro
-          : (parseIndianDecimalMicro(r.unitCost) ?? 0n);
-      const holdingPaise =
-        typeof r.holdingValuePaise === 'bigint'
-          ? r.holdingValuePaise
-          : multiplyMicroToPaise(qtyMicro, costMicro);
+      const { qtyMicro, costMicro, holdingMicroProduct } = resolveExactHoldingMicroProduct(r);
+      const holdingPaise = microProductToPaise(holdingMicroProduct);
       const isCrit = isProtectedCriticalSpareSku(r.sku, r.isCriticalSpare);
       const safeSku = r.sku.replace(/'/g, "''");
       const safeVendor = r.vendor.replace(/'/g, "''");
@@ -362,62 +397,33 @@ export async function runDuckDbDiagnostic(records: InventoryRecord[]): Promise<D
           ${costMicro.toString()},
           ${daysInt},
           ${holdingPaise.toString()},
+          '${holdingMicroProduct.toString()}',
           ${isCrit ? 'TRUE' : 'FALSE'}
         )
       `);
     }
 
     const result = await conn.query(`
-      SELECT sku, vendor, quantity_micro, unit_cost_micro, holding_value_paise, last_moved_days, is_critical
+      SELECT sku, vendor, quantity_micro, holding_value_micro_product, last_moved_days, is_critical
       FROM inventory
       ORDER BY holding_value_paise DESC
     `);
 
     const rows = result.toArray().map((row: { toJSON: () => Record<string, unknown> }) => row.toJSON());
 
-    let deadStockPaise = 0n;
-    let shieldedSparesCount = 0;
-    let shieldedSparesPaise = 0n;
-    const slowMovingItems: DiagnosticResult['slowMovingItems'] = [];
-
-    for (const r of rows) {
+    const prepared: PreparedDiagnosticRow[] = rows.map((r) => {
       const sku = String(r.sku ?? '');
-      const vendor = String(r.vendor ?? '');
-      const qtyMicro = toBigIntValue(r.quantity_micro);
-      const holdingPaise = toBigIntValue(r.holding_value_paise);
-      const isCrit = isProtectedCriticalSpareSku(sku, Boolean(r.is_critical));
-      const daysIdle = Number(r.last_moved_days ?? 0) || 0;
+      return {
+        sku,
+        vendor: String(r.vendor ?? ''),
+        qtyMicro: toBigIntValue(r.quantity_micro),
+        holdingMicroProduct: toBigIntValue(r.holding_value_micro_product),
+        daysInactive: Number(r.last_moved_days ?? 0) || 0,
+        isCriticalSpare: isProtectedCriticalSpareSku(sku, Boolean(r.is_critical)),
+      };
+    });
 
-      if (isCrit) {
-        shieldedSparesCount += 1;
-        shieldedSparesPaise += holdingPaise;
-      } else if (daysIdle > 180) {
-        deadStockPaise += holdingPaise;
-        slowMovingItems.push({
-          sku,
-          anonymizedVendor: vendor,
-          quantity: microToQuantityNumber(qtyMicro),
-          holdingValue: paiseToInrNumber(holdingPaise),
-          holdingValuePaise: Number(holdingPaise),
-          daysInactive: daysIdle,
-          isCriticalSpare: false,
-        });
-      }
-    }
-
-    const deadStockInr = paiseToInrNumber(deadStockPaise);
-    const shieldedSparesValue = paiseToInrNumber(shieldedSparesPaise);
-
-    return {
-      total_skus: records.length,
-      dead_stock_inr: deadStockInr,
-      dead_stock_paise: Number(deadStockPaise),
-      shielded_spares_count: shieldedSparesCount,
-      shielded_spares_value: shieldedSparesValue,
-      shielded_spares_paise: Number(shieldedSparesPaise),
-      totalLeakValue: deadStockInr,
-      slowMovingItems,
-    };
+    return aggregatePreparedDiagnostic(prepared, records.length);
   } finally {
     await conn.close();
     await db.terminate();

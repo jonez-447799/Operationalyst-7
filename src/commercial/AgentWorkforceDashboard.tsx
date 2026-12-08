@@ -29,9 +29,13 @@ import {
 } from '../utils/agentWorkforceEngine.ts';
 import {
   type FounderBillingConfig,
+  type FounderBillingCredentialClears,
+  type FounderBillingSensitiveField,
   LIVE_FOUNDER_UPI_ID,
   readFounderBillingFromBrowser,
   saveFounderBillingToBrowser,
+  buildFounderBillingUpdatePayload,
+  founderBillingSaveIsReflected,
   buildUpiPaymentUri,
 } from '../utils/founderBillingStore.ts';
 import { SUPABASE_TABLE_SQL_SNIPPET } from '../utils/cloudPersistenceStore.ts';
@@ -77,6 +81,11 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
   const [billingConfig, setBillingConfig] = useState<FounderBillingConfig>(() =>
     readFounderBillingFromBrowser()
   );
+  // Explicit "clear stored value on save" requests — distinct from typing a replacement.
+  const [pendingCredentialClears, setPendingCredentialClears] =
+    useState<FounderBillingCredentialClears>({});
+  const toggleCredentialClear = (field: FounderBillingSensitiveField) =>
+    setPendingCredentialClears((prev) => ({ ...prev, [field]: !prev[field] }));
   const [alertLogs, setAlertLogs] = useState<FounderAlertDeliveryLog[]>(() =>
     readFounderAlertLogsFromBrowser()
   );
@@ -370,7 +379,7 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
         setNoticeMsg(
           `Confirmed ₹${(
             data.snapshot.invoiceAmountInr || 14999
-          ).toLocaleString('en-IN')} bank credit for ${workspaceId}. Client Walkthrough & 6-Sheet .XLSX Action Plan are now FULL_UNLOCKED.`
+          ).toLocaleString('en-IN')} bank credit for ${workspaceId}. Client Walkthrough & 8-Sheet .XLSX Action Plan are now FULL_UNLOCKED.`
         );
         await loadWorkforceAndBilling(adminKey);
       } else {
@@ -389,12 +398,49 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
     setNoticeMsg(null);
     setErrorMsg(null);
 
-    const payloadToSave: FounderBillingConfig = {
-      ...billingConfig,
-      gstinOptional: '',
+    // Unchanged (masked/blank) credentials are omitted; deletion only via explicit clear toggles.
+    const payloadToSave = buildFounderBillingUpdatePayload(billingConfig, pendingCredentialClears);
+
+    const applyAcknowledgedConfig = (cfg: FounderBillingConfig, verb: string) => {
+      setBillingConfig(cfg);
+      saveFounderBillingToBrowser(cfg);
+      setPendingCredentialClears({});
+      setNoticeMsg(
+        `${verb} Founder Bank, UPI (${cfg.upiId}), Cloud & Alert Settings (₹${cfg.tier2FullAuditPriceInr.toLocaleString(
+          'en-IN'
+        )} / ₹${cfg.tier3MonthlyRetainerInr.toLocaleString('en-IN')}).`
+      );
     };
-    const savedLocal = saveFounderBillingToBrowser(payloadToSave);
-    setBillingConfig(savedLocal);
+
+    /**
+     * After a rejected or unacknowledged PUT, re-read server state so the operator is
+     * never told to retry a write that may already have been applied.
+     */
+    const verifyServerStateAfterFailedSave = async (reason: string) => {
+      try {
+        const verifyRes = await fetch('/api/admin/founder-billing', {
+          headers: { 'x-admin-key': adminKey.trim() },
+        });
+        const verifyData = await verifyRes.json().catch(() => null);
+        if (verifyRes.ok && verifyData?.ok && verifyData.config) {
+          const serverCfg = verifyData.config as FounderBillingConfig;
+          if (founderBillingSaveIsReflected(serverCfg, payloadToSave)) {
+            applyAcknowledgedConfig(serverCfg, 'Verified on server: saved');
+            return;
+          }
+          saveFounderBillingToBrowser(serverCfg);
+          setErrorMsg(
+            `${reason} The server still holds the previous settings, so your edits were NOT saved. They remain only in this form (temporary, lost on reload) — review and press Save again.`
+          );
+          return;
+        }
+      } catch {
+        // fall through to the unverified message below
+      }
+      setErrorMsg(
+        `${reason} The server could not be reached to confirm the current settings, so this change is NOT confirmed as saved. Your edits remain only in this form (temporary, lost on reload). Reload once the server is reachable to check its state before retrying.`
+      );
+    };
 
     try {
       const res = await fetch('/api/admin/founder-billing', {
@@ -407,21 +453,15 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
       });
       const data = await res.json().catch(() => null);
       if (res.ok && data?.ok && data.config) {
-        setBillingConfig(data.config as FounderBillingConfig);
-        saveFounderBillingToBrowser(data.config as FounderBillingConfig);
-        setNoticeMsg(
-          `Saved Founder Bank, UPI (${data.config.upiId}), Cloud & Alert Settings (₹${data.config.tier2FullAuditPriceInr.toLocaleString(
-            'en-IN'
-          )} / ₹${data.config.tier3MonthlyRetainerInr.toLocaleString('en-IN')}).`
-        );
+        applyAcknowledgedConfig(data.config as FounderBillingConfig, 'Saved');
       } else {
-        setNoticeMsg(
-          `Saved Founder Billing Settings locally (${savedLocal.upiId}).`
+        await verifyServerStateAfterFailedSave(
+          `Billing settings save was rejected by the server (HTTP ${res.status}).`
         );
       }
     } catch {
-      setNoticeMsg(
-        `Saved Founder Billing Settings locally (${savedLocal.upiId}).`
+      await verifyServerStateAfterFailedSave(
+        'Billing settings save was not acknowledged (network error).'
       );
     } finally {
       setSavingBilling(false);
@@ -1156,6 +1196,17 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
                     placeholder="re_123456789..."
                     className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-white"
                   />
+                  <button
+                    type="button"
+                    data-testid="billing-resend-api-key-clear-toggle"
+                    onClick={() => toggleCredentialClear('resendApiKey')}
+                    aria-pressed={Boolean(pendingCredentialClears.resendApiKey)}
+                    className="text-[11px] font-semibold text-slate-400 hover:text-amber-300 underline underline-offset-2 cursor-pointer"
+                  >
+                    {pendingCredentialClears.resendApiKey
+                      ? 'Stored value will be DELETED on Save — click to undo'
+                      : 'Leave blank to keep the stored value · click to delete it on Save'}
+                  </button>
                 </div>
 
                 <div className="space-y-1">
@@ -1175,6 +1226,17 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
                     placeholder="https://hooks.slack.com/services/..."
                     className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-white"
                   />
+                  <button
+                    type="button"
+                    data-testid="billing-webhook-url-clear-toggle"
+                    onClick={() => toggleCredentialClear('founderWebhookUrl')}
+                    aria-pressed={Boolean(pendingCredentialClears.founderWebhookUrl)}
+                    className="text-[11px] font-semibold text-slate-400 hover:text-amber-300 underline underline-offset-2 cursor-pointer"
+                  >
+                    {pendingCredentialClears.founderWebhookUrl
+                      ? 'Stored value will be DELETED on Save — click to undo'
+                      : 'Leave blank to keep the stored value · click to delete it on Save'}
+                  </button>
                 </div>
 
                 <div className="space-y-1">
@@ -1213,6 +1275,17 @@ export const AgentWorkforceDashboard: React.FC<AgentWorkforceDashboardProps> = (
                     placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
                     className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-white"
                   />
+                  <button
+                    type="button"
+                    data-testid="billing-supabase-key-clear-toggle"
+                    onClick={() => toggleCredentialClear('supabaseServiceKey')}
+                    aria-pressed={Boolean(pendingCredentialClears.supabaseServiceKey)}
+                    className="text-[11px] font-semibold text-slate-400 hover:text-amber-300 underline underline-offset-2 cursor-pointer"
+                  >
+                    {pendingCredentialClears.supabaseServiceKey
+                      ? 'Stored value will be DELETED on Save — click to undo'
+                      : 'Leave blank to keep the stored value · click to delete it on Save'}
+                  </button>
                 </div>
               </div>
             </div>

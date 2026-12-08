@@ -710,7 +710,7 @@ export const InstantAuditDropzone: React.FC<InstantAuditDropzoneProps> = ({
                       24/7 ZERO-TOUCH AUDIT GENERATOR • FREE 3-SKU EXECUTIVE TEASER + ₹14,999 FULL UNLOCK
                     </div>
                     <h3 className="text-sm sm:text-base font-bold text-white mt-0.5">
-                      Want the Full 4-Pillar Plant Audit &amp; 6-Sheet Action Workbook? Generate Your Official Executive Teaser Workspace Instantly
+                      Want the Full 4-Pillar Plant Audit &amp; 8-Sheet Action Workbook? Generate Your Official Executive Teaser Workspace Instantly
                     </h3>
                   </div>
                   <span className="px-2.5 py-1 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-mono font-bold">

@@ -296,6 +296,29 @@ export function multiplyMicroToPaise(qtyMicro: bigint, costMicro: bigint): bigin
   return roundHalfUpDivBigInt(qtyMicro * costMicro, MICRO_PRODUCT_TO_PAISE_DIVISOR);
 }
 
+/**
+ * Exact, unrounded qty × cost product at micro × micro scale (1e-12 INR).
+ * Use this for aggregation so sub-paise line values are preserved until the
+ * final total is rounded once via `microProductToPaise` (0 paise drift).
+ */
+export function multiplyMicroExact(qtyMicro: bigint, costMicro: bigint): bigint {
+  return qtyMicro * costMicro;
+}
+
+/**
+ * Rounds an aggregated micro × micro product (1e-12 INR) to integer paise (ROUND_HALF_UP).
+ */
+export function microProductToPaise(microProduct: bigint): bigint {
+  return roundHalfUpDivBigInt(microProduct, MICRO_PRODUCT_TO_PAISE_DIVISOR);
+}
+
+/**
+ * Lifts an integer-paise amount to micro × micro product scale (1e-12 INR) without loss.
+ */
+export function paiseToMicroProduct(paise: bigint): bigint {
+  return paise * MICRO_PRODUCT_TO_PAISE_DIVISOR;
+}
+
 export function paiseToInrString(paise: bigint): string {
   return scaledBigIntToString(paise, PAISE_SCALE_DIGITS, false);
 }
