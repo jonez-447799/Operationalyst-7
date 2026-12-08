@@ -10,3 +10,9 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .hypothesis/
+
+# Impeccable UI skill: installed by setup.ps1 (step 7/8), not vendored
+# (its live-browser.js bundle exceeds the 256 KiB-per-skill-file policy).
+# .impeccable/config.json (telemetry: false) IS committed.
+.agent/skills/impeccable/
+.impeccable/config.local.json
