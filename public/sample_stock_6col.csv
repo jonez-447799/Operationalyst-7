@@ -1,0 +1,11 @@
+SKU,Vendor,Qty,UnitCost,DaysIdle,IsCriticalSpare
+CNC-SP-001,Sri Murugan Spares,2,48500,240,true
+VMC-BR-004,Kaveri Precision Tools,3,19200,210,yes
+RM-AL-102,Deccan Alloys,45,1450,225,false
+RM-ST-209,Vindhya Steels,30,2100,195,no
+FG-GR-880,Oragadam Motors,120,3400,25,false
+FG-SH-910,Ambattur Drives,85,4200,14,false
+RM-CU-305,Southern Copper Co,60,1800,185,false
+PK-BX-501,Madras Packaging,500,120,190,false
+CNC-SV-012,Siemens Spares Hub,1,76000,310,true
+FG-FL-771,Hosur Auto Parts,40,2950,60,false
