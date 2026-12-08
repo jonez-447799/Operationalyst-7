@@ -195,7 +195,8 @@ const ws8Data = [
   ["Duplicate SKU Merges", "Identified & consolidated 48 duplicate part numbers across 3 plant locations", "VERIFIED - 48 Merges", "Operationalyst Engineering"],
   ["Ind AS 2 Overhead Exclusion", "Excluded idle-shift unallocated fixed manufacturing overheads per Ind AS 2", "COMPLIANT WITH IND AS 2", "Statutory Audit Verification"],
   ["7-Day Data Purge SLA", "All temporary customer inventory data permanently purged from memory within 7 days", "ENFORCED SLA", "Operationalyst Security"],
-  ["Founder Sign-Off & Lead", "C.JONES SNOWIN · Founder & Project Lead | Operationalyst (A Snowin Ventures Platform, Chennai) · B.Com (Loyola College) · MBA (Supply Chain & Finance) · Udyam MSME: UDYAM-TN-02-0444630", "VERIFIED & SIGNED OFF", "C.JONES SNOWIN"]
+  ["Founder Sign-Off & Lead", "C.JONES SNOWIN · Founder & Project Lead | Operationalyst (A Snowin Ventures Platform, Chennai) · B.Com (Loyola College) · MBA (Supply Chain & Finance) · Udyam MSME: UDYAM-TN-02-0444630 · 0% GST Bill of Supply (BILL_OF_SUPPLY)", "VERIFIED & SIGNED OFF", "C.JONES SNOWIN"],
+  ["Commercial Pricing & SLA", "₹0 Founding Plant slot · ₹14,999 Standard 48-Hr Audit (100% refund if verified leaks < ₹1,50,000) · ₹24,999/mo Control Tower · 0% GST Bill of Supply (BILL_OF_SUPPLY)", "ALIGNED", "Snowin Ventures"]
 ];
 const ws8 = XLSX.utils.aoa_to_sheet(ws8Data);
 ws8['!cols'] = [{ wch: 35 }, { wch: 65 }, { wch: 40 }, { wch: 30 }];
@@ -336,8 +337,8 @@ BT /F2 8 Tf 25 175 Td (FOUNDER SIGN-OFF & ENGAGEMENT GOVERNANCE) Tj ET
 0 0 0 rg
 BT /F1 7.5 Tf 25 158 Td (C.JONES SNOWIN - Founder & Project Lead | Operationalyst (A Snowin Ventures Platform, Chennai)) Tj ET
 BT /F1 7.5 Tf 25 145 Td (B.Com (Loyola College) - MBA (Supply Chain & Finance) - Udyam MSME: UDYAM-TN-02-0444630) Tj ET
-BT /F1 7.5 Tf 25 132 Td (0% GST Bill of Supply - Rs 0 Free CSV Diagnostic / Founding Slot | Rs 14,999 Fixed 48-Hr Audit) Tj ET
-BT /F1 7.5 Tf 25 119 Td (10x Leak Guarantee: Rs 5L-Rs 10L+ Verified Leak on Rs 5 Cr+ Stock or Rs 0 Fee - Control Tower: Rs 24,999/mo) Tj ET
+BT /F1 7.5 Tf 25 132 Td (0% GST Bill of Supply (BILL_OF_SUPPLY) | Rs 0 Founding Plant Slot | Rs 14,999 Fixed 48-Hr Audit) Tj ET
+BT /F1 7.5 Tf 25 119 Td (Standard Audit Guarantee: 100% refund if verified leaks < Rs 1,50,000 | Rs 24,999/mo Control Tower) Tj ET
 BT /F1 7.5 Tf 25 106 Td (jonessnowin@operationalyst.com - +91 90805 40047) Tj ET
 BT /F2 7.5 Tf 25 80 Td (Verified Founder Sign-off: C.JONES SNOWIN - UDYAM-TN-02-0444630) Tj ET
 `;

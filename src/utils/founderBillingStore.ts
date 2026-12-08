@@ -19,6 +19,9 @@ export interface FounderBillingConfig {
   ifscCode: string;
   udyamMsmeNumber: string;
   gstinOptional: string;
+  invoiceType?: 'BILL_OF_SUPPLY';
+  gstRatePercent?: 0;
+  taxStatus?: '0% GST Bill of Supply';
   razorpayPaymentLinkTier2: string;
   razorpayPaymentLinkTier3: string;
   tier1PriceInr: 0;
@@ -40,6 +43,9 @@ export interface PublicFounderBillingConfig {
   ifscCode: string;
   udyamMsmeNumber: string;
   gstinOptional: string;
+  invoiceType: 'BILL_OF_SUPPLY';
+  gstRatePercent: 0;
+  taxStatus: '0% GST Bill of Supply';
   razorpayPaymentLinkTier2: string;
   razorpayPaymentLinkTier3: string;
   tier1PriceInr: 0;
@@ -90,6 +96,9 @@ export interface ProformaInvoiceRecord {
   sellerEmail: string;
   udyamMsmeNumber: string;
   gstinOptional: string;
+  invoiceType: 'BILL_OF_SUPPLY';
+  gstRatePercent: 0;
+  taxStatus: '0% GST Bill of Supply';
   beneficiaryName: string;
   upiId: string;
   upiPaymentUri: string;
@@ -131,6 +140,9 @@ export interface PaidReceiptRecord {
   upiId: string;
   udyamMsmeNumber: string;
   gstinOptional: string;
+  invoiceType: 'BILL_OF_SUPPLY';
+  gstRatePercent: 0;
+  taxStatus: '0% GST Bill of Supply';
   sellerBrand: string;
   sellerLocation: string;
   sellerEmail: string;
@@ -163,6 +175,13 @@ export const LEGACY_FOUNDER_UPI_ID = 'cjonessnowin@okaxis';
 export const LIVE_FOUNDER_UPI_ID = '9080540047@yespop';
 
 export const CANONICAL_UDYAM_MSME_NUMBER = 'UDYAM-TN-02-0444630';
+export const CANONICAL_INVOICE_TYPE = 'BILL_OF_SUPPLY' as const;
+export const CANONICAL_TAX_STATUS = '0% GST Bill of Supply' as const;
+export const CANONICAL_GST_RATE_PERCENT = 0 as const;
+export const CANONICAL_SELLER_ENTITY = 'Snowin Ventures' as const;
+
+const PLACEHOLDER_UDYAM_REGEX =
+  /X{3,}|0{7}|1234567|UDYAM-XX|Configure in Billing Settings|placeholder|tbd|pending/i;
 
 export const DEFAULT_FOUNDER_BILLING_CONFIG: FounderBillingConfig = {
   beneficiaryName: 'C. Jones Snowin (Operationalyst / Snowin Ventures)',
@@ -172,6 +191,9 @@ export const DEFAULT_FOUNDER_BILLING_CONFIG: FounderBillingConfig = {
   ifscCode: 'HDFC0000123 (Configure in Billing Settings)',
   udyamMsmeNumber: CANONICAL_UDYAM_MSME_NUMBER,
   gstinOptional: '',
+  invoiceType: CANONICAL_INVOICE_TYPE,
+  gstRatePercent: CANONICAL_GST_RATE_PERCENT,
+  taxStatus: CANONICAL_TAX_STATUS,
   razorpayPaymentLinkTier2: 'https://razorpay.me/@operationalyst',
   razorpayPaymentLinkTier3: 'https://razorpay.me/@operationalyst',
   tier1PriceInr: 0,
@@ -220,7 +242,11 @@ export function normalizeFounderBillingConfig(
   if (!raw || typeof raw !== 'object') {
     return {
       ...DEFAULT_FOUNDER_BILLING_CONFIG,
+      udyamMsmeNumber: CANONICAL_UDYAM_MSME_NUMBER,
       gstinOptional: '',
+      invoiceType: CANONICAL_INVOICE_TYPE,
+      gstRatePercent: CANONICAL_GST_RATE_PERCENT,
+      taxStatus: CANONICAL_TAX_STATUS,
       founderAlertEmail:
         getEnvString('FOUNDER_ALERT_EMAIL') ||
         DEFAULT_FOUNDER_BILLING_CONFIG.founderAlertEmail,
@@ -246,7 +272,7 @@ export function normalizeFounderBillingConfig(
 
   const rawUdyam = typeof raw.udyamMsmeNumber === 'string' ? raw.udyamMsmeNumber.trim() : '';
   const migratedUdyam =
-    !rawUdyam || /XXXXXXX|Configure in Billing Settings/i.test(rawUdyam)
+    !rawUdyam || PLACEHOLDER_UDYAM_REGEX.test(rawUdyam)
       ? CANONICAL_UDYAM_MSME_NUMBER
       : rawUdyam.slice(0, 100);
 
@@ -266,6 +292,9 @@ export function normalizeFounderBillingConfig(
     ifscCode: sanitizeText(raw.ifscCode, DEFAULT_FOUNDER_BILLING_CONFIG.ifscCode, 40),
     udyamMsmeNumber: migratedUdyam,
     gstinOptional: '',
+    invoiceType: CANONICAL_INVOICE_TYPE,
+    gstRatePercent: CANONICAL_GST_RATE_PERCENT,
+    taxStatus: CANONICAL_TAX_STATUS,
     razorpayPaymentLinkTier2: sanitizeText(
       raw.razorpayPaymentLinkTier2,
       DEFAULT_FOUNDER_BILLING_CONFIG.razorpayPaymentLinkTier2,
@@ -348,7 +377,10 @@ export function sanitizePublicFounderBillingConfig(
     accountNumber: normalized.accountNumber,
     ifscCode: normalized.ifscCode,
     udyamMsmeNumber: normalized.udyamMsmeNumber,
-    gstinOptional: normalized.gstinOptional,
+    gstinOptional: '',
+    invoiceType: normalized.invoiceType ?? CANONICAL_INVOICE_TYPE,
+    gstRatePercent: normalized.gstRatePercent ?? CANONICAL_GST_RATE_PERCENT,
+    taxStatus: normalized.taxStatus ?? CANONICAL_TAX_STATUS,
     razorpayPaymentLinkTier2: normalized.razorpayPaymentLinkTier2,
     razorpayPaymentLinkTier3: normalized.razorpayPaymentLinkTier3,
     tier1PriceInr: 0,
@@ -700,6 +732,9 @@ export function generateProformaInvoice(
     sellerEmail: 'joneszz2004@gmail.com',
     udyamMsmeNumber: normalizedConfig.udyamMsmeNumber,
     gstinOptional: '',
+    invoiceType: CANONICAL_INVOICE_TYPE,
+    gstRatePercent: CANONICAL_GST_RATE_PERCENT,
+    taxStatus: CANONICAL_TAX_STATUS,
     beneficiaryName: normalizedConfig.beneficiaryName,
     upiId: normalizedConfig.upiId,
     upiPaymentUri,
@@ -775,6 +810,9 @@ export function generatePaidReceipt(
     upiId: proforma.upiId,
     udyamMsmeNumber: proforma.udyamMsmeNumber,
     gstinOptional: '',
+    invoiceType: proforma.invoiceType,
+    gstRatePercent: proforma.gstRatePercent,
+    taxStatus: proforma.taxStatus,
     sellerBrand: proforma.sellerBrand,
     sellerLocation: proforma.sellerLocation,
     sellerEmail: proforma.sellerEmail,
