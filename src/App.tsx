@@ -29,7 +29,7 @@ import {
   X
 } from 'lucide-react';
 
-const FOUNDER_SIGNOFF = "Reviewed & Signed Off by C.JONES SNOWIN · Founder & Project Lead | Operationalyst (A Snowin Ventures Platform, Chennai) · B.Com (Loyola College) · MBA (Supply Chain & Finance) · Udyam MSME: UDYAM-TN-02-0444630 · 0% GST Bill of Supply · jonessnowin@operationalyst.com · +91 90805 40047";
+const FOUNDER_SIGNOFF = "Reviewed & Signed Off by C.JONES SNOWIN · Founder & Project Lead | Operationalyst (A Snowin Ventures Platform, Chennai) · B.Com (Loyola College) · MBA (Supply Chain & Finance) · Udyam MSME: UDYAM-TN-02-0444630 · 0% GST Bill of Supply (BILL_OF_SUPPLY) · jonessnowin@operationalyst.com · +91 90805 40047";
 
 interface BenchmarkSKU {
   code: string;
@@ -253,8 +253,8 @@ export default function App() {
 
       {/* Founding Pilot Banner */}
       <div className="bg-gradient-to-r from-amber-500/20 via-amber-500/10 to-amber-500/20 border-b border-amber-500/30 px-4 py-2 text-center text-xs text-amber-200">
-        <span className="font-bold text-amber-400 uppercase tracking-wide mr-2">Stage 2 — Founding Plant Reference Slot (2 Slots Only):</span>
-        ₹0 Fee exclusively for discrete manufacturers in Chennai / Ambattur / Sriperumbudur / Oragadam / Hosur holding ₹5 Cr+ book stock, in exchange for a signed 3-line CFO / Plant Head benchmark quote once ₹10,00,000+ in recoverable stock & freight leaks are verified.
+        <span className="font-bold text-amber-400 uppercase tracking-wide mr-2">Stage 2 — ₹0 Founding Plant Slot (2 Slots Only):</span>
+        ₹0 Founding Plant slot for eligible discrete manufacturers holding ₹5 Cr+ book stock (or ₹14,999 Standard 48-Hr Audit with 100% refund if verified leaks &lt; ₹1,50,000 · ₹24,999/mo Control Tower).
       </div>
 
       {/* Main Views */}
@@ -302,8 +302,8 @@ export default function App() {
                   <div className="text-sm font-bold text-white">CC/OD interest + rack space quantified</div>
                 </div>
                 <div className="bg-slate-950/60 p-4 rounded-xl border border-slate-800">
-                  <div className="text-xs text-amber-400 font-mono font-semibold">₹10,00,000 SLA</div>
-                  <div className="text-sm font-bold text-white">Verifiable leak on ₹5 Cr+ stock or ₹0 fee</div>
+                  <div className="text-xs text-amber-400 font-mono font-semibold">10x Refund Guarantee</div>
+                  <div className="text-sm font-bold text-white">100% refund if verified leaks &lt; ₹1,50,000</div>
                 </div>
               </div>
               <div className="text-right text-xs text-slate-400 mt-2 italic">
@@ -703,7 +703,7 @@ export default function App() {
           <div className="space-y-8">
             <div className="text-center max-w-2xl mx-auto space-y-2">
               <h2 className="text-2xl font-extrabold text-white">4-Stage Commercial Ladder & Ironclad SLA</h2>
-              <p className="text-xs text-slate-400">Transparent MSME pricing backed by 10x Leak Identification Guarantee</p>
+              <p className="text-xs text-slate-400">Transparent MSME 0% GST Bill of Supply (BILL_OF_SUPPLY) pricing — 100% refund if verified leaks &lt; ₹1,50,000</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
@@ -717,23 +717,23 @@ export default function App() {
               <div className="bg-slate-900/80 p-6 rounded-2xl border border-amber-500/50 relative space-y-4">
                 <div className="absolute top-3 right-3 bg-amber-500 text-slate-950 text-[10px] font-bold px-2 py-0.5 rounded">2 Slots</div>
                 <div className="text-xs font-mono text-amber-400 font-bold uppercase">Stage 2</div>
-                <h3 className="text-base font-bold text-white">Founding Plant Reference Slot</h3>
-                <div className="text-2xl font-extrabold text-amber-400">₹0 Fee</div>
-                <p className="text-xs text-slate-400 leading-relaxed">Exclusively for discrete manufacturers in Chennai / Ambattur / Sriperumbudur / Oragadam / Hosur holding ₹5 Cr+ stock, in exchange for a signed 3-line CFO quote once ₹10L+ leaks are verified.</p>
+                <h3 className="text-base font-bold text-white">Founding Plant Slot</h3>
+                <div className="text-2xl font-extrabold text-amber-400">₹0 Founding Plant Slot</div>
+                <p className="text-xs text-slate-400 leading-relaxed">Exclusively for discrete manufacturers in Chennai / Ambattur / Sriperumbudur / Oragadam / Hosur holding ₹5 Cr+ stock, in exchange for a signed 3-line CFO quote once recoverable leaks are verified.</p>
               </div>
 
               <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 space-y-4">
                 <div className="text-xs font-mono text-amber-400 font-bold uppercase">Stage 3</div>
                 <h3 className="text-base font-bold text-white">Standard 48-Hr Audit</h3>
                 <div className="text-2xl font-extrabold text-white">₹14,999 Fixed</div>
-                <p className="text-xs text-slate-400 leading-relaxed">0% GST Bill of Supply. Backed by 10x Leak Identification Guarantee (at least ₹5L–₹10L verified leak or ₹0 fee).</p>
+                <p className="text-xs text-slate-400 leading-relaxed">0% GST Bill of Supply (BILL_OF_SUPPLY). Backed by 100% refund if verified leaks &lt; ₹1,50,000.</p>
               </div>
 
               <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 space-y-4">
                 <div className="text-xs font-mono text-amber-400 font-bold uppercase">Stage 4</div>
-                <h3 className="text-base font-bold text-white">Monthly Control Tower</h3>
-                <div className="text-2xl font-extrabold text-white">₹24,999 / mo</div>
-                <p className="text-xs text-slate-400 leading-relaxed">0% GST Bill of Supply</p>
+                <h3 className="text-base font-bold text-white">Control Tower</h3>
+                <div className="text-2xl font-extrabold text-white">₹24,999/mo Control Tower</div>
+                <p className="text-xs text-slate-400 leading-relaxed">0% GST Bill of Supply (BILL_OF_SUPPLY). Monthly working-capital, OTIF, freight &amp; Section 43B(h) watchdog.</p>
               </div>
             </div>
 
@@ -754,7 +754,7 @@ export default function App() {
             </div>
             <div className="text-right font-mono text-[11px]">
               <div>Udyam MSME: UDYAM-TN-02-0444630</div>
-              <div>0% GST Bill of Supply</div>
+              <div>0% GST Bill of Supply (BILL_OF_SUPPLY)</div>
             </div>
           </div>
           <div className="border-t border-slate-800/60 pt-4 font-mono text-[11px] text-slate-500">
@@ -775,7 +775,7 @@ export default function App() {
             </button>
             <h3 className="text-lg font-bold text-white">Request 48-Hr Audit / Founding Slot</h3>
             <p className="text-xs text-slate-300 leading-relaxed">
-              Contact C.JONES SNOWIN directly to reserve a Founding Plant Reference Slot (₹0 Fee for ₹5 Cr+ stock plants) or schedule a Core 48-Hr Audit.
+              Contact C.JONES SNOWIN directly to reserve a ₹0 Founding Plant slot, book a ₹14,999 Standard 48-Hr Audit (100% refund if verified leaks &lt; ₹1,50,000), or start the ₹24,999/mo Control Tower.
             </p>
             <div className="space-y-3 pt-2 font-mono text-xs">
               <a

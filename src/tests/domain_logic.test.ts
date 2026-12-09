@@ -5026,25 +5026,61 @@ test('OP-07 Rs. (dot + space) parsing, exact integer-paise parity, and SP-2210 +
   assert.equal(/\bparseFloat\b/.test(appSrc), false);
 });
 
-test('Monday Founder Digest Compliance Defaults: UDYAM-TN-02-0444630, 8-Sheet .XLSX line item, 0% GST Bill of Supply GSTIN lockout, and generate-assets.js pricing alignment', async () => {
+test('Monday Founder Digest Compliance Defaults: UDYAM-TN-02-0444630, 8-Sheet .XLSX line item, 0% GST Bill of Supply GSTIN lockout, and generate-assets.js + App.tsx pricing alignment', async () => {
   const fs = await import('fs/promises');
   const path = await import('path');
   const {
     DEFAULT_FOUNDER_BILLING_CONFIG,
     normalizeFounderBillingConfig,
+    sanitizePublicFounderBillingConfig,
     generateProformaInvoice,
     generatePaidReceipt,
   } = await import('../utils/founderBillingStore');
 
   assert.equal(DEFAULT_FOUNDER_BILLING_CONFIG.udyamMsmeNumber, 'UDYAM-TN-02-0444630');
   assert.equal(DEFAULT_FOUNDER_BILLING_CONFIG.gstinOptional, '');
+  assert.equal(DEFAULT_FOUNDER_BILLING_CONFIG.invoiceType, 'BILL_OF_SUPPLY');
+  assert.equal(DEFAULT_FOUNDER_BILLING_CONFIG.gstRatePercent, 0);
+  assert.equal(DEFAULT_FOUNDER_BILLING_CONFIG.taxStatus, '0% GST Bill of Supply');
 
-  const migrated = normalizeFounderBillingConfig({
-    udyamMsmeNumber: 'UDYAM-TN-02-XXXXXXX (Configure in Billing Settings)',
+  for (const placeholderUdyam of [
+    '',
+    'UDYAM-TN-02-XXXXXXX (Configure in Billing Settings)',
+    'UDYAM-TN-02-0000000',
+    'TBD',
+  ]) {
+    const migrated = normalizeFounderBillingConfig({
+      udyamMsmeNumber: placeholderUdyam,
+      gstinOptional: '33ABCDE1234F1Z5',
+    });
+    assert.equal(migrated.udyamMsmeNumber, 'UDYAM-TN-02-0444630');
+    assert.equal(migrated.gstinOptional, '');
+    assert.equal(migrated.invoiceType, 'BILL_OF_SUPPLY');
+    assert.equal(migrated.gstRatePercent, 0);
+    assert.equal(migrated.taxStatus, '0% GST Bill of Supply');
+  }
+
+  const publicConfig = sanitizePublicFounderBillingConfig({
+    ...DEFAULT_FOUNDER_BILLING_CONFIG,
+    udyamMsmeNumber: 'UDYAM-TN-02-0000000',
     gstinOptional: '33ABCDE1234F1Z5',
   });
-  assert.equal(migrated.udyamMsmeNumber, 'UDYAM-TN-02-0444630');
-  assert.equal(migrated.gstinOptional, '');
+  assert.equal(publicConfig.udyamMsmeNumber, 'UDYAM-TN-02-0444630');
+  assert.equal(publicConfig.gstinOptional, '');
+  assert.equal(publicConfig.invoiceType, 'BILL_OF_SUPPLY');
+  assert.equal(publicConfig.gstRatePercent, 0);
+  assert.equal(publicConfig.taxStatus, '0% GST Bill of Supply');
+
+  const billingJsonRaw = await fs.readFile(
+    path.join(process.cwd(), 'data/founder_billing.json'),
+    'utf-8'
+  );
+  const billingJson = JSON.parse(billingJsonRaw) as { config: Record<string, unknown> };
+  assert.equal(billingJson.config.udyamMsmeNumber, 'UDYAM-TN-02-0444630');
+  assert.equal(billingJson.config.gstinOptional, '');
+  assert.equal(billingJson.config.invoiceType, 'BILL_OF_SUPPLY');
+  assert.equal(billingJson.config.gstRatePercent, 0);
+  assert.equal(billingJson.config.taxStatus, '0% GST Bill of Supply');
 
   const mockSnap = {
     workspaceId: 'AUDIT-20261207-0001',
@@ -5060,6 +5096,9 @@ test('Monday Founder Digest Compliance Defaults: UDYAM-TN-02-0444630, 8-Sheet .X
   });
   assert.equal(proforma.udyamMsmeNumber, 'UDYAM-TN-02-0444630');
   assert.equal(proforma.gstinOptional, '');
+  assert.equal(proforma.invoiceType, 'BILL_OF_SUPPLY');
+  assert.equal(proforma.gstRatePercent, 0);
+  assert.equal(proforma.taxStatus, '0% GST Bill of Supply');
   assert.ok(proforma.lineItems[0].description.includes('8-Sheet .XLSX Action Plan'));
   assert.equal(proforma.lineItems[0].description.includes('6-Sheet'), false);
 
@@ -5069,6 +5108,9 @@ test('Monday Founder Digest Compliance Defaults: UDYAM-TN-02-0444630, 8-Sheet .X
   });
   assert.equal(receipt.gstinOptional, '');
   assert.equal(receipt.udyamMsmeNumber, 'UDYAM-TN-02-0444630');
+  assert.equal(receipt.invoiceType, 'BILL_OF_SUPPLY');
+  assert.equal(receipt.gstRatePercent, 0);
+  assert.equal(receipt.taxStatus, '0% GST Bill of Supply');
 
   const dashSrc = await fs.readFile(
     path.join(process.cwd(), 'src/commercial/AgentWorkforceDashboard.tsx'),
@@ -5088,8 +5130,23 @@ test('Monday Founder Digest Compliance Defaults: UDYAM-TN-02-0444630, 8-Sheet .X
     path.join(process.cwd(), 'scripts/generate-assets.js'),
     'utf-8'
   );
+  assert.ok(genAssetsSrc.includes('Founding Plant'));
   assert.ok(genAssetsSrc.includes('Rs 14,999 Fixed 48-Hr Audit'));
-  assert.ok(genAssetsSrc.includes('Rs 24,999/mo'));
+  assert.ok(genAssetsSrc.includes('100% refund if verified leaks <'));
+  assert.ok(genAssetsSrc.includes('1,50,000'));
+  assert.ok(genAssetsSrc.includes('Rs 24,999/mo Control Tower'));
+  assert.ok(genAssetsSrc.includes('₹24,999/mo Control Tower'));
+  assert.ok(genAssetsSrc.includes('BILL_OF_SUPPLY'));
+  assert.equal(genAssetsSrc.includes('Rs 5L-Rs 10L+'), false);
   assert.equal(genAssetsSrc.includes('Rs 45,000'), false);
   assert.equal(genAssetsSrc.includes('Rs 18,000/Qtr'), false);
+
+  const appSrc = await fs.readFile(path.join(process.cwd(), 'src/App.tsx'), 'utf-8');
+  assert.ok(appSrc.includes('Founding Plant'));
+  assert.ok(appSrc.includes('₹14,999'));
+  assert.match(appSrc, /100% refund if verified leaks (?:<|&lt;) ₹1,50,000/);
+  assert.ok(appSrc.includes('₹24,999/mo Control Tower'));
+  assert.ok(appSrc.includes('BILL_OF_SUPPLY'));
+  assert.equal(appSrc.includes('₹5L–₹10L'), false);
+  assert.equal(appSrc.includes('Rs 5L-Rs 10L+'), false);
 });
